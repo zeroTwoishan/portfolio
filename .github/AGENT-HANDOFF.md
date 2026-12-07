@@ -2,6 +2,8 @@
 
 GitHub is the shared record for the implementation brief, build results, review findings, and revisions.
 
+To reproduce the GitHub CI checks locally, run `npm ci`, `npm test`, and `npm --ignore-scripts run build` on Node.js 24.
+
 ## Enable the handoff
 
 1. Connect `zeroTwoishan/portfolio` in [Codex code review settings](https://chatgpt.com/codex/cloud/settings/code-review). Start with reviews requested on demand so you can wait for CI and decide which revisions need another pass. Native Codex review uses your Codex access. The separate Codex GitHub Action uses an OpenAI API key. [Codex GitHub review setup](https://learn.chatgpt.com/docs/third-party/github)
