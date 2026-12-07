@@ -1,0 +1,56 @@
+name: Claude PR handoff
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: read
+  id-token: write
+
+jobs:
+  respond:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.type == 'User' &&
+      github.event.comment.user.login == github.repository_owner &&
+      github.event.comment.author_association == 'OWNER' &&
+      startsWith(github.event.comment.body, '@claude ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: claude-pr-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Verify this is an open portfolio PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          eligible=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" \
+            --jq '.state == "open" and .base.ref == "main" and .head.ref != "main" and .head.repo.full_name == .base.repo.full_name')
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+          if [[ "$eligible" != "true" ]]; then
+            echo "::notice::Claude only runs on open, same-repository feature PRs into main."
+          fi
+      - name: Check Claude subscription credential
+        if: steps.pr.outputs.eligible == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]]; then
+            echo "::error::Set CLAUDE_CODE_OAUTH_TOKEN as an Actions secret before requesting a revision."
+            exit 1
+          fi
+      - name: Respond on the PR
+        if: steps.pr.outputs.eligible == 'true'
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
+        env:
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allow_fork_prs: 'false'
+          include_comments_by_actor: '${{ github.repository_owner }},chatgpt-codex-connector[bot],claude[bot]'
+          claude_args: '--max-turns 12'
