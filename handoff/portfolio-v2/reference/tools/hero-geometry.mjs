@@ -5,6 +5,8 @@
 // Coordinates: hero box, origin top-left, y down. The pivot is above the hero (negative y).
 // A positive angle swings the tag to the right. The cord is the straight line pivot -> tag.
 
+import { pathToFileURL } from 'node:url'
+
 const RAD = Math.PI / 180
 
 /**
@@ -30,9 +32,9 @@ export function heroGeometry({ vw, H, union, tag, touch }) {
   // edge there (the outgoing question hidden, Layer A fully shown). The union covers the incoming question too.
   const needRight = union.right + CLEAR + MARGIN - cx
   const AreqRight = Math.atan(needRight / (union.top - pivotY)) / RAD
-  // Left extreme: the cord is furthest right at the text's BOTTOM corner; it must clear the left edge there.
+  // Left extreme: mirrored, the cord leans left, so it is furthest RIGHT at the text's TOP corner (REVIEW-codex-2).
   const needLeft = cx - (union.left - CLEAR - MARGIN)
-  const AreqLeft = Math.atan(needLeft / (union.bottom - pivotY)) / RAD
+  const AreqLeft = Math.atan(needLeft / (union.top - pivotY)) / RAD
   const Areq = Math.max(AreqRight, AreqLeft)
 
   // Tag centre must stay tapHalf inside both edges at the extremes.
@@ -64,7 +66,7 @@ export function fitHeadline({ vw, H, lines, touch, sizes }) {
 }
 
 // --- Demo: the reference wording on the boards (em widths measured from Archivo 900 / 112% / -0.02em) ---
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const demo = {
     a: 7.461, // ASK DANIEL.
     questions: [
@@ -85,7 +87,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         : 'FALLBACK: no size fits; use the static composition',
     )
   }
-}
 
   // Widest line (in em) that still passes at the smallest size, for each narrow screen, with 4-line and 2-line questions.
   for (const [vw, H] of [[430, 932], [390, 780], [360, 740], [320, 568]]) {
@@ -98,5 +99,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       }
       out.push(`${rows}-line questions: widest line ≤ ${best.toFixed(2)} em (≈ ${Math.floor(best / 0.78)} capitals at 28px)`)
     }
-    if (import.meta.url === `file://${process.argv[1]}`) console.log(`${vw}x${H}`.padEnd(10), out.join(' · '))
+    console.log(`${vw}x${H}`.padEnd(10), out.join(' · '))
   }
+}

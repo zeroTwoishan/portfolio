@@ -12,6 +12,8 @@
 //   node pile.mjs slots 272 36 13 13 10    > ../data/skills-slots-mobile-272.json
 // Chip widths here are estimated (0.54 em per character). Production measures the real server-rendered chips.
 
+import { pathToFileURL } from 'node:url'
+
 export const LABELS = ['C++', 'JavaScript', 'Python', 'C', 'Java (basics)', 'React', 'Vite', 'Tailwind CSS', 'React Router', 'Chakra UI', 'Node.js', 'Express', 'REST APIs', 'JWT', 'MongoDB', 'Git', 'GitHub Actions', 'Docker', 'Linux', 'Vercel', 'Chrome Extensions', 'NumPy', 'pandas', 'Learning ML']
 
 export function mulberry32(a) {
@@ -106,7 +108,7 @@ export function wrapSlots({ W, CH, font, padX, gap = 10, widths }) {
   return { params: { W, CH, font, padX, gap }, rows: y / (CH + gap) + 1, height: y + CH, chips }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, ...n] = process.argv.slice(2)
   const a = n.map(Number)
   const out = mode === 'slots'
