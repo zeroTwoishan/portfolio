@@ -1,0 +1,79 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { withLeetcode, withGithub, withPrs } from './stats-guard.mjs'
+
+const ctx = { username: 'u', today: '2026-12-09', heatStart: '2026-12-01' }
+const saved = () => ({
+  leetcode: { username: 'u', solved: 348, easy: 163, medium: 173, hard: 12, ranking: 421641, heat: { start: '2025-12-07', levels: '0' }, updatedAt: '2026-12-08' },
+  github: { username: 'u', publicRepos: 14, contributionsLastYear: 441, prsAuthored: 96, prsMerged: 91, heat: { start: '2025-12-07', levels: '0' }, updatedAt: '2026-12-08' },
+})
+// The script assigns only what these return, so a throw keeps the saved entry; this also checks nothing was mutated.
+const keepsSaved = (fn) => {
+  const stats = saved()
+  assert.throws(() => fn(stats))
+  assert.deepEqual(stats, saved())
+}
+
+const leetcode = (acSubmissionNum) => ({
+  matchedUser: {
+    submitStatsGlobal: { acSubmissionNum },
+    profile: { ranking: 400000 },
+    userCalendar: { submissionCalendar: JSON.stringify({ [Date.parse('2026-12-02') / 1000]: 3 }) },
+  },
+})
+const counts = [{ difficulty: 'All', count: 350 }, { difficulty: 'Easy', count: 164 }, { difficulty: 'Medium', count: 174 }, { difficulty: 'Hard', count: 12 }]
+
+test('a valid LeetCode payload replaces the saved entry', () => {
+  const next = withLeetcode(saved(), leetcode(counts), ctx)
+  assert.deepEqual(next.leetcode, {
+    username: 'u', solved: 350, easy: 164, medium: 174, hard: 12, ranking: 400000,
+    heat: { start: '2026-12-01', levels: '020000000' }, updatedAt: '2026-12-09',
+  })
+  assert.deepEqual(next.github, saved().github)
+})
+
+test('an incomplete LeetCode payload (HTTP 200, empty counts) keeps the saved entry', () => {
+  keepsSaved((s) => withLeetcode(s, leetcode([]), ctx))
+  keepsSaved((s) => withLeetcode(s, leetcode(undefined), ctx))
+  keepsSaved((s) => withLeetcode(s, leetcode(counts.slice(1)), ctx)) // no "All"
+  keepsSaved((s) => withLeetcode(s, leetcode([{ ...counts[0], count: '350' }, ...counts.slice(1)]), ctx))
+  keepsSaved((s) => withLeetcode(s, { matchedUser: null }, ctx))
+  keepsSaved((s) => withLeetcode(s, undefined, ctx))
+})
+
+const days = Array.from({ length: 371 }, (_, i) => `<td data-date="${new Date(Date.parse('2025-12-07') + i * 86_400_000).toISOString().slice(0, 10)}" data-level="${i % 5}"></td>`).join('\n')
+const page = (heading) => `<h2>\n  ${heading}\n</h2>\n<table>${days}</table>`
+
+test('a valid GitHub payload replaces the counts and keeps the PR numbers', () => {
+  const next = withGithub(saved(), { public_repos: 15 }, page('1,234 contributions in the last year'), ctx)
+  assert.equal(next.github.publicRepos, 15)
+  assert.equal(next.github.contributionsLastYear, 1234)
+  assert.equal(next.github.heat.start, '2025-12-07')
+  assert.equal(next.github.heat.levels.length, 371)
+  assert.equal(next.github.prsMerged, 91)
+  assert.equal(next.github.updatedAt, '2026-12-09')
+})
+
+test('a GitHub payload missing the count, repos or heat keeps the saved entry', () => {
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, page('Contributions'), ctx))
+  keepsSaved((s) => withGithub(s, {}, page('434 contributions in the last year'), ctx))
+  keepsSaved((s) => withGithub(s, { public_repos: '15' }, page('434 contributions in the last year'), ctx))
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, '<h2>434 contributions in the last year</h2>', ctx))
+})
+
+const prs = (authored, merged) => ({ data: { user: { authored: { totalCount: authored }, merged: { totalCount: merged } } } })
+
+test('valid PR counts replace the saved ones, and a true zero is kept', () => {
+  assert.deepEqual(withPrs(saved(), prs(97, 92)).github, { ...saved().github, prsAuthored: 97, prsMerged: 92 })
+  assert.equal(withPrs({ github: {} }, prs(0, 0)).github.prsMerged, 0)
+})
+
+test('a PR payload with a non-numeric or missing count, errors, or a drop keeps the saved entry', () => {
+  keepsSaved((s) => withPrs(s, prs(97, 'ninety')))
+  keepsSaved((s) => withPrs(s, prs(97, null)))
+  keepsSaved((s) => withPrs(s, prs(97, -1)))
+  keepsSaved((s) => withPrs(s, prs(97, 1.5)))
+  keepsSaved((s) => withPrs(s, { data: { user: { authored: { totalCount: 97 } } } }))
+  keepsSaved((s) => withPrs(s, { errors: [{ message: 'Bad credentials' }] }))
+  keepsSaved((s) => withPrs(s, prs(90, 85))) // fewer than the saved 96: the token lost access
+})
