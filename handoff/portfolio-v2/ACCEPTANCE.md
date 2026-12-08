@@ -23,9 +23,9 @@ The PR is ready for Ishan when every box is true. Claude Code ticks these in the
 
 ## Design fidelity (against SPEC.md and the boards)
 - [ ] Section order and colours: Hero (orange), About (paper), Experience (ink), Projects + Skills (paper), Education (orange), Credentials (paper), Contact (ink), footer (orange).
-- [ ] Archivo is the only typeface, using the sizes and settings in SPEC.md §3. Section titles never wrap: one line at 320, 390 and 1440.
+- [ ] Archivo is the only typeface, using the sizes and settings in SPEC.md §3. Section titles never wrap on their own: one line at 320, 390 and 1440, except the intentional break in "MEET / ISHAN."
 - [ ] Desktop at 1440 and mobile at 390 match the Main and Mobile boards. Screenshots of both are in the PR, plus 820 (tablet) and 320.
-- [ ] Hero headlines: the geometry fit result for each test size (320, 360, 390, 430, 820, 1024, 1440) is in the PR: the chosen font size, or "static composition". Screenshots of each question at 390 and 1440, and of the static composition at 320. [3]
+- [ ] Hero headlines: the geometry fit result for each test size (320, 360, 390, 430, 820, 1024, 1440) is in the PR: the chosen font size, or "static composition". Screenshots of each question at 390 and 1440, and of the static composition at 320 when the final copy falls back there (or with the reference wording, which does). [3]
 - [ ] Under 1024 every project card shows its preview inline; Darkroom's is the last-frame poster; LitGit's is the "Two ways into one repo" diagram. [7, creative]
 - [ ] No glows, gradients or blur effects anywhere.
 
@@ -47,7 +47,7 @@ The PR is ready for Ishan when every box is true. Claude Code ticks these in the
 - [ ] Text reveals, text roll, arrow shift, split-flap and the magnetic send button with its tag swing all match MOTION.md.
 
 ## Access and safety
-- [ ] With `prefers-reduced-motion: reduce`: no intro, no physics, no parallax or sag. Every effect shows its still state, and the hero shows the static pose with a "Swing it" button.
+- [ ] With `prefers-reduced-motion: reduce`: no intro, no physics, no parallax or sag. Every effect shows its still state, and the hero shows the static pose, with a "Swing it" button only where a swing fits (none where the geometry fails).
 - [ ] **Focus during the intro** [1]:
   - pressing Tab during the first second shows the focused nav link and its ring through the focus window, at full opacity;
   - a refresh at `/#projects` followed by Tab shows the focused Projects link through the window, and the page has not moved;
@@ -89,7 +89,7 @@ The PR is ready for Ishan when every box is true. Claude Code ticks these in the
   - also at 860 px wide: at most 6 rows, no overlaps;
   - a resize narrower after sleep keeps every chip inside and re-settles without overlaps;
   - compact: `wrapSlots` reproduces `skills-slots-mobile-342.json` (8 rows) and `-272.json` (10 rows).
-- [ ] `src/motion/physics/spring.test.js`: the drop-menu and sag springs settle within tolerance, the overshoot matches their damping ratio, and the menu drop distance matches the formula at 568, 360 and 1180 px high.
+- [ ] `src/motion/physics/spring.test.js`: the drop-menu and sag springs settle within tolerance (|x − target| < 0.5 and |v| < 0.5, `SETTLE` in spring.js), the overshoot matches their damping ratio, and the menu drop distance matches the formula at 568, 360 and 1180 px high.
 - [ ] `src/motion/physics/flap.test.js`: every split-flap sequence ends on the target digit, including 0.
 - [ ] `src/data/stats.test.js` (or the existing data tests) [9], with fixtures:
   - a true zero (e.g. 0 PRs merged) renders 0 and appears in the sentence;

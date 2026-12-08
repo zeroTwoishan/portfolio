@@ -126,7 +126,7 @@ Breakpoints:
   - **Readable mid-swing.** Limits are in em of Archivo 900 at 112%, because capitals vary a lot in width:
     - Layer A is one line. Each question is 2–4 lines.
     - To swing on every phone from 360 px up, keep the widest line of Layer A and of every question at **7.2 em or less (about 9 capitals)**. At 390 px the 4-line limit is 8.2 em; at 320 px it is 5.65 em.
-    - Wider copy is allowed. A screen where no headline size passes the geometry simply gets the **static composition** (the reduced-motion hero: whole headline white, first question as an ink kicker, "Swing it" button). With the reference wording that happens at 360 and 320 px, and that is acceptable.
+    - Wider copy is allowed. A screen where no headline size passes the geometry simply gets the **static composition** (the reduced-motion hero: whole headline white, first question as an ink kicker, no swing and no button). A reduced-motion visitor gets the same composition with a "Swing it" button only where a swing fits (MOTION.md §2). With the reference wording that happens at 360 and 320 px, and that is acceptable.
     - The static composition itself must fit at 320 px without wrapping on its own.
     - Check with `reference/tools/hero-geometry.mjs` (`fitHeadline`), then with the real component at 320, 360, 390, 430, 820, 1024 and 1440 px.
   - **Line breaks:** set by hand, in the data. Nothing may wrap on its own or hyphenate unexpectedly.

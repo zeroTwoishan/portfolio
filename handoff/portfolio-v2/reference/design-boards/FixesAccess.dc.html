@@ -149,7 +149,7 @@ class Component extends DCLogic {
     return { phones: [
       { w: 320, h: 568, drop: 448, menuTop: 64, gap: 8, fs: 30, links: mk(0), scroll: false, thumbTop: 0, thumbH: 0, title: '320 × 568, open.', note: 'Drop 448 px; all seven links and the email fit. Focus starts on About.' },
       { w: 480, h: 270, drop: 180, menuTop: -42, gap: 6, fs: 22, links: mk(5), scroll: true, thumbTop: 96, thumbH: 72, title: 'Phone in landscape, 640 × 360, at 75%.', note: 'Drop 240 px (height − 120). The links don\'t fit, so the menu panel scrolls; shown scrolled to the end with Contact focused and the email in view.' },
-      { w: 328, h: 472, drop: 224, menuTop: 56, gap: 4, fs: 18, links: mk(-1), scroll: false, thumbTop: 0, thumbH: 0, title: 'Tablet 820 × 1180 at 40%.', note: 'Same menu (under 1024). Drop 560 px; links 44 px.' }
+      { w: 328, h: 472, drop: 283, menuTop: 56, gap: 4, fs: 18, links: mk(-1), scroll: false, thumbTop: 0, thumbH: 0, title: 'Tablet 820 × 1180 at 40%.', note: 'Same menu (under 1024). Drop 708 px (max(0.6 × 1180, min(1180 − 120, 560))); links 44 px.' }
     ] };
   }
 }
