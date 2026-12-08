@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pendulum — keyframes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+  <p class="lab" style="margin: 0 0 12px; color: #6A5E55">Motion study · hero pendulum · 1440×900 hero shown at 29%</p>
+  <h1 class="disp" style="font-size: 64px; margin-bottom: 16px">Keyframes</h1>
+  <p style="margin: 0 0 48px; max-width: 760px; font-size: 16px; line-height: 1.55">Two headline layers sit on top of each other. The cord is the clip edge: everything left of the cord shows layer A (white primary line), everything right of it shows layer B (ink question). The pivot is 0.8× hero height above the viewport, so the cord enters the hero at a different x each frame.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 48px">
+    <sc-for list="{{frames}}" as="f" hint-placeholder-count="5">
+      <figure style="margin: 0">
+        <div style="position: relative; width: 416px; height: 260px; background: #E8693F; overflow: hidden; border-radius: 6px">
+          <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{f.clipA}}">
+            <p class="disp" style="font-size: 28px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+          </div>
+          <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{f.clipB}}">
+            <p class="disp" style="font-size: 28px; color: #1F1612; text-align: center; white-space: pre-line">{{f.q}}</p>
+          </div>
+          <sc-if value="{{f.arc}}" hint-placeholder-val="{{false}}">
+            <svg width="416" height="260" viewBox="0 0 416 260" aria-hidden="true" style="position: absolute; inset: 0"><path d="M53.3 175 A413 413 0 0 0 362.7 175" fill="none" stroke="#1F1612" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.55"></path><rect x="40" y="162" width="26" height="26" rx="8" fill="none" stroke="#1F1612" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.55" transform="rotate(22 53 175)"></rect></svg>
+          </sc-if>
+          <div aria-hidden="true" style="position: absolute; left: 207.5px; top: -208px; width: 1.2px; height: 396px; background: #1F1612; transform-origin: 50% 0; transform: rotate({{f.rot}}deg)">
+            <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+              <span style="width: 5px; height: 5px; border: 1.2px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -1px"></span>
+              <span style="width: 26px; height: 26px; border-radius: 8px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-size: 9px; box-shadow: 0 7px 9px -3px rgba(31,22,18,0.45)">IK</span>
+            </div>
+          </div>
+          <span class="lab" style="position: absolute; left: 12px; top: 10px; background: #1F1612; color: #F3F0EA; padding: 4px 8px; border-radius: 4px">{{f.tag}}</span>
+        </div>
+        <figcaption style="margin-top: 16px">
+          <p style="margin: 0 0 6px; font-size: 17px; font-weight: 800">{{f.title}}</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A3F38">{{f.cap}}</p>
+        </figcaption>
+      </figure>
+    </sc-for>
+    <div style="border: 1.5px solid #1F1612; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5">
+      <p class="lab" style="margin: 0">Swing values</p>
+      <p style="margin: 0"><b>Period</b> 3.2 s per full swing (left → right → left), measured from the clip.</p>
+      <p style="margin: 0"><b>Amplitude</b> ±22° desktop, ±12.5° mobile.</p>
+      <p style="margin: 0"><b>Curve</b> φ(t) = −A·cos(2πt / T). Pure pendulum, no easing library.</p>
+      <p style="margin: 0"><b>Bob</b> rotates with the cord; shadow stays below it.</p>
+      <p style="margin: 0"><b>Swap</b> next question loads at the right extreme, while layer B is fully hidden.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 64px; border-top: 1.5px solid #1F1612; padding-top: 24px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 16px">
+      <p style="margin: 0; font-size: 17px; font-weight: 800">Two swings, 0 – 6.4 s</p>
+      <p style="margin: 0; font-size: 13px; color: #4A3F38">Up = cord to the right. Shaded band = cord is crossing the headline (wipe visible), about 0.55 s per pass.</p>
+    </div>
+    <svg width="1312" height="230" viewBox="0 0 1312 230" role="img" aria-label="Cord angle over time: a cosine from minus 22 to plus 22 degrees, period 3.2 seconds, with the question swapping at each right extreme">
+      <rect x="0" y="65" width="1312" height="64" fill="#E8693F" opacity="0.22"></rect>
+      <line x1="0" y1="100" x2="1312" y2="100" stroke="#1F1612" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"></line>
+      <path d="M0.0 164.0 L32.8 160.9 L65.6 151.8 L98.4 137.6 L131.2 119.8 L164.0 100.0 L196.8 80.2 L229.6 62.4 L262.4 48.2 L295.2 39.1 L328.0 36.0 L360.8 39.1 L393.6 48.2 L426.4 62.4 L459.2 80.2 L492.0 100.0 L524.8 119.8 L557.6 137.6 L590.4 151.8 L623.2 160.9 L656.0 164.0 L688.8 160.9 L721.6 151.8 L754.4 137.6 L787.2 119.8 L820.0 100.0 L852.8 80.2 L885.6 62.4 L918.4 48.2 L951.2 39.1 L984.0 36.0 L1016.8 39.1 L1049.6 48.2 L1082.4 62.4 L1115.2 80.2 L1148.0 100.0 L1180.8 119.8 L1213.6 137.6 L1246.4 151.8 L1279.2 160.9 L1312.0 164.0" fill="none" stroke="#1F1612" stroke-width="2.5" stroke-linejoin="round"></path>
+      <circle cx="4" cy="164" r="6" fill="#1F1612"></circle><circle cx="164" cy="100" r="6" fill="#FFFFFF" stroke="#1F1612" stroke-width="2"></circle><circle cx="328" cy="36" r="6" fill="#E8693F" stroke="#1F1612" stroke-width="2"></circle><circle cx="492" cy="100" r="6" fill="#FFFFFF" stroke="#1F1612" stroke-width="2"></circle><circle cx="656" cy="164" r="6" fill="#1F1612"></circle><circle cx="984" cy="36" r="6" fill="#E8693F" stroke="#1F1612" stroke-width="2"></circle><circle cx="1308" cy="164" r="6" fill="#1F1612"></circle>
+      <text x="4" y="196" font-family="Archivo, sans-serif" font-size="12" fill="#1F1612">0 s · 1 Left: question A</text>
+      <text x="140" y="128" font-family="Archivo, sans-serif" font-size="12" fill="#1F1612">0.8 s · 2 cross</text>
+      <text x="290" y="22" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#1F1612">1.6 s · 3 Right: swap → B</text>
+      <text x="468" y="128" font-family="Archivo, sans-serif" font-size="12" fill="#1F1612">2.4 s · 4 cross</text>
+      <text x="610" y="196" font-family="Archivo, sans-serif" font-size="12" fill="#1F1612">3.2 s · Left: question B</text>
+      <text x="946" y="22" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#1F1612">4.8 s · swap → A</text>
+      <text x="1200" y="196" font-family="Archivo, sans-serif" font-size="12" fill="#1F1612">6.4 s</text>
+      <text x="0" y="224" font-family="Archivo, sans-serif" font-size="12" fill="#6A5E55">Pauses when the hero leaves the viewport or the tab is hidden; resumes from the same phase.</text>
+    </svg>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = 260, P = 208, C = 208;
+    const mk = (deg) => {
+      const t = Math.tan(deg * Math.PI / 180);
+      const x0 = (C + P * t).toFixed(1), x1 = (C + (P + H) * t).toFixed(1);
+      return {
+        rot: -deg,
+        clipA: 'polygon(0 0, ' + x0 + 'px 0, ' + x1 + 'px 100%, 0 100%)',
+        clipB: 'polygon(' + x0 + 'px 0, 100% 0, 100% 100%, ' + x1 + 'px 100%)'
+      };
+    };
+    const A = 'Need\nproduct-\nled\ngrowth?', B = 'Need SEO &\ncontent?';
+    return { frames: [
+      Object.assign(mk(-22), { tag: '1 · 0 s', q: A, arc: false, title: 'Left extreme', cap: 'Cord is left of every glyph. Layer B shows in full: the question reads in ink.' }),
+      Object.assign(mk(0), { tag: '2 · 0.8 s', q: A, arc: false, title: 'Crossover (moving right)', cap: 'Text changes here. Glyphs left of the cord flip to white “Ask…”, glyphs right of it stay ink. The wipe lasts about 0.55 s.' }),
+      Object.assign(mk(22), { tag: '3 · 1.6 s', q: B, arc: false, title: 'Right extreme: swap point', cap: 'Cord is right of every glyph, so layer A shows in full. Layer B is hidden, so the next question loads now.' }),
+      Object.assign(mk(-4), { tag: '4 · 2.4 s', q: B, arc: false, title: 'Return crossover (moving left)', cap: 'The cord pulls white back to the left and uncovers the new question in ink.' }),
+      Object.assign(mk(22), { tag: 'Rest', q: A, arc: true, title: 'Resting state: held at the right', cap: 'First paint, reduced motion, and the end of the touch loop: bob held at the right, primary line fully readable. On load it is released after 600 ms.' })
+    ] };
+  }
+}
+</script>
+</body>
+</html>

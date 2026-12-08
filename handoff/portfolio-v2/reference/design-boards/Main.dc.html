@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio V2 — Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(24px,8vw,120px);box-sizing:content-box}
+.sec{padding:144px 0}
+.lab{font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:0.22em}a:hover{text-decoration-thickness:2px}
+</style>
+</helmet>
+<div style="font-family: Archivo, sans-serif; font-stretch: 100%; color: #1F1612; background: #F3F0EA; min-width: 0">
+
+<!-- HERO · burnt orange, pendulum frozen mid-swing (cord at -9°) -->
+<section aria-labelledby="hero-h" style="position: relative; height: 900px; background: #E8693F; overflow: hidden">
+  <header style="position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 48px">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 17px"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 7px; background: #1F1612; color: #E8693F; font-size: 10px; font-weight: 900; display: grid; place-items: center">IK</span><span><b style="font-weight: 800">Ishan</b> Keshari</span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; font-weight: 500">
+      <a href="#about" style="text-decoration: none">About</a><a href="#experience" style="text-decoration: none">Experience</a><a href="#projects" style="text-decoration: none">Projects</a><a href="#skills" style="text-decoration: none">Skills</a><a href="#education" style="text-decoration: none">Education</a>
+    </nav>
+    <a href="#cv" style="background: #1F1612; color: #F3F0EA; text-decoration: none; border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 700; min-height: 44px; box-sizing: border-box; display: flex; align-items: center">CV ↓</a>
+  </header>
+
+  <!-- Layer A: left of cord. Primary line, white -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, calc(50% - 114px) 0, calc(50% - 257px) 100%, 0 100%)">
+    <p class="disp" style="font-size: 96px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+  </div>
+  <!-- Layer B: right of cord. Rotating question, ink -->
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: polygon(calc(50% - 114px) 0, 100% 0, 100% 100%, calc(50% - 257px) 100%)">
+    <h1 id="hero-h" class="disp" style="font-size: 96px; color: #1F1612; text-align: center">Need<br>product-<br>led<br>growth?</h1>
+  </div>
+
+  <!-- Pendulum: pivot 720px above the hero, centred; cord = wipe edge -->
+  <div aria-hidden="true" style="position: absolute; z-index: 2; left: calc(50% - 1px); top: -720px; width: 2px; height: 1372px; background: #1F1612; transform-origin: 50% 0; transform: rotate(9deg)">
+    <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+      <span style="width: 12px; height: 12px; border: 2.5px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -3px"></span>
+      <span style="width: 88px; height: 88px; border-radius: 26px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 30px; letter-spacing: -0.03em; box-shadow: 0 22px 30px -10px rgba(31,22,18,0.45), inset 0 1px 0 rgba(255,255,255,0.08)">IK</span>
+    </div>
+  </div>
+
+  <div style="position: absolute; z-index: 3; left: 0; right: 0; bottom: 48px; text-align: center">
+    <p class="lab" style="margin: 0 0 8px">Full-stack developer · learning ML</p>
+    <p style="margin: 0; font-size: 13px"><a href="mailto:ivankaishan09092007@gmail.com">ivankaishan09092007@gmail.com</a></p>
+  </div>
+  <button type="button" aria-pressed="false" style="position: absolute; z-index: 3; right: 48px; bottom: 40px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #1F1612; background: #E8693F; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px; cursor: pointer"><span aria-hidden="true">❚❚</span> Pause swing</button>
+</section>
+
+<!-- ABOUT · paper, hanging portrait -->
+<section id="about" class="sec" style="position: relative; background: #F3F0EA">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; justify-content: space-between">
+    <div style="flex: 1 1 560px; max-width: 640px">
+      <h2 class="disp" style="font-size: 104px">Meet<br>Ishan.</h2>
+      <p style="margin: 40px 0 0; font-size: 19px; line-height: 1.6">I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days (348 so far), and I'm learning machine learning from scratch with CampusX's 100 Days of ML.</p>
+    </div>
+    <div style="flex: 0 0 300px; position: relative; margin-top: -144px; padding-top: 112px; display: flex; flex-direction: column; align-items: center">
+      <span aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 1.5px; height: 112px; background: #1F1612"></span>
+      <span aria-hidden="true" style="width: 14px; height: 14px; border: 2.5px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -4px; background: #F3F0EA; position: relative; z-index: 1"></span>
+      <figure style="margin: 0; width: 280px; height: 340px; border: 4px solid #1F1612; border-radius: 64px; overflow: hidden; box-sizing: border-box; box-shadow: 0 34px 44px -22px rgba(31,22,18,0.5); transform: rotate(-1.5deg); transform-origin: 50% 0">
+        <img src="/_blob/62470888d823321b4008b0a16459b988" alt="Portrait of Ishan Keshari" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE · dark -->
+<section id="experience" class="sec" style="background: #1F1612; color: #F3F0EA">
+  <div class="wrap">
+    <h2 class="disp" style="font-size: 104px; margin-bottom: 80px">Experience</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; border-left: 1.5px solid #3A2E27; display: flex; flex-direction: column; gap: 64px">
+      <li style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+        <span aria-hidden="true" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: #E8693F"></span>
+        <p style="margin: 2px 0 0 32px; font-size: 13px; color: #B3A79E">Dec 2026 – Jan 2027<br>Incoming</p>
+        <div style="max-width: 720px">
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800">Research Intern (Winter)</h3>
+          <p style="margin: 4px 0 14px; font-size: 14px; color: #B3A79E">NLP Lab · IIT Bhubaneswar</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E4DDD5">LLM output annotation under Dr. Abhik Jana.</p>
+        </div>
+      </li>
+      <li style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+        <span aria-hidden="true" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: #E8693F"></span>
+        <p style="margin: 2px 0 0 32px; font-size: 13px; color: #B3A79E">Aug 2026 – Present</p>
+        <div style="max-width: 720px">
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800">Full-Stack Developer</h3>
+          <p style="margin: 4px 0 14px; font-size: 14px; color: #B3A79E">Team XCEED · NIT Jalandhar</p>
+          <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #E4DDD5">Core contributor to the Learning module of XCEED, the institute's in-house platform for attendance, timetables and teaching (web, Android and iOS), with 260+ GitHub contributions to the team's repositories in 2026.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #E4DDD5">
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Runs and auto-checks students' Python and C notebook submissions in the browser against hidden test cases, replacing PDF uploads.</li>
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Quiz timer enforced on the server; answer keys never reach the student's browser.</li>
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Student onboarding from the institute's ERP roster (.xlsx), with email invitations.</li>
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Timetable integration, plus a node-cron job that reminds faculty at 9 AM to set up missing classrooms.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROJECTS · paper -->
+<section id="projects" style="background: #F3F0EA; padding: 144px 0 72px">
+  <div class="wrap">
+    <h2 class="disp" style="font-size: 104px; margin-bottom: 80px">Projects</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; row-gap: 64px">
+      <article style="border-top: 1.5px solid #1F1612; padding-top: 24px">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">Darkroom</h3><span class="lab" style="color: #6A5E55">2026 · Live</span></div>
+        <p style="margin: 12px 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Preview edits in the browser. Render once on Apply.</p>
+        <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55">A photo editor that runs in the browser and does the real work on a server: live preview, one Apply, non-destructive versions.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">Node.js · Express · MongoDB · Sharp · React 19 · Docker</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://darkroom-ishan.vercel.app">Live demo ↗</a><a href="https://github.com/zeroTwoishan/image-processing-service">Repository ↗</a></p>
+      </article>
+      <article style="border-top: 1.5px solid #1F1612; padding-top: 24px">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">XCEED Learning</h3><span class="lab" style="color: #6A5E55">2026 · In use</span></div>
+        <p style="margin: 12px 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Run lab code in the browser. Grade it against hidden tests.</p>
+        <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55">The learning module of XCEED, NIT Jalandhar's in-house platform. Code runs in the browser and is marked automatically against hidden test cases.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">React · Node.js · Express · MongoDB · JWT · node-cron</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://github.com/zeroTwoishan/AMS-with-TimeTable/tree/main/server/src/modules/learningModule">Repository ↗</a></p>
+      </article>
+      <article style="border-top: 1.5px solid #1F1612; padding-top: 24px">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">CineScope</h3><span class="lab" style="color: #6A5E55">2026 · Live</span></div>
+        <p style="margin: 12px 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Two APIs, one search. TMDB and AniList share one card.</p>
+        <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55">One place to explore movies, TV series and anime, with trailers and a personal watchlist.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">React 19 · Vite · Tailwind CSS v4 · TMDB · AniList GraphQL</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://cine-scope-zeta-five.vercel.app">Live demo ↗</a><a href="https://github.com/zeroTwoishan/cine-scope">Repository ↗</a></p>
+      </article>
+      <article style="border-top: 1.5px solid #1F1612; padding-top: 24px">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">LitGit</h3><span class="lab" style="color: #6A5E55">2026 · From repo</span></div>
+        <p style="margin: 12px 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Commit each accepted solution. Backfill the rest in one sync.</p>
+        <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55">A Chrome extension that commits every accepted LeetCode solution to GitHub, with the problem statement and runtime and memory stats.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">JavaScript · Chrome Extensions (MV3) · GitHub API</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://github.com/zeroTwoishan/LitGit">Repository ↗</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS · paper (continues) -->
+<section id="skills" style="background: #F3F0EA; padding: 72px 0 144px">
+  <div class="wrap">
+    <h2 class="disp" style="font-size: 104px; margin-bottom: 56px">Skills</h2>
+    <ul aria-label="Technologies" style="list-style: none; margin: 0; padding: 0; position: relative; height: 230px; font-size: 15px; font-weight: 600"><li style="position: absolute; left: 3px; top: 188px; width: 56px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-1.4deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">C++</li><li style="position: absolute; left: 206px; top: 188px; width: 113px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(0.9deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">JavaScript</li><li style="position: absolute; left: 359px; top: 188px; width: 81px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-2.8deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Python</li><li style="position: absolute; left: 597px; top: 188px; width: 40px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(0.3deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">C</li><li style="position: absolute; left: 706px; top: 188px; width: 137px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-2deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Java (basics)</li><li style="position: absolute; left: 932px; top: 188px; width: 73px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-2.9deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">React</li><li style="position: absolute; left: 0px; top: 146px; width: 64px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-1.5deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Vite</li><li style="position: absolute; left: 199px; top: 146px; width: 129px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(1.7deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Tailwind CSS</li><li style="position: absolute; left: 468px; top: 188px; width: 129px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-1.3deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">React Router</li><li style="position: absolute; left: 637px; top: 146px; width: 105px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-2.4deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Chakra UI</li><li style="position: absolute; left: 756px; top: 146px; width: 89px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(1.7deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Node.js</li><li style="position: absolute; left: 910px; top: 146px; width: 89px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(2.9deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Express</li><li style="position: absolute; left: 94px; top: 188px; width: 105px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(2.8deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">REST APIs</li><li style="position: absolute; left: 212px; top: 104px; width: 56px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(2.7deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">JWT</li><li style="position: absolute; left: 464px; top: 146px; width: 89px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(2.7deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">MongoDB</li><li style="position: absolute; left: 652px; top: 104px; width: 56px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(0.9deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Git</li><li style="position: absolute; left: 742px; top: 104px; width: 145px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-1.2deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">GitHub Actions</li><li style="position: absolute; left: 955px; top: 104px; width: 81px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(1.9deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Docker</li><li style="position: absolute; left: 11px; top: 104px; width: 73px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-0.2deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Linux</li><li style="position: absolute; left: 364px; top: 146px; width: 81px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-1.9deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Vercel</li><li style="position: absolute; left: 445px; top: 104px; width: 170px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(0.3deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Chrome Extensions</li><li style="position: absolute; left: 661px; top: 62px; width: 73px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(-0.1deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">NumPy</li><li style="position: absolute; left: 782px; top: 62px; width: 81px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #1F1612; color: #F3F0EA; white-space: nowrap; transform: rotate(2.1deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">pandas</li><li style="position: absolute; left: 903px; top: 62px; width: 121px; height: 42px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; background: #E8693F; color: #1F1612; white-space: nowrap; transform: rotate(-2.1deg); box-shadow: 0 8px 12px -8px rgba(31,22,18,0.55)">Learning ML</li></ul>
+  </div>
+</section>
+
+<!-- EDUCATION · orange -->
+<section id="education" class="sec" style="background: #E8693F">
+  <div class="wrap">
+    <h2 class="disp" style="font-size: 104px; margin-bottom: 80px">Education</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; border-left: 1.5px solid rgba(31,22,18,0.35)">
+      <li style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+        <span aria-hidden="true" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #1F1612"></span>
+        <p style="margin: 2px 0 0 32px; font-size: 13px">2025 – Present</p>
+        <div>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800">B.Tech, Instrumentation and Control Engineering</h3>
+          <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">Dr B R Ambedkar National Institute of Technology Jalandhar<br>CGPA 8.44 · NITJ Data Science Club<span style="display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 4px; background: #1F1612; color: #E8693F; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: middle; line-height: 1.6">Ishan to confirm</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CREDENTIALS · paper -->
+<section id="credentials" class="sec" style="background: #F3F0EA">
+  <div class="wrap">
+    <h2 class="disp" style="font-size: 104px; margin-bottom: 80px">Credentials</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px">
+      <div>
+        <h3 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1.5px solid #1F1612; font-size: 17px; font-weight: 800">Achievements</h3>
+        <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.5"><b style="font-weight: 700">Qualified JEE Advanced</b><br><span style="color: #6A5E55">2025</span></p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5"><b style="font-weight: 700">Smart India Hackathon 2026</b><br><span style="color: #6A5E55">Selected after the NIT Jalandhar internal round</span></p>
+      </div>
+      <div>
+        <h3 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1.5px solid #1F1612; font-size: 17px; font-weight: 800">Coding profiles</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 20px"><div aria-label="348 LeetCode problems solved"><span style="display: flex; gap: 4px" aria-hidden="true"><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">3<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">4<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">8<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span></span><p style="margin: 8px 0 0; font-size: 13px; color: #6A5E55">LeetCode solved</p></div><div aria-label="434 GitHub contributions in the last year"><span style="display: flex; gap: 4px" aria-hidden="true"><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">4<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">3<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">4<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span></span><p style="margin: 8px 0 0; font-size: 13px; color: #6A5E55">Contributions</p></div><div aria-label="89 pull requests merged"><span style="display: flex; gap: 4px" aria-hidden="true"><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">8<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span><span style="position: relative; width: 34px; height: 50px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 32px">9<span style="position: absolute; left: 0; right: 0; top: 25px; height: 1px; background: #3A2E27"></span></span></span><p style="margin: 8px 0 0; font-size: 13px; color: #6A5E55">PRs merged</p></div></div>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://leetcode.com/u/ishan_zerotwo/">LeetCode ↗</a><a href="https://github.com/zeroTwoishan">GitHub ↗</a></p>
+      </div>
+      <div>
+        <h3 style="margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1.5px solid #1F1612; font-size: 17px; font-weight: 800">Languages<span style="display: inline-block; margin-left: 8px; padding: 2px 7px; border-radius: 4px; background: #1F1612; color: #E8693F; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: middle; line-height: 1.6">Ishan to confirm</span></h3>
+        <p style="margin: 0 0 10px; font-size: 15px">English</p>
+        <p style="margin: 0; font-size: 15px">Hindi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT · dark -->
+<section id="contact" style="position: relative; z-index: 1; background: #1F1612; color: #F3F0EA; padding: 144px 0 120px; border-radius: 0 0 48px 48px; box-shadow: 0 40px 60px -30px rgba(0,0,0,0.6)">
+  <div class="wrap">
+    <h2 class="disp" style="font-size: 104px; margin-bottom: 80px">Let's talk.</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 64px; justify-content: space-between">
+      <div style="flex: 1 1 280px">
+        <p class="lab" style="margin: 0 0 6px; color: #B3A79E">Location</p>
+        <p style="margin: 0 0 32px; font-size: 20px; font-weight: 700">Jalandhar, India</p>
+        <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 600">
+          <a href="https://github.com/zeroTwoishan" style="text-decoration: none; border: 1.5px solid #3A2E27; border-radius: 999px; padding: 12px 18px">GitHub ↗</a><a href="https://www.linkedin.com/in/ishan-keshari-410266398/" style="text-decoration: none; border: 1.5px solid #3A2E27; border-radius: 999px; padding: 12px 18px">LinkedIn ↗</a><a href="https://leetcode.com/u/ishan_zerotwo/" style="text-decoration: none; border: 1.5px solid #3A2E27; border-radius: 999px; padding: 12px 18px">LeetCode ↗</a>
+        </p>
+      </div>
+      <form style="flex: 1 1 520px; max-width: 600px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B3A79E">Name<input name="name" autocomplete="name" placeholder="Your name" style="height: 48px; border-radius: 10px; border: 1.5px solid #857870; background: transparent; color: #F3F0EA; padding: 0 14px; font: inherit; font-size: 15px"></label>
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B3A79E">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" style="height: 48px; border-radius: 10px; border: 1.5px solid #857870; background: transparent; color: #F3F0EA; padding: 0 14px; font: inherit; font-size: 15px"></label>
+        <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B3A79E">Message<textarea name="message" rows="5" placeholder="What are you working on?" style="border-radius: 10px; border: 1.5px solid #857870; background: transparent; color: #F3F0EA; padding: 12px 14px; font: inherit; font-size: 15px; resize: vertical"></textarea></label>
+        <div style="grid-column: 1 / -1"><button type="submit" style="background: #E8693F; color: #1F1612; border: 0; border-radius: 999px; padding: 0 24px; height: 48px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Send message</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER · revealed from underneath (sticky in the build) -->
+<footer style="background: #E8693F; color: #1F1612; padding: 120px 0 40px; margin-top: -48px">
+  <div class="wrap">
+    <p class="disp" style="font-size: 200px; line-height: 0.84">Ishan<br>Keshari</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 56px; font-size: 15px; font-weight: 700">
+      <a href="mailto:ivankaishan09092007@gmail.com" style="text-decoration: none">Email ↗</a><a href="https://github.com/zeroTwoishan" style="text-decoration: none">GitHub ↗</a><a href="https://www.linkedin.com/in/ishan-keshari-410266398/" style="text-decoration: none">LinkedIn ↗</a><a href="https://leetcode.com/u/ishan_zerotwo/" style="text-decoration: none">LeetCode ↗</a><a href="#top" style="text-decoration: none">Back to top ↑</a>
+      <span style="margin-left: auto; font-weight: 500">© 2026 Ishan Keshari</span>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

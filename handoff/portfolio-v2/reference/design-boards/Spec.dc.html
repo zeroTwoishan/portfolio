@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design spec for implementation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#6A5E55;margin:0 0 14px}
+.h{font-size:18px;font-weight:800;margin:0 0 16px;padding-bottom:10px;border-bottom:1.5px solid #1F1612}
+.row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #D9D2C8;font-size:14px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+  <p class="lab">For Claude Code · Portfolio V2 baseline</p>
+  <h1 class="disp" style="font-size: 64px; margin-bottom: 56px">Design spec</h1>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px">
+    <div>
+      <h2 class="h">Colour</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px">
+        <div style="background: #E8693F; border-radius: 8px; padding: 14px; height: 72px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px"><b>--orange</b><code>#E8693F</code></div>
+        <div style="background: #1F1612; color: #F3F0EA; border-radius: 8px; padding: 14px; height: 72px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px"><b>--ink</b><code>#1F1612</code></div>
+        <div style="background: #F3F0EA; border: 1.5px solid #D9D2C8; border-radius: 8px; padding: 14px; height: 72px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px"><b>--paper</b><code>#F3F0EA</code></div>
+        <div style="background: #FFFFFF; border: 1.5px solid #D9D2C8; border-radius: 8px; padding: 14px; height: 72px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px"><b>--white</b><code>#FFFFFF</code></div>
+      </div>
+      <div class="row"><span>--muted-on-paper</span><code>#6A5E55</code></div>
+      <div class="row"><span>--muted-on-ink</span><code>#B3A79E</code></div>
+      <div class="row"><span>--body-on-ink</span><code>#E4DDD5</code></div>
+      <div class="row"><span>--rule-on-ink</span><code>#3A2E27</code></div>
+      <div class="row"><span>--rule-on-paper</span><code>#D9D2C8</code></div>
+      <p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #4A3F38">Contrast: ink on orange 5.5:1 (body text OK). White on orange 3.2:1, so white is for display sizes only (≥ 36 px, 900 weight). Orange is never used for small text on paper.</p>
+    </div>
+
+    <div>
+      <h2 class="h">Type · Archivo (Google Fonts, variable)</h2>
+      <p class="disp" style="font-size: 44px; margin-bottom: 6px">Experience</p>
+      <p style="margin: 0 0 16px; font-size: 13px; color: #4A3F38">Display: 900, <code>font-stretch: 112%</code>, uppercase, tracking −0.02em, line-height 0.9</p>
+      <div class="row"><span>Hero headline</span><code>96 / 36 px</code></div>
+      <div class="row"><span>Section title (h2)</span><code>104 / 48 px</code></div>
+      <div class="row"><span>Item title (h3), 800</span><code>22–24 / 20–21 px</code></div>
+      <div class="row"><span>About paragraph</span><code>19 / 17 px · lh 1.6</code></div>
+      <div class="row"><span>Body</span><code>15–16 px · lh 1.55</code></div>
+      <div class="row"><span>Meta, dates</span><code>13 px</code></div>
+      <div class="row"><span>Label: 600, +0.14em, caps</span><code>12 / 11 px</code></div>
+      <p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #4A3F38">Values are desktop / mobile. Use <code>clamp()</code> between them, e.g. h2 <code>clamp(3rem, 7.2vw, 6.5rem)</code>. Load one file: <code>Archivo:wdth,wght@62..125,100..900</code>.</p>
+    </div>
+
+    <div>
+      <h2 class="h">Layout &amp; spacing</h2>
+      <div class="row"><span>Content max width</span><code>1200 px</code></div>
+      <div class="row"><span>Side gutter</span><code>clamp(24px, 8vw, 120px)</code></div>
+      <div class="row"><span>Section padding (block)</span><code>144 / 88 px</code></div>
+      <div class="row"><span>Title → content</span><code>80 / 48 px</code></div>
+      <div class="row"><span>Projects → Skills (same paper)</span><code>72 + 72 / 44 + 44 px</code></div>
+      <div class="row"><span>Timeline date column</span><code>200 px + 40 gap</code></div>
+      <div class="row"><span>Project grid</span><code>2 col, gap 64 × 80</code></div>
+      <div class="row"><span>Credentials grid</span><code>3 col, gap 56</code></div>
+      <div class="row"><span>Hero height</span><code>100svh, min 640 px</code></div>
+      <div class="row"><span>Nav height</span><code>88 / 68 px</code></div>
+      <div class="row"><span>Radii: chip · input · bob · portrait</span><code>10 · 10 · 26 · 64</code></div>
+      <div class="row"><span>Touch targets</span><code>≥ 44 px</code></div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 56px">
+    <div>
+      <h2 class="h">Section rhythm</h2>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">
+        <div style="background: #E8693F; padding: 10px 14px; border-radius: 6px">1 Hero · orange</div>
+        <div style="background: #FFFFFF; border: 1.5px solid #D9D2C8; padding: 10px 14px; border-radius: 6px">2 About · paper</div>
+        <div style="background: #1F1612; color: #F3F0EA; padding: 10px 14px; border-radius: 6px">3 Experience · ink</div>
+        <div style="background: #FFFFFF; border: 1.5px solid #D9D2C8; padding: 10px 14px; border-radius: 6px">4 Projects + 5 Skills · one paper band</div>
+        <div style="background: #E8693F; padding: 10px 14px; border-radius: 6px">6 Education · orange</div>
+        <div style="background: #FFFFFF; border: 1.5px solid #D9D2C8; padding: 10px 14px; border-radius: 6px">7 Credentials · paper</div>
+        <div style="background: #1F1612; color: #F3F0EA; padding: 10px 14px; border-radius: 6px">8 Contact · ink, with footer</div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="h">Pendulum</h2>
+      <div class="row"><span>Pivot</span><code>x 50%, y −0.8 × hero height</code></div>
+      <div class="row"><span>Bob centre</span><code>y ≈ 0.78 × hero height</code></div>
+      <div class="row"><span>Amplitude</span><code>±22° / ±12.5°</code></div>
+      <div class="row"><span>Period</span><code>3.2 s, φ = −A·cos(2πt/T)</code></div>
+      <div class="row"><span>Cord</span><code>2 px ink</code></div>
+      <div class="row"><span>Bob</span><code>88 / 56 px, ink, “IK” orange</code></div>
+      <div class="row"><span>Wipe</span><code>clip-path polygon on 2 layers</code></div>
+      <div class="row"><span>Question swap</span><code>at right extreme</code></div>
+      <p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #4A3F38">Per frame: k = tan φ; edge x at hero top = cx + pivotDepth·k, at bottom = cx + (pivotDepth + H)·k. Layer A clips left of that line, layer B right. Only <code>transform</code> and <code>clip-path</code> change. One rAF loop, paused by IntersectionObserver and <code>visibilitychange</code>. Render the rest pose on the server; start the loop after hydration.</p>
+    </div>
+
+    <div>
+      <h2 class="h">Mobile &amp; access</h2>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #2D241F; display: flex; flex-direction: column; gap: 6px">
+        <li>Same section order. Grids collapse to one column; timeline dates move above titles.</li>
+        <li>Headline drops to 36 px so “Ask Daniel.” fits 390 px. The amplitude falls to ±12.5° so the tag never leaves the screen.</li>
+        <li>Touch: 2 swings after load, then rest. Tap the tag (76 px area) for one more swing. The cord ignores touches; <code>touch-action: pan-y</code>.</li>
+        <li>Nav: name, CV pill, menu button. The menu opens a full-screen ink sheet.</li>
+        <li>Reduced motion: static hero with kicker + “Swing it” button. The portrait does not sway.</li>
+        <li>Inputs 16 px on mobile to stop iOS zoom.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

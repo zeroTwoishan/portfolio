@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pendulum — live swing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 980px; font-family: Archivo, sans-serif; color: #1F1612; background: #1F1612">
+  <section aria-label="Hero preview" style="position: relative; height: 900px; background: #E8693F; overflow: hidden">
+    <header style="position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px">
+      <span style="display: flex; align-items: center; gap: 10px; font-size: 17px"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 7px; background: #1F1612; color: #E8693F; font-size: 10px; font-weight: 900; display: grid; place-items: center">IK</span><span><b style="font-weight: 800">Ishan</b> Keshari</span></span>
+      <span style="display: flex; gap: 28px; font-size: 14px; font-weight: 500"><span>About</span><span>Experience</span><span>Projects</span><span>Skills</span><span>Education</span></span>
+      <span style="background: #1F1612; color: #F3F0EA; border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 700">CV ↓</span>
+    </header>
+    <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{clipA}}">
+      <p class="disp" style="font-size: 96px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+    </div>
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{clipB}}">
+      <p class="disp" style="font-size: 96px; color: #1F1612; text-align: center; white-space: pre-line">{{question}}</p>
+    </div>
+    <div aria-hidden="true" style="position: absolute; z-index: 2; left: 719px; top: -720px; width: 2px; height: 1372px; background: #1F1612; transform-origin: 50% 0; transform: rotate({{rot}}deg)">
+      <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+        <span style="width: 12px; height: 12px; border: 2.5px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -3px"></span>
+        <span style="width: 88px; height: 88px; border-radius: 26px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 30px; box-shadow: 0 22px 30px -10px rgba(31,22,18,0.45)">IK</span>
+      </div>
+    </div>
+    <div style="position: absolute; z-index: 3; left: 0; right: 0; bottom: 48px; text-align: center">
+      <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Full-stack developer · learning ML</p>
+      <p style="margin: 0; font-size: 13px">ivankaishan09092007@gmail.com</p>
+    </div>
+  </section>
+  <div style="height: 80px; display: flex; align-items: center; gap: 16px; padding: 0 48px; color: #F3F0EA; font-size: 14px">
+    <button type="button" onClick="{{toggle}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #E8693F; color: #1F1612; font: inherit; font-weight: 800; cursor: pointer">{{toggleLabel}}</button>
+    <button type="button" onClick="{{replay}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #4A3D35; background: transparent; color: #F3F0EA; font: inherit; font-weight: 700; cursor: pointer">Replay from rest</button>
+    <span style="color: #B3A79E">Cord {{angle}}° · period {{period}} s · temporary reference copy</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"amplitude":{"editor":"range","default":22,"min":10,"max":30,"step":1,"unit":"°"},"period":{"editor":"range","default":3.2,"min":2,"max":5,"step":0.1,"unit":"s"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: null, playing: true };
+    this.raf = 0; this.last = 0;
+  }
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.start(reduce);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.hold); }
+  T() { return Number(this.props.period ?? 3.2); }
+  start(paused) {
+    cancelAnimationFrame(this.raf); clearTimeout(this.hold);
+    this.setState({ t: this.T() / 2, playing: !paused });
+    if (paused) return;
+    this.hold = setTimeout(() => { this.last = performance.now(); this.loop(); }, 600);
+  }
+  loop() {
+    this.raf = requestAnimationFrame((now) => {
+      const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
+      if (this.state.playing) this.setState({ t: (this.state.t ?? 0) + dt });
+      this.loop();
+    });
+  }
+  renderVals() {
+    const T = this.T(), A = Number(this.props.amplitude ?? 22);
+    const t = this.state.t ?? T / 2;
+    const phi = -A * Math.cos(2 * Math.PI * t / T);
+    const k = Math.tan(phi * Math.PI / 180);
+    const x0 = (720 + 720 * k).toFixed(1), x1 = (720 + 1620 * k).toFixed(1);
+    const n = (Math.floor(t / T + 0.5) + 1) % 2;
+    const Q = ['Need\nproduct-\nled\ngrowth?', 'Need SEO &\ncontent?'];
+    return {
+      rot: (-phi).toFixed(2),
+      angle: phi.toFixed(1),
+      period: T.toFixed(1),
+      clipA: 'polygon(0 0, ' + x0 + 'px 0, ' + x1 + 'px 100%, 0 100%)',
+      clipB: 'polygon(' + x0 + 'px 0, 100% 0, 100% 100%, ' + x1 + 'px 100%)',
+      question: Q[n],
+      toggleLabel: this.state.playing ? 'Pause' : 'Play',
+      toggle: () => {
+        const playing = !this.state.playing;
+        this.last = performance.now();
+        if (playing && !this.raf) this.loop();
+        this.setState({ playing });
+      },
+      replay: () => this.start(false)
+    };
+  }
+}
+</script>
+</body>
+</html>

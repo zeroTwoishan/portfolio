@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Text motion — whole page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(24px,8vw,120px);box-sizing:content-box}
+.sec{padding:144px 0}
+.lab{font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:0.22em}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rvx{transform:translateX(-18px)}
+.rv.in,.in .rv{opacity:1;transform:none}
+.mkw{display:inline-block;overflow:hidden;vertical-align:top;padding:0.08em 0.1em 0.02em 0;margin:-0.08em 0 -0.02em}
+.wd{display:inline-block;transform:translateY(115%) rotate(6deg);transform-origin:0 100%;transition:transform .8s cubic-bezier(.2,.9,.25,1)}
+.in .wd{transform:none}
+.rule{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.in .rule{transform:none}
+.dot{transform:scale(0) rotate(45deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1) .25s}
+.in .dot{transform:none}
+.chip{opacity:0;transform:translateY(-18px) rotate(-8deg);transform-origin:50% 0;transition:opacity .3s ease-out,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.in .chip{opacity:1;transform:none}
+.hang{transform:translateY(-110%);transform-origin:150px 0}
+.hang.in{animation:hang 1.8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes hang{0%{transform:translateY(-110%) rotate(0)}28%{transform:translateY(3%) rotate(9deg)}42%{transform:translateY(-1%) rotate(-7deg)}58%{transform:translateY(0) rotate(4deg)}74%{transform:rotate(-2deg)}88%{transform:rotate(0.8deg)}100%{transform:none}}
+.rm .rv,.rm .wd,.rm .rule,.rm .dot,.rm .chip,.rm .hang{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.rv,.wd,.rule,.dot,.chip,.hang{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 980px; background: #1F1612; font-family: Archivo, sans-serif">
+<div ref="{{setRoot}}" onScroll="{{grab}}" onMouseEnter="{{grab}}" class="{{rootClass}}" style="height: 900px; overflow-y: auto; color: #1F1612; background: #F3F0EA">
+
+<!-- HERO · burnt orange, pendulum frozen mid-swing (cord at -9°) -->
+<section aria-labelledby="hero-h" style="position: relative; height: 900px; background: #E8693F; overflow: hidden">
+  <header data-rv class="rv" style="transition-delay: 150ms; position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 48px">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 17px"><span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 7px; background: #1F1612; color: #E8693F; font-size: 10px; font-weight: 900; display: grid; place-items: center">IK</span><span><b style="font-weight: 800">Ishan</b> Keshari</span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; font-weight: 500">
+      <a href="#about" style="text-decoration: none">About</a><a href="#experience" style="text-decoration: none">Experience</a><a href="#projects" style="text-decoration: none">Projects</a><a href="#skills" style="text-decoration: none">Skills</a><a href="#education" style="text-decoration: none">Education</a>
+    </nav>
+    <a href="#cv" style="background: #1F1612; color: #F3F0EA; text-decoration: none; border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 700; min-height: 44px; box-sizing: border-box; display: flex; align-items: center">CV ↓</a>
+  </header>
+
+  <!-- Layer A: left of cord. Primary line, white -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, calc(50% - 114px) 0, calc(50% - 257px) 100%, 0 100%)">
+    <p data-rv class="disp rv" style="font-size: 96px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+  </div>
+  <!-- Layer B: right of cord. Rotating question, ink -->
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: polygon(calc(50% - 114px) 0, 100% 0, 100% 100%, calc(50% - 257px) 100%)">
+    <h1 id="hero-h" data-rv class="disp rv" style="font-size: 96px; color: #1F1612; text-align: center">Need<br>product-<br>led<br>growth?</h1>
+  </div>
+
+  <!-- Pendulum: pivot 720px above the hero, centred; cord = wipe edge -->
+  <div aria-hidden="true" style="position: absolute; z-index: 2; left: calc(50% - 1px); top: -720px; width: 2px; height: 1372px; background: #1F1612; transform-origin: 50% 0; transform: rotate(9deg)">
+    <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+      <span style="width: 12px; height: 12px; border: 2.5px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -3px"></span>
+      <span style="width: 88px; height: 88px; border-radius: 26px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 30px; letter-spacing: -0.03em; box-shadow: 0 22px 30px -10px rgba(31,22,18,0.45), inset 0 1px 0 rgba(255,255,255,0.08)">IK</span>
+    </div>
+  </div>
+
+  <div data-rv class="rv" style="transition-delay: 450ms; position: absolute; z-index: 3; left: 0; right: 0; bottom: 48px; text-align: center">
+    <p class="lab" style="margin: 0 0 8px">Full-stack developer · learning ML</p>
+    <p style="margin: 0; font-size: 13px"><a href="mailto:ivankaishan09092007@gmail.com">ivankaishan09092007@gmail.com</a></p>
+  </div>
+</section>
+
+<!-- ABOUT · paper, hanging portrait -->
+<section id="about" class="sec" style="position: relative; background: #F3F0EA; overflow: hidden">
+  <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; justify-content: space-between">
+    <div style="flex: 1 1 560px; max-width: 640px">
+      <h2 data-rv class="disp" aria-label="Meet Ishan." style="font-size: 104px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Meet</span></span><br><span class="mkw"><span class="wd" style="transition-delay: 90ms">Ishan.</span></span></h2>
+      <p data-rv class="rv" style="transition-delay: 250ms; margin: 40px 0 0; font-size: 19px; line-height: 1.6">I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days (348 so far), and I'm learning machine learning from scratch with CampusX's 100 Days of ML.</p>
+    </div>
+    <div data-rv class="hang" style="flex: 0 0 300px; position: relative; margin-top: -144px; padding-top: 112px; display: flex; flex-direction: column; align-items: center">
+      <span aria-hidden="true" style="position: absolute; top: 0; left: 50%; width: 1.5px; height: 112px; background: #1F1612"></span>
+      <span aria-hidden="true" style="width: 14px; height: 14px; border: 2.5px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -4px; background: #F3F0EA; position: relative; z-index: 1"></span>
+      <figure style="margin: 0; width: 280px; height: 340px; border: 4px solid #1F1612; border-radius: 64px; overflow: hidden; box-sizing: border-box; box-shadow: 0 34px 44px -22px rgba(31,22,18,0.5); transform: rotate(-1.5deg); transform-origin: 50% 0">
+        <img src="/_blob/62470888d823321b4008b0a16459b988" alt="Portrait of Ishan Keshari" style="width: 100%; height: 100%; object-fit: cover; display: block">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE · dark -->
+<section id="experience" class="sec" style="background: #1F1612; color: #F3F0EA">
+  <div class="wrap">
+    <h2 data-rv class="disp" aria-label="Experience" style="font-size: 104px; margin-bottom: 80px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Experience</span></span></h2>
+    <ol style="list-style: none; margin: 0; padding: 0; border-left: 1.5px solid #3A2E27; display: flex; flex-direction: column; gap: 64px">
+      <li style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+        <span aria-hidden="true" class="dot" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: #E8693F"></span>
+        <p style="margin: 2px 0 0 32px; font-size: 13px; color: #B3A79E">Dec 2026 – Jan 2027<br>Incoming</p>
+        <div style="max-width: 720px">
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800">Research Intern (Winter)</h3>
+          <p style="margin: 4px 0 14px; font-size: 14px; color: #B3A79E">NLP Lab · IIT Bhubaneswar</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E4DDD5">LLM output annotation under Dr. Abhik Jana.</p>
+        </div>
+      </li>
+      <li style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+        <span aria-hidden="true" class="dot" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: #E8693F"></span>
+        <p style="margin: 2px 0 0 32px; font-size: 13px; color: #B3A79E">Aug 2026 – Present</p>
+        <div style="max-width: 720px">
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800">Full-Stack Developer</h3>
+          <p style="margin: 4px 0 14px; font-size: 14px; color: #B3A79E">Team XCEED · NIT Jalandhar</p>
+          <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #E4DDD5">Core contributor to the Learning module of XCEED, the institute's in-house platform for attendance, timetables and teaching (web, Android and iOS), with 260+ GitHub contributions to the team's repositories in 2026.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #E4DDD5">
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Runs and auto-checks students' Python and C notebook submissions in the browser against hidden test cases, replacing PDF uploads.</li>
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Quiz timer enforced on the server; answer keys never reach the student's browser.</li>
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Student onboarding from the institute's ERP roster (.xlsx), with email invitations.</li>
+            <li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Timetable integration, plus a node-cron job that reminds faculty at 9 AM to set up missing classrooms.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROJECTS · paper -->
+<section id="projects" style="background: #F3F0EA; padding: 144px 0 72px">
+  <div class="wrap">
+    <h2 data-rv class="disp" aria-label="Projects" style="font-size: 104px; margin-bottom: 80px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Projects</span></span></h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; row-gap: 64px">
+      <article data-rv><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 24px; transition-delay: 0ms"></span><div class="rv" style="transition-delay: 150ms">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">Darkroom</h3><span class="lab" style="color: #6A5E55">2026 · Live</span></div>
+        <p style="margin: 10px 0 16px; font-size: 16px; line-height: 1.55">A photo editor that runs in the browser and does the real work on a server: live preview, one Apply, non-destructive versions.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">Node.js · Express · MongoDB · Sharp · React 19 · Docker</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://darkroom-ishan.vercel.app">Live demo ↗</a><a href="https://github.com/zeroTwoishan/image-processing-service">Repository ↗</a></p>
+      </div></article>
+      <article data-rv><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 24px; transition-delay: 120ms"></span><div class="rv" style="transition-delay: 270ms">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">XCEED Learning</h3><span class="lab" style="color: #6A5E55">2026 · In use</span></div>
+        <p style="margin: 10px 0 16px; font-size: 16px; line-height: 1.55">The learning module of XCEED, NIT Jalandhar's in-house platform. Code runs in the browser and is marked automatically against hidden test cases.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">React · Node.js · Express · MongoDB · JWT · node-cron</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://github.com/zeroTwoishan/AMS-with-TimeTable/tree/main/server/src/modules/learningModule">Repository ↗</a></p>
+      </div></article>
+      <article data-rv><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 24px; transition-delay: 0ms"></span><div class="rv" style="transition-delay: 150ms">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">CineScope</h3><span class="lab" style="color: #6A5E55">2026 · Live</span></div>
+        <p style="margin: 10px 0 16px; font-size: 16px; line-height: 1.55">One place to explore movies, TV series and anime, with trailers and a personal watchlist.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">React 19 · Vite · Tailwind CSS v4 · TMDB · AniList GraphQL</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://cine-scope-zeta-five.vercel.app">Live demo ↗</a><a href="https://github.com/zeroTwoishan/cine-scope">Repository ↗</a></p>
+      </div></article>
+      <article data-rv><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 24px; transition-delay: 120ms"></span><div class="rv" style="transition-delay: 270ms">
+        <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline"><h3 style="margin: 0; font-size: 24px; font-weight: 800">LitGit</h3><span class="lab" style="color: #6A5E55">2026 · From repo</span></div>
+        <p style="margin: 10px 0 16px; font-size: 16px; line-height: 1.55">A Chrome extension that commits every accepted LeetCode solution to GitHub, with the problem statement and runtime and memory stats.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; color: #6A5E55">JavaScript · Chrome Extensions (MV3) · GitHub API</p>
+        <p style="margin: 0; display: flex; gap: 20px; font-size: 14px; font-weight: 700"><a href="https://github.com/zeroTwoishan/LitGit">Repository ↗</a></p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS · paper (continues) -->
+<section id="skills" style="background: #F3F0EA; padding: 72px 0 144px">
+  <div class="wrap">
+    <h2 data-rv class="disp" aria-label="Skills" style="font-size: 104px; margin-bottom: 56px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Skills</span></span></h2>
+    <ul data-rv aria-label="Technologies" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; max-width: 980px; font-size: 15px; font-weight: 600">
+      <li class="chip" style="transition-delay: 0ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">C++</li><li class="chip" style="transition-delay: 28ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">JavaScript</li><li class="chip" style="transition-delay: 56ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Python</li><li class="chip" style="transition-delay: 84ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">C</li><li class="chip" style="transition-delay: 112ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Java (basics)</li><li class="chip" style="transition-delay: 140ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">React</li><li class="chip" style="transition-delay: 168ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Vite</li><li class="chip" style="transition-delay: 196ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Tailwind CSS</li><li class="chip" style="transition-delay: 224ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">React Router</li><li class="chip" style="transition-delay: 252ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Chakra UI</li><li class="chip" style="transition-delay: 280ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Node.js</li><li class="chip" style="transition-delay: 308ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Express</li><li class="chip" style="transition-delay: 336ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">REST APIs</li><li class="chip" style="transition-delay: 364ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">JWT</li><li class="chip" style="transition-delay: 392ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">MongoDB</li><li class="chip" style="transition-delay: 420ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Git</li><li class="chip" style="transition-delay: 448ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">GitHub Actions</li><li class="chip" style="transition-delay: 476ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Docker</li><li class="chip" style="transition-delay: 504ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Linux</li><li class="chip" style="transition-delay: 532ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Vercel</li><li class="chip" style="transition-delay: 560ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">Chrome Extensions</li><li class="chip" style="transition-delay: 588ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">NumPy</li><li class="chip" style="transition-delay: 616ms; background: #1F1612; color: #F3F0EA; border-radius: 10px; padding: 10px 16px">pandas</li><li class="chip" style="transition-delay: 644ms; background: #E8693F; color: #1F1612; border-radius: 10px; padding: 10px 16px">Learning ML</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EDUCATION · orange -->
+<section id="education" class="sec" style="background: #E8693F">
+  <div class="wrap">
+    <h2 data-rv class="disp" aria-label="Education" style="font-size: 104px; margin-bottom: 80px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Education</span></span></h2>
+    <ol style="list-style: none; margin: 0; padding: 0; border-left: 1.5px solid rgba(31,22,18,0.35)">
+      <li data-rv class="rv" style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+        <span aria-hidden="true" class="dot" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #1F1612"></span>
+        <p style="margin: 2px 0 0 32px; font-size: 13px">2025 – Present</p>
+        <div>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 800">B.Tech, Instrumentation and Control Engineering</h3>
+          <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55">Dr B R Ambedkar National Institute of Technology Jalandhar<br>CGPA 8.44 · NITJ Data Science Club</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CREDENTIALS · paper -->
+<section id="credentials" class="sec" style="background: #F3F0EA">
+  <div class="wrap">
+    <h2 data-rv class="disp" aria-label="Credentials" style="font-size: 104px; margin-bottom: 80px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Credentials</span></span></h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px">
+      <div data-rv>
+        <h3 class="rv" style="transition-delay: 0ms; margin: 0 0 12px; font-size: 17px; font-weight: 800">Achievements</h3><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 20px; transition-delay: 0ms"></span><div class="rv" style="transition-delay: 200ms">
+        <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.5"><b style="font-weight: 700">Qualified JEE Advanced</b><br><span style="color: #6A5E55">2025</span></p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5"><b style="font-weight: 700">Smart India Hackathon 2026</b><br><span style="color: #6A5E55">Selected after the NIT Jalandhar internal round</span></p></div>
+      </div>
+      <div data-rv>
+        <h3 class="rv" style="transition-delay: 120ms; margin: 0 0 12px; font-size: 17px; font-weight: 800">Coding profiles</h3><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 20px; transition-delay: 120ms"></span><div class="rv" style="transition-delay: 320ms">
+        <p style="margin: 0 0 16px; font-size: 15px; line-height: 1.5"><a href="https://leetcode.com/u/ishan_zerotwo/" style="font-weight: 700">LeetCode</a><br><span style="color: #6A5E55">348 solved · 163 easy, 173 medium, 12 hard · C++</span></p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5"><a href="https://github.com/zeroTwoishan" style="font-weight: 700">GitHub</a><br><span style="color: #6A5E55">434 contributions in the last year · 89 PRs merged</span></p></div>
+      </div>
+      <div data-rv>
+        <h3 class="rv" style="transition-delay: 240ms; margin: 0 0 12px; font-size: 17px; font-weight: 800">Languages</h3><span aria-hidden="true" class="rule" style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 20px; transition-delay: 240ms"></span><div class="rv" style="transition-delay: 440ms">
+        <p style="margin: 0 0 10px; font-size: 15px">English</p>
+        <p style="margin: 0; font-size: 15px">Hindi</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT · dark -->
+<footer id="contact" style="background: #1F1612; color: #F3F0EA; padding: 144px 0 48px">
+  <div class="wrap">
+    <h2 data-rv class="disp" aria-label="Let's talk." style="font-size: 104px; margin-bottom: 80px"><span class="mkw"><span class="wd" style="transition-delay: 0ms">Let's</span></span> <span class="mkw"><span class="wd" style="transition-delay: 90ms">talk.</span></span></h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 64px; justify-content: space-between">
+      <div data-rv class="rv" style="transition-delay: 100ms; flex: 1 1 280px">
+        <p class="lab" style="margin: 0 0 6px; color: #B3A79E">Location</p>
+        <p style="margin: 0 0 32px; font-size: 20px; font-weight: 700">Jalandhar, India</p>
+        <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 600">
+          <a href="https://github.com/zeroTwoishan" style="text-decoration: none; border: 1.5px solid #3A2E27; border-radius: 999px; padding: 12px 18px">GitHub ↗</a><a href="https://www.linkedin.com/in/ishan-keshari-410266398/" style="text-decoration: none; border: 1.5px solid #3A2E27; border-radius: 999px; padding: 12px 18px">LinkedIn ↗</a><a href="https://leetcode.com/u/ishan_zerotwo/" style="text-decoration: none; border: 1.5px solid #3A2E27; border-radius: 999px; padding: 12px 18px">LeetCode ↗</a>
+        </p>
+      </div>
+      <form data-rv class="rv" style="transition-delay: 250ms; flex: 1 1 520px; max-width: 600px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B3A79E">Name<input name="name" autocomplete="name" placeholder="Your name" style="height: 48px; border-radius: 10px; border: 1.5px solid #3A2E27; background: transparent; color: #F3F0EA; padding: 0 14px; font: inherit; font-size: 15px"></label>
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B3A79E">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" style="height: 48px; border-radius: 10px; border: 1.5px solid #3A2E27; background: transparent; color: #F3F0EA; padding: 0 14px; font: inherit; font-size: 15px"></label>
+        <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B3A79E">Message<textarea name="message" rows="5" placeholder="What are you working on?" style="border-radius: 10px; border: 1.5px solid #3A2E27; background: transparent; color: #F3F0EA; padding: 12px 14px; font: inherit; font-size: 15px; resize: vertical"></textarea></label>
+        <div style="grid-column: 1 / -1"><button type="submit" style="background: #E8693F; color: #1F1612; border: 0; border-radius: 999px; padding: 0 24px; height: 48px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Send message</button></div>
+      </form>
+    </div>
+    <p data-rv class="rv" style="margin: 120px 0 0; text-align: center; font-size: 12px; color: #B3A79E">© 2026 Ishan Keshari</p>
+  </div>
+</footer>
+</div>
+<div style="height: 80px; display: flex; align-items: center; gap: 12px; padding: 0 48px; color: #F3F0EA; font-size: 14px">
+  <button type="button" onClick="{{replay}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #E8693F; color: #1F1612; font: inherit; font-weight: 800; cursor: pointer">Replay from top ↺</button>
+  <button type="button" aria-pressed="{{rmPressed}}" onClick="{{toggleRm}}" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #4A3D35; background: transparent; color: #F3F0EA; font: inherit; font-weight: 700; cursor: pointer">{{rmLabel}}</button>
+  <span style="color: #B3A79E">Scroll inside the page. Each block plays once when 12% of it is in view, then stays.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { rm: false }; this.root = null; this.io = null; }
+  componentDidMount() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ rm: true });
+    setTimeout(() => this.init(), 60);
+  }
+  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  init() {
+    if (!this.root || this.io || typeof IntersectionObserver === 'undefined') return;
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); this.io.unobserve(en.target); } });
+    }, { root: this.root, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    this.root.querySelectorAll('[data-rv]').forEach((el) => this.io.observe(el));
+  }
+  renderVals() {
+    return {
+      rootClass: this.state.rm ? 'rm' : '',
+      rmPressed: this.state.rm ? 'true' : 'false',
+      rmLabel: this.state.rm ? 'Reduced motion: on' : 'Reduced motion: off',
+      setRoot: (el) => { if (el && !this.root) { this.root = el; this.init(); } },
+      grab: (e) => { if (!this.root) { this.root = e.currentTarget; this.init(); } },
+      toggleRm: () => this.setState({ rm: !this.state.rm }),
+      replay: () => {
+        if (!this.root) return;
+        if (this.io) { this.io.disconnect(); this.io = null; }
+        this.root.scrollTop = 0;
+        this.root.querySelectorAll('[data-rv]').forEach((el) => el.classList.remove('in'));
+        requestAnimationFrame(() => requestAnimationFrame(() => this.init()));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
