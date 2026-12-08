@@ -1,9 +1,14 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
+import { CustomEase } from 'gsap/CustomEase'
 import { useGSAP as useGSAPBase } from '@gsap/react'
 
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAPBase)
+gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase, useGSAPBase)
+// The curves MOTION.md names as cubic-bezier() (§11, §12).
+CustomEase.create('title', '0.2,0.9,0.25,1')
+CustomEase.create('para', '0.2,0.8,0.2,1')
+CustomEase.create('rule', '0.65,0,0.35,1')
 
 export const MOTION = '(prefers-reduced-motion: no-preference)'
 export const DESKTOP_MOTION = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)'
@@ -46,3 +51,10 @@ export function reveal(el, play, rootMargin = '0px 0px -20% 0px') {
 }
 
 export { gsap, ScrollTrigger, SplitText }
+
+// One-shot entrance helper for sections: run `play` once `el` is in view, only for motion-OK visitors while
+// html.js is set (otherwise the CSS final state already shows).
+export function entrance(el, play) {
+  if (!matchMedia(MOTION).matches || !document.documentElement.classList.contains('js')) return
+  return reveal(el, play, '0px 0px -6% 0px')
+}

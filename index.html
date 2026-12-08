@@ -9,17 +9,34 @@
       content="Ishan Keshari, an engineering student at NIT Jalandhar who builds full-stack web apps and is now learning machine learning."
     />
     <meta property="og:site_name" content="Ishan Keshari" />
-    <meta name="theme-color" content="#090909" />
+    <meta name="theme-color" content="#E8693F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Motion hides content only under html.js, so no-JS visitors and crawlers see everything.
-         Safety net: if the app hasn't started within 2.5 s, drop html.js so everything rests in its final state. -->
+         Safety net: if the app hasn't hydrated within 2.5 s, drop html.js so everything rests in its final state. -->
     <script>
       document.documentElement.classList.add("js");
       setTimeout(function () {
         var h = document.documentElement.classList;
         if (!h.contains("motion-ready")) h.remove("js");
       }, 2500);
+    </script>
+    <!-- Intro C (MOTION.md §1): on every full load when motion is allowed. html.intro paints the dark stage on the
+         first frame; the intro clock starts here; the stage is released at 3.2 s whatever the app does, and never
+         comes back after that. -->
+    <script>
+      (function () {
+        var I = (window.__intro = { t0: performance.now(), released: false });
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return (I.released = true);
+        var h = document.documentElement.classList;
+        h.add("intro");
+        I.release = function () {
+          if (I.released) return;
+          I.released = true;
+          h.remove("intro"); // CSS shows the stage only under html.intro
+        };
+        setTimeout(I.release, 3200);
+      })();
     </script>
     <script type="application/ld+json">
       {

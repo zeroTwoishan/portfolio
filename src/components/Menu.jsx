@@ -1,0 +1,187 @@
+import { useEffect, useRef, useState } from 'react'
+import { contact } from '../data/projects.js'
+import { SECTIONS } from './Header.jsx'
+import { subscribe, reducedMotion } from '../motion/scheduler.js'
+import { stepMenu, kickMenu, menuDrop } from '../motion/physics/spring.js'
+
+const LINKS = [...SECTIONS, ['Contact', '#contact'], ['CV ↓', '/resume.pdf']]
+const WIDE = '(min-width: 1024px)'
+
+// Page-drop menu under 1024 (MOTION.md §10). The Menu / Close button is fixed and outside the page layer
+// (#page), so making the page inert never disables it. Opening pins the page where it was scrolled, drops it
+// on two cords and reveals this ink panel behind it. The panel is its own scroll container, so on a short
+// landscape screen every link and the email can still be reached.
+export default function Menu() {
+  const [open, setOpen] = useState(false)
+  const btn = useRef(null)
+  const panel = useRef(null)
+  const cords = useRef(null)
+  const m = useRef({ y: 0, vy: 0, r: 0, vr: 0, sy: 0, D: 0, active: false, after: null })
+
+  // Pin the page at its scroll position so the drop moves what is on screen, and lock scrolling.
+  const pin = () => {
+    const M = m.current, page = document.getElementById('page')
+    M.sy = scrollY
+    M.D = menuDrop(innerHeight)
+    panel.current.style.height = `${M.D}px`
+    Object.assign(page.style, { position: 'fixed', insetInline: '0', top: `${-M.sy}px`, transformOrigin: `50% ${M.sy}px` })
+    page.inert = true // the page and its footer; the Menu / Close button is outside it
+    document.documentElement.classList.add('menu-open')
+    M.active = true
+  }
+  const unpin = () => {
+    const M = m.current, page = document.getElementById('page'), html = document.documentElement
+    Object.assign(page.style, { position: '', insetInline: '', top: '', transform: '', transformOrigin: '', clipPath: '' })
+    page.inert = false
+    html.classList.remove('menu-open', 'menu-closing')
+    html.style.scrollBehavior = 'auto'
+    scrollTo(0, M.sy)
+    html.style.scrollBehavior = ''
+    Object.assign(M, { y: 0, vy: 0, r: 0, vr: 0, active: false })
+    paint()
+  }
+
+  const paint = () => {
+    const M = m.current, page = document.getElementById('page'), p = panel.current
+    if (!page || !p) return
+    const y = Math.max(0, M.y)
+    if (M.active) {
+      const rad = Math.min(30, 6 + 0.1 * y)
+      page.style.transform = `translateY(${y}px) rotate(${M.r}deg)`
+      page.style.clipPath = `inset(${M.sy}px 0 0 0 round ${rad}px ${rad}px 0 0)`
+    }
+    const W = innerWidth, s = Math.sin((M.r * Math.PI) / 180)
+    const [l, r] = cords.current.children
+    l.style.height = `${Math.max(0, y - 115 * s)}px`
+    r.style.height = `${Math.max(0, y + 115 * s)}px`
+    r.style.left = `${W - 34}px`
+    // Link i shows as the page passes it. Thresholds are capped at D − 120, so every link and the email are
+    // fully shown by the time the page reaches its drop, however short the screen (REVIEW-codex-2).
+    const cap = M.D - 120
+    p.querySelectorAll('.menu-link').forEach((a, i) => {
+      a.style.setProperty('--o', Math.max(0, Math.min(1, (y - Math.min(40 + 34 * i, cap)) / 120)))
+    })
+    p.classList.toggle('settled', open && Math.abs(M.y - M.D) < 2)
+  }
+
+  // Drive the springs while the menu is open or springing back.
+  useEffect(() => {
+    const M = m.current
+    if (!open && !M.active) return
+    const target = open ? M.D : 0
+    const reduce = reducedMotion()
+    const off = subscribe({
+      step(h) {
+        if (reduce) M.y += Math.sign(target - M.y) * Math.min(Math.abs(target - M.y), (M.D / 0.2) * h) // plain 200 ms slide
+        else stepMenu(M, target, h)
+      },
+      frame() {
+        paint()
+        if (!open && Math.abs(M.y) < 0.5 && Math.abs(M.vy) < 5) {
+          off()
+          unpin()
+          M.after?.()
+          M.after = null
+        }
+      },
+    })
+    return off
+  }, [open])
+
+  const toggle = (next) => {
+    const M = m.current
+    if (next) {
+      pin()
+      kickMenu(M, true)
+      setOpen(true)
+      requestAnimationFrame(() => panel.current.querySelector('a')?.focus())
+    } else {
+      kickMenu(M, false)
+      document.documentElement.classList.add('menu-closing')
+      setOpen(false)
+    }
+  }
+
+  // Esc closes and returns focus to Menu. Resizing to 1024 or wider closes at once and cleans up.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      toggle(false)
+      btn.current.focus()
+    }
+    const mq = matchMedia(WIDE)
+    const onWide = () => {
+      if (!mq.matches) return
+      const hadFocus = panel.current.contains(document.activeElement) || document.activeElement === btn.current
+      const href = document.activeElement?.getAttribute?.('href')
+      setOpen(false)
+      unpin()
+      if (hadFocus) (document.querySelector(`nav[aria-label="Main"] a[href="${href}"]`) ?? document.querySelector('a[href="#top"]'))?.focus()
+    }
+    addEventListener('keydown', onKey)
+    mq.addEventListener('change', onWide)
+    return () => (removeEventListener('keydown', onKey), mq.removeEventListener('change', onWide))
+  }, [open])
+
+  // Choosing a section: close, unlock, then jump there and focus its heading.
+  const choose = (e, href) => {
+    if (!href.startsWith('#')) return
+    e.preventDefault()
+    m.current.after = () => {
+      const target = document.querySelector(href)
+      target?.scrollIntoView()
+      target?.querySelector('h2')?.focus({ preventScroll: true })
+      history.replaceState(null, '', href)
+    }
+    toggle(false)
+  }
+
+  return (
+    <>
+      <div
+        ref={panel}
+        id="menu-panel"
+        inert={!open}
+        className="menu-panel on-ink fixed inset-x-0 top-0 z-0 overflow-y-auto overscroll-contain bg-ink pb-6 pl-6 pr-[76px] pt-16 lg:hidden"
+      >
+        <div ref={cords} aria-hidden="true">
+          <span className="absolute left-[34px] top-0 w-[1.5px] bg-muted-ink" />
+          <span className="absolute top-0 w-[1.5px] bg-muted-ink" />
+        </div>
+        <nav aria-label="Menu" className="flex flex-col items-start gap-2">
+          {LINKS.map(([t, href]) => (
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => choose(e, href)}
+              className="menu-link disp min-h-11 text-[30px] text-paper no-underline"
+            >
+              {t}
+            </a>
+          ))}
+          <a href={`mailto:${contact.email}`} className="menu-link mt-1 inline-flex min-h-11 items-center text-[13px] text-muted-ink">
+            {contact.email}
+          </a>
+        </nav>
+      </div>
+      <button
+        ref={btn}
+        type="button"
+        aria-expanded={open}
+        aria-controls="menu-panel"
+        onClick={() => toggle(!open)}
+        className={`menu-btn fixed right-4 top-3 z-30 flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border-[1.5px] px-3.5 text-[13px] font-extrabold lg:hidden ${
+          open ? 'border-paper bg-paper text-ink' : 'border-ink bg-orange text-ink'
+        }`}
+      >
+        {open ? 'Close ×' : (
+          <>
+            <span className="sr-only">Menu</span>
+            <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 11h18" stroke="currentColor" strokeWidth="2" /></svg>
+          </>
+        )}
+      </button>
+    </>
+  )
+}
