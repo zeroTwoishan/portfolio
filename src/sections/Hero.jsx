@@ -222,8 +222,9 @@ export default function Hero() {
       aria-labelledby="hero-h"
       className="hero relative h-[100svh] min-h-[640px] overflow-hidden bg-orange text-ink"
     >
+      {/* The header stays out of the hand-off scale, so a control focused during the intro is fully on screen. */}
+      <Header />
       <div className="hero-inner absolute inset-0">
-        <Header />
         <h1 id="hero-h" className="sr-only">Ishan Keshari, full-stack developer</h1>
         <p className="sr-only">{questions.map((q) => q.join(' ')).join(' ')} {answer}</p>
 
