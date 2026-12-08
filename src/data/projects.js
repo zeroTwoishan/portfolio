@@ -121,7 +121,7 @@ export const projects = [
     // Web sizes made by scripts/images.mjs; the animated original stays at /media/darkroom.webp.
     img: { base: '/media/darkroom-poster', widths: [800, 1120], w: 1120, h: 700 },
     preview: '/media/darkroom.webp', // animated demo, swapped in while the print is on screen (desktop)
-    alt: "Darkroom landing page: 'Edit photos in your browser', with a box to upload a photo",
+    alt: 'Darkroom editor comparing a mountain photo before and after a grayscale edit, saved as version 1',
   },
 
   // XCEED Learning: team project. Only features confirmed from Ishan's own commits are listed.

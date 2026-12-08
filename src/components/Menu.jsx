@@ -9,13 +9,14 @@ const WIDE = '(min-width: 1024px)'
 
 // Page-drop menu under 1024 (MOTION.md §10). The Menu / Close button is fixed and outside the page layer
 // (#page), so making the page inert never disables it. Opening pins the page where it was scrolled, drops it
-// on two cords and reveals this ink panel behind it. The panel is its own scroll container, so on a short
+// on two cords and reveals this ink panel behind it. The links scroll inside the uncovered strip, so on a short
 // landscape screen every link and the email can still be reached.
 export default function Menu() {
   const [open, setOpen] = useState(false)
   const btn = useRef(null)
   const panel = useRef(null)
   const cords = useRef(null)
+  const scroller = useRef(null)
   const m = useRef({ y: 0, vy: 0, r: 0, vr: 0, sy: 0, D: 0, active: false, after: null })
 
   // Pin the page at its scroll position so the drop moves what is on screen, and lock scrolling.
@@ -23,7 +24,7 @@ export default function Menu() {
     const M = m.current, page = document.getElementById('page')
     M.sy = scrollY
     M.D = menuDrop(innerHeight)
-    panel.current.style.height = `${M.D}px`
+    scroller.current.style.height = `${M.D}px`
     Object.assign(page.style, { position: 'fixed', insetInline: '0', top: `${-M.sy}px`, transformOrigin: `50% ${M.sy}px` })
     page.inert = true // the page and its footer; the Menu / Close button is outside it
     document.documentElement.classList.add('menu-open')
@@ -94,7 +95,9 @@ export default function Menu() {
       pin()
       kickMenu(M, true)
       setOpen(true)
-      requestAnimationFrame(() => panel.current.querySelector('a')?.focus())
+      // Focus the first link now, not a frame later, so a quick Tab is never pulled back to it.
+      panel.current.inert = false
+      panel.current.querySelector('a')?.focus()
     } else {
       kickMenu(M, false)
       document.documentElement.classList.add('menu-closing')
@@ -143,13 +146,14 @@ export default function Menu() {
         ref={panel}
         id="menu-panel"
         inert={!open}
-        className="menu-panel on-ink fixed inset-x-0 top-0 z-0 overflow-y-auto overscroll-contain bg-ink pb-6 pl-6 pr-[76px] pt-16 lg:hidden"
+        className="menu-panel on-ink fixed inset-0 z-0 bg-ink lg:hidden"
       >
         <div ref={cords} aria-hidden="true">
           <span className="absolute left-[34px] top-0 w-[1.5px] bg-muted-ink" />
           <span className="absolute top-0 w-[1.5px] bg-muted-ink" />
         </div>
-        <nav aria-label="Menu" className="flex flex-col items-start gap-2">
+        {/* The links scroll inside the strip the dropped page uncovers, so on a short screen every one is reachable. */}
+        <nav ref={scroller} aria-label="Menu" className="flex scroll-py-3 flex-col items-start gap-2 overflow-y-auto overscroll-contain pt-16 pr-[76px] pb-6 pl-6">
           {LINKS.map(([t, href]) => (
             <a
               key={href}
