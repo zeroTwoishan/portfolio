@@ -102,7 +102,7 @@ export default function About() {
 
   return (
     <section id="about" ref={root} aria-labelledby="about-h" className="sec relative overflow-hidden bg-paper">
-      <div className="wrap flex flex-wrap items-start justify-between gap-x-16 gap-y-8">
+      <div className="wrap flex flex-wrap items-start justify-between gap-x-4 gap-y-8 lg:gap-x-16">
         <div className="max-lg:contents lg:max-w-[640px] lg:flex-[1_1_560px]">
           <Title id="about-h" lines={['Meet', 'Ishan.']} className="!mb-0 pt-2 lg:pt-0" auto={false} />
           <p data-para className="order-last w-full text-[17px] leading-[1.6] lg:mt-10 lg:text-[19px]">{marked(bio.about)}</p>
