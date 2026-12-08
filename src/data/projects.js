@@ -37,7 +37,7 @@ export const story = [
 // Hero headline (SPEC.md §5): Layer A is the one-line answer, each question is 2–4 lines, broken by hand.
 // Every line stays within ~7.2 em of Archivo 900 / 112% so it swings from 360 px up. All true from the work below.
 export const headlines = {
-  answer: ['Hire Ishan.'],
+  answer: ['Hire Ishan'], // no period: at 7.19 em it was the one line that kept 360 px from swinging
   questions: [
     ['Need code', 'graded', 'in the', 'browser?'], // XCEED: lab code runs and is checked against hidden tests
     ['Need a', 'Sharp', 'image', 'pipeline?'], // Darkroom: the Sharp pipeline that renders on Apply

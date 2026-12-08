@@ -55,12 +55,22 @@ export default function Hero() {
 
     const fit = () => {
       const vw = el.clientWidth, H = el.clientHeight, compact = isCompact()
-      for (const size of headlineSizes(vw, compact)) {
-        el.style.setProperty('--hs', `${size}px`)
-        const g = measureFit({ vw, H, union: union(), compact })
-        if (g.ok) return { size, g, vw, H, compact, tag: compact ? 56 : 88 }
+      // Measure the settled layout: Layer A may still be lowered behind its mask, waiting for the catch, and the
+      // hero may still be scaled by the intro hand-off.
+      const rise = el.style.getPropertyValue('--rise'), heroT = el.style.getPropertyValue('--hero-t')
+      el.style.setProperty('--rise', '0%')
+      el.style.setProperty('--hero-t', 'none')
+      try {
+        for (const size of headlineSizes(vw, compact)) {
+          el.style.setProperty('--hs', `${size}px`)
+          const g = measureFit({ vw, H, union: union(), compact })
+          if (g.ok) return { size, g, vw, H, compact, tag: compact ? 56 : 88 }
+        }
+        return null
+      } finally {
+        el.style.setProperty('--rise', rise)
+        el.style.setProperty('--hero-t', heroT)
       }
-      return null
     }
 
     const setup = () => {
