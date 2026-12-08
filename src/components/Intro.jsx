@@ -67,24 +67,29 @@ function Stage({ onDone }) {
   return (
     <div ref={root} id="intro-stage" aria-hidden="true" className="pointer-events-none fixed inset-0 z-[60] overflow-hidden bg-ink">
       <div data-frame className="absolute top-1/2 left-1/2 h-[400px] w-[640px] origin-center opacity-0">
-        <div data-wall className="absolute inset-0 origin-[320px_172px]">
+        <div data-wall className="absolute inset-0 origin-[320px_172px] will-change-transform">
           <p className="intro-wall disp absolute -inset-x-[200px] top-[50px] text-center text-[150px] !leading-[0.86] text-[#2A201B]">Ishan<br />Keshari</p>
-          <div data-beam className="absolute inset-0">
-            <div className="absolute inset-0 bg-[rgb(243_240_234/0.06)]" />
-            <p data-lit className="disp absolute -inset-x-[200px] top-[50px] text-center text-[150px] !leading-[0.86] text-[#5E4E44]">Ishan<br />Keshari</p>
-            <span data-shrope className="absolute top-0 w-0.5 bg-[rgb(19_13_10/0.7)]" />
-            <span data-shtag className="absolute size-[74px] origin-[37px_-46px] rounded-[21px] bg-[rgb(19_13_10/0.78)]" />
+          {/* The beam keeps one shape and only slides; the lit wall inside slides back, so both stay composited
+              transforms and nothing repaints per frame (MOTION.md §1 paint fallbacks 1 and 3). */}
+          <div data-beam className="intro-beam absolute inset-0 will-change-transform">
+            <div data-beam-in className="absolute inset-0 will-change-transform">
+              <div className="absolute inset-0 bg-[rgb(243_240_234/0.06)]" />
+              <p data-cast className="disp absolute -inset-x-[200px] top-[50px] text-center text-[150px] !leading-[0.86] text-[rgb(0_0_0/0.42)] will-change-transform">Ishan<br />Keshari</p>
+              <p data-lit className="disp absolute -inset-x-[200px] top-[50px] text-center text-[150px] !leading-[0.86] text-[#5E4E44]">Ishan<br />Keshari</p>
+              <span data-shrope className="absolute top-0 left-0 w-0.5 origin-top bg-[rgb(19_13_10/0.7)] will-change-transform" />
+              <span data-shtag className="absolute top-0 left-0 size-[74px] origin-[37px_-46px] rounded-[21px] bg-[rgb(19_13_10/0.78)] will-change-transform" />
+            </div>
           </div>
         </div>
         <svg data-dust viewBox="0 0 640 400" className="absolute inset-0 size-full overflow-visible" />
-        <div data-tags className="absolute inset-0 origin-[320px_172px]">
+        <div data-tags className="absolute inset-0 origin-[320px_172px] will-change-transform">
           <span data-rope className="absolute left-[319px] top-0 w-[1.5px] bg-muted-ink" />
           <div data-tag className="absolute left-[288px] top-0 size-16 origin-[32px_-40px]">
             <span className="absolute left-7 -top-1.5 size-2 rounded-full border-[1.5px] border-muted-ink" />
             <span className="absolute inset-0 grid place-items-center rounded-[18px] bg-orange text-[30px] font-black tracking-[-0.04em] text-ink [font-stretch:112%]">IK</span>
           </div>
         </div>
-        <div data-name className="absolute inset-x-0 top-[203px] flex origin-[320px_-31px] justify-center">
+        <div data-name className="absolute inset-x-0 top-[203px] flex origin-[320px_-31px] justify-center will-change-transform">
           {[...NAME].map((c, i) => (
             <span key={i} className="inline-block h-[26px] overflow-hidden pt-[3px]">
               <span data-letter className={`block text-[22px] leading-5 whitespace-pre text-paper ${i < 5 ? 'font-extrabold' : 'font-normal'}`}>{c}</span>
@@ -100,6 +105,7 @@ function Stage({ onDone }) {
 function run(el, clock, finish) {
   const q = (s) => el.querySelector(s)
   const frame = q('[data-frame]'), wall = q('[data-wall]'), beam = q('[data-beam]'), lit = q('[data-lit]')
+  const beamIn = q('[data-beam-in]'), cast = q('[data-cast]')
   const shRope = q('[data-shrope]'), shTag = q('[data-shtag]'), dustSvg = q('[data-dust]'), tags = q('[data-tags]')
   const rope = q('[data-rope]'), tag = q('[data-tag]'), name = q('[data-name]'), label = q('[data-label]')
   const letters = [...el.querySelectorAll('[data-letter]')]
@@ -128,8 +134,12 @@ function run(el, clock, finish) {
     return d
   })
 
-  // Lit extrusion: ~1 screen px per layer at full scale, so it has no banding.
+  // Lit extrusion, painted once: ~1 screen px per layer at full scale, so it has no banding.
   const layers = Math.round(14 * Math.max(1, s))
+  lit.style.textShadow = Array.from({ length: layers }, (_, i) => {
+    const d = ((i + 1) * 14) / layers
+    return `${(0.45 * d).toFixed(2)}px ${d.toFixed(2)}px 0 #2B211C`
+  }).join(',')
   const tagS = { x: -150, v: 0 }
   let lastT = clock.now()
 
@@ -167,22 +177,14 @@ function run(el, clock, finish) {
       const bx = -70 + 390 * (0.5 - 0.5 * Math.cos(Math.PI * p ** 0.85))
       const zq = cl((t - ZOOM_AT) / 700), zoom = zoomAt(t), zPrev = zoomAt(t - 45)
       const beamOn = cl((t - 150) / 90) * (1 - 0.6 * cl((zq - 0.6) / 0.4))
-      beam.style.clipPath = `polygon(${bx - hw(-10)}px -10px, ${bx + hw(-10)}px -10px, ${bx + hw(420)}px 420px, ${bx - hw(420)}px 420px)`
+      beam.style.transform = `translateX(${bx}px)`
+      beamIn.style.transform = `translateX(${-bx}px)`
       beam.style.opacity = beamOn
 
-      // The letters' extrusion and cast shadow move with the light.
-      const lean = (bx - 320) * 0.004
-      let sh = ''
-      for (let i = 1; i <= layers; i++) {
-        const d = (i * 14) / layers
-        sh += `${((0.45 - lean) * d).toFixed(2)}px ${d.toFixed(2)}px 0 #2B211C,`
-      }
-      lit.style.textShadow = `${sh}${(6 - (bx - 320) * 0.09).toFixed(1)}px 34px 0 rgba(0,0,0,.42)`
-      shTag.style.left = `${283 - (bx - 320) * 0.12}px`
-      shTag.style.top = `${tagY + 34}px`
-      shTag.style.transform = `rotate(${sway}deg)`
-      shRope.style.left = `${319 - (bx - 320) * 0.12}px`
-      shRope.style.height = `${Math.max(0, tagY + 28)}px`
+      // The cast shadows move with the light (the letters' and the tag's).
+      cast.style.transform = `translate(${6 - (bx - 320) * 0.09}px, 34px)`
+      shTag.style.transform = `translate(${283 - (bx - 320) * 0.12}px, ${tagY + 34}px) rotate(${sway}deg)`
+      shRope.style.transform = `translateX(${319 - (bx - 320) * 0.12}px) scaleY(${Math.max(0, tagY + 28)})`
 
       // Camera: zoom into the tag's bottom band with a slight roll; layers zoom at different rates for depth.
       const roll = -3.5 * zq * zq

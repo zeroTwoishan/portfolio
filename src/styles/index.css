@@ -244,3 +244,5 @@ html.menu-open { overflow: hidden; }
 
 /* ---------- Intro wall (MOTION.md §1): unlit face with a 14-layer solid extrusion ---------- */
 .intro-wall { text-shadow: 0.45px 1px 0 #130d0a, 0.90px 2px 0 #130d0a, 1.35px 3px 0 #130d0a, 1.80px 4px 0 #130d0a, 2.25px 5px 0 #130d0a, 2.70px 6px 0 #130d0a, 3.15px 7px 0 #130d0a, 3.60px 8px 0 #130d0a, 4.05px 9px 0 #130d0a, 4.50px 10px 0 #130d0a, 4.95px 11px 0 #130d0a, 5.40px 12px 0 #130d0a, 5.85px 13px 0 #130d0a, 6.30px 14px 0 #130d0a; }
+.intro-beam { clip-path: polygon(-69px -10px, 69px -10px, 112px 420px, -112px 420px); }
+[data-shrope] { height: 1px; }
