@@ -6,7 +6,8 @@ import { mulberry32 } from '../motion/physics/rng.js'
 
 // Intro C (MOTION.md §1). Reference frame 640 × 400, scaled to cover. Times are ms on the intro clock, which
 // the head script started at first paint. The stage is aria-hidden, never takes focus or pointer input, and
-// never touches the scroll position. Keyboard focus shows through a hard-edged hole (the focus window).
+// never touches the scroll position. Keyboard focus shows through a hard-edged hole (the focus window), which the
+// head script in index.html owns so that it works before hydration too.
 const cl = (x) => Math.max(0, Math.min(1, x))
 const out = (x) => 1 - (1 - cl(x)) ** 3
 const ZOOM_AT = 1700
@@ -143,22 +144,6 @@ function run(el, clock, finish) {
   const tagS = { x: -150, v: 0 }
   let lastT = clock.now()
 
-  // Focus window: a hard-edged hole 8 px around whatever has visible keyboard focus.
-  let hole = null
-  const cut = () => {
-    if (!hole || !document.activeElement?.matches?.(':focus-visible')) return (el.style.clipPath = '')
-    const r = hole.getBoundingClientRect(), rad = parseFloat(getComputedStyle(hole).borderTopLeftRadius) || 0
-    const x = r.left - 8, y = r.top - 8, w = r.width + 16, h = r.height + 16, k = Math.min(rad + 8, w / 2, h / 2)
-    const W = innerWidth, H = innerHeight
-    el.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z M${x + k} ${y}H${x + w - k}A${k} ${k} 0 0 1 ${x + w} ${y + k}V${y + h - k}A${k} ${k} 0 0 1 ${x + w - k} ${y + h}H${x + k}A${k} ${k} 0 0 1 ${x} ${y + h - k}V${y + k}A${k} ${k} 0 0 1 ${x + k} ${y}Z")`
-  }
-  const onFocus = (e) => ((hole = e.target), cut())
-  const onBlur = (e) => !e.relatedTarget && ((hole = null), cut())
-  addEventListener('focusin', onFocus)
-  addEventListener('focusout', onBlur)
-  addEventListener('scroll', cut, { passive: true })
-  if (document.activeElement && document.activeElement !== document.body) onFocus({ target: document.activeElement })
-
   const off = subscribe({
     frame() {
       const t = clock.now()
@@ -223,8 +208,5 @@ function run(el, clock, finish) {
   return () => {
     off()
     removeEventListener('resize', fit)
-    removeEventListener('focusin', onFocus)
-    removeEventListener('focusout', onBlur)
-    removeEventListener('scroll', cut)
   }
 }

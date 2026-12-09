@@ -30,9 +30,26 @@
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return (I.released = true);
         var h = document.documentElement.classList;
         h.add("intro");
+        // Focus window (MOTION.md §1): a hard-edged hole 8 px around whatever has visible keyboard focus. It
+        // lives here, not in React, so it works before hydration and when the bundle stalls or throws.
+        var cut = function () {
+          var el = document.getElementById("intro-stage"), f = document.activeElement;
+          if (!el) return;
+          if (I.released || !f || f === document.body || !f.matches || !f.matches(":focus-visible")) return (el.style.clipPath = "");
+          var r = f.getBoundingClientRect(), rad = parseFloat(getComputedStyle(f).borderTopLeftRadius) || 0;
+          var x = r.left - 8, y = r.top - 8, w = r.width + 16, ht = r.height + 16, k = Math.min(rad + 8, w / 2, ht / 2);
+          el.style.clipPath = 'path(evenodd, "M0 0H' + innerWidth + "V" + innerHeight + "H0Z M" + (x + k) + " " + y + "H" + (x + w - k) +
+            "A" + k + " " + k + " 0 0 1 " + (x + w) + " " + (y + k) + "V" + (y + ht - k) + "A" + k + " " + k + " 0 0 1 " + (x + w - k) + " " + (y + ht) +
+            "H" + (x + k) + "A" + k + " " + k + " 0 0 1 " + x + " " + (y + ht - k) + "V" + (y + k) + "A" + k + " " + k + " 0 0 1 " + (x + k) + " " + y + 'Z")';
+        };
+        var later = function () { setTimeout(cut); }; // after focusout, activeElement is settled on the next task
+        var on = [["focusin", cut], ["focusout", later], ["scroll", cut], ["resize", cut]];
+        on.forEach(function (e) { addEventListener(e[0], e[1], true); });
+        document.addEventListener("DOMContentLoaded", cut); // a control already focused at a hash load
         I.release = function () {
           if (I.released) return;
           I.released = true;
+          on.forEach(function (e) { removeEventListener(e[0], e[1], true); });
           h.remove("intro"); // CSS shows the stage only under html.intro
         };
         setTimeout(I.release, 3200);
