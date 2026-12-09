@@ -1,0 +1,21 @@
+/* ---------- Contact: the notepad sheet (SPEC.md §5b) and the tear overlay (MOTION.md §16.5) ---------- */
+.pad-sheet textarea { outline: none; }
+.pad-sheet textarea::placeholder { color: var(--color-muted-paper); }
+/* Ink on paper, never orange on paper: the ring sits just inside the sheet's edge. */
+.pad-sheet:has(textarea:focus-visible) { outline: 2px solid var(--color-ink); outline-offset: -2px; }
+@media (forced-colors: active) { .pad-sheet textarea:focus-visible { outline: 2px solid; } }
+.pad-stub {
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 97.5% 100%, 95% 30%, 92.5% 100%, 90% 30%, 87.5% 100%, 85% 30%, 82.5% 100%, 80% 30%, 77.5% 100%, 75% 30%, 72.5% 100%, 70% 30%, 67.5% 100%, 65% 30%, 62.5% 100%, 60% 30%, 57.5% 100%, 55% 30%, 52.5% 100%, 50% 30%, 47.5% 100%, 45% 30%, 42.5% 100%, 40% 30%, 37.5% 100%, 35% 30%, 32.5% 100%, 30% 30%, 27.5% 100%, 25% 30%, 22.5% 100%, 20% 30%, 17.5% 100%, 15% 30%, 12.5% 100%, 10% 30%, 7.5% 100%, 5% 30%, 2.5% 100%, 0 30%);
+  transition: opacity 0.6s;
+}
+.pad-stub.on { opacity: 1; transition: none; }
+
+/* The falling copy: fixed, full viewport, above the footer and below the menu button and the intro stage. */
+.tear-layer { position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none; contain: strict; }
+.tear-layer > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tear-strip { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; }
+.tear-sheet { position: absolute; top: 0; background: var(--color-paper); border-radius: 0 0 10px 10px; }
+.tear-text { position: absolute; inset: 6px 0 auto; padding: 10px 16px; color: var(--color-ink); font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: break-word; }
+
+/* The IK tag's ink edge (MOTION.md §16.4): 8 layers behind the face, seen only when it turns. */
+.ik-edge { position: absolute; inset: 0; border-radius: inherit; background: var(--color-ink); }

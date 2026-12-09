@@ -1,0 +1,37 @@
+/* ---------- Profile rail (SPEC.md §5, MOTION.md §13) ---------- */
+.rail { position: fixed; z-index: 30; left: calc(var(--gutter) / 2 - 22px); bottom: 28px; width: 44px; height: 256px; }
+.rail a { position: relative; display: block; width: 44px; height: 44px; border-radius: 12px; outline: none; }
+.rail a + a { margin-top: 4px; }
+@media (forced-colors: active) { .rail a:focus-visible { outline: 2px solid; outline-offset: 2px; } }
+
+/* Two visual copies (ink, paper), 6 px larger than the rail on every side so the ring and the tilt are never cut
+   except by the tone clip. */
+.rail-layer { position: absolute; inset: -6px; pointer-events: none; }
+.rail-ink { color: var(--color-ink); --ring: var(--color-ink); }
+.rail-paper { color: var(--color-paper); --ring: var(--color-orange); }
+.rail-cell { position: absolute; left: 6px; width: 44px; height: 44px; display: grid; place-items: center; transition: transform 220ms, opacity 220ms; transition-delay: var(--back); }
+.rail-cell svg { width: 22px; height: 22px; }
+.rail-ring { position: absolute; inset: -4px; border: 2px solid var(--ring); border-radius: 14px; opacity: 0; }
+.rail-ring.f { opacity: 1; }
+.rail-line { position: absolute; left: 27.5px; top: 206px; width: 1px; height: 56px; background: currentColor; opacity: 0.55; transform-origin: 50% 0; transition: transform 120ms 310ms; }
+
+.rail.away .rail-cell { transform: translateY(-10px); opacity: 0; transition-delay: var(--away); }
+.rail.away .rail-line { transform: scaleY(0); transition-delay: 0ms; }
+
+.rail-pill {
+  position: absolute; left: 50px; height: 28px; padding: 0 10px; border-radius: 999px; display: flex; align-items: center;
+  font-size: 12px; font-weight: 800; white-space: nowrap; pointer-events: none;
+  background: var(--color-ink); color: var(--color-paper);
+  opacity: 0; transform: translateX(-6px); transition: opacity 120ms cubic-bezier(.2, .8, .2, 1), transform 120ms cubic-bezier(.2, .8, .2, 1);
+}
+.rail-pill[data-tone="dark"] { background: var(--color-paper); color: var(--color-ink); }
+.rail-pill.show { opacity: 1; transform: none; transition-duration: 160ms; }
+.rail.away .rail-pill { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rail { transition: opacity 120ms; }
+  .rail.away { opacity: 0; }
+  .rail.away .rail-cell, .rail.away .rail-line { transform: none; opacity: 1; }
+  .rail-cell, .rail-line { transition: none; }
+  .rail-pill, .rail-pill.show { transform: none; transition-property: opacity; }
+}
