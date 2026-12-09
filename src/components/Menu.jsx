@@ -19,9 +19,12 @@ export default function Menu() {
   const scroller = useRef(null)
   const m = useRef({ y: 0, vy: 0, r: 0, vr: 0, sy: 0, D: 0, active: false, after: null })
 
-  // Pin the page at its scroll position so the drop moves what is on screen, and lock scrolling.
+  // Pin the page at its scroll position so the drop moves what is on screen, and lock scrolling. Reopening while
+  // it springs back keeps the original pin: scrollY of an already fixed page is 0 (REVIEW-codex-build).
   const pin = () => {
     const M = m.current, page = document.getElementById('page')
+    M.after = null // a destination chosen before this reopen no longer applies
+    if (M.active) return
     M.sy = scrollY
     M.D = menuDrop(innerHeight)
     scroller.current.style.height = `${M.D}px`
@@ -89,6 +92,15 @@ export default function Menu() {
     return off
   }, [open])
 
+  // A focused link and its ring are never behind the page: the drop jumps ahead to uncover them before the next
+  // paint, then carries on from there (REVIEW-codex-build: keyboard opening).
+  const uncover = (el) => {
+    const M = m.current
+    if (!M.active || !el?.matches?.(':focus-visible')) return
+    const b = el.getBoundingClientRect().bottom + 6
+    if (M.y < b) (M.y = Math.min(b, M.D)), (M.vy = Math.max(M.vy, 0)), paint()
+  }
+
   const toggle = (next) => {
     const M = m.current
     if (next) {
@@ -98,6 +110,7 @@ export default function Menu() {
       // Focus the first link now, not a frame later, so a quick Tab is never pulled back to it.
       panel.current.inert = false
       panel.current.querySelector('a')?.focus()
+      uncover(document.activeElement)
     } else {
       kickMenu(M, false)
       document.documentElement.classList.add('menu-closing')
@@ -146,6 +159,7 @@ export default function Menu() {
         ref={panel}
         id="menu-panel"
         inert={!open}
+        onFocus={(e) => uncover(e.target)}
         className="menu-panel on-ink fixed inset-0 z-0 bg-ink lg:hidden"
       >
         <div ref={cords} aria-hidden="true">
