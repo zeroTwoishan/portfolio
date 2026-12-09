@@ -5,6 +5,7 @@ import Edge from './components/Edge.jsx'
 import Footer from './components/Footer.jsx'
 import Rail from './components/Rail.jsx'
 import Hero from './sections/Hero.jsx'
+import { MOTION } from './motion/gsap.js'
 import About from './sections/About.jsx'
 import Experience from './sections/Experience.jsx'
 import Projects from './sections/Projects.jsx'
@@ -21,6 +22,10 @@ export default function App() {
   useEffect(() => {
     const html = document.documentElement.classList
     if (html.contains('js')) html.add('motion-ready')
+    // The head script set html.anim (entrance hiding) from the preference at first paint. Every entrance sampled it
+    // again in its own mount effect, which ran just before this one: if motion is off now, none registered, so
+    // nothing may stay hidden waiting for them (a preference change between first paint and hydration).
+    if (!matchMedia(MOTION).matches) html.remove('anim')
   }, [])
 
   return (
