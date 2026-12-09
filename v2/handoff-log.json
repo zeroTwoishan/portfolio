@@ -1,0 +1,162 @@
+{
+  "slow": {
+    "reason": "about-30",
+    "action": "settle",
+    "requestAt": 4470.9,
+    "releaseAt": 5023.4,
+    "requestToReleaseMs": 552.5,
+    "releases": 1,
+    "movingBefore": true,
+    "atRequest": {
+      "heroSeen": 0.773,
+      "aboutRatio": 0.304,
+      "button": "❚❚ Pause"
+    },
+    "buttonAfter": "❚❚ Pause",
+    "heroHeldAfterRelease": true,
+    "scrolledBackUp": {
+      "button": "❚❚ Pause",
+      "resumed": true
+    },
+    "strip": "a-slow-scroll.png"
+  },
+  "fling": {
+    "reason": "about-30",
+    "action": "release-now",
+    "requestAt": 4285.6,
+    "releaseAt": 4286,
+    "requestToReleaseMs": 0.4,
+    "releases": 1,
+    "movingBefore": true,
+    "flungAt": 4282.1,
+    "heroSeenAfter": 0,
+    "strip": "b-fling.png"
+  },
+  "hash": {
+    "reason": "about-30",
+    "action": "settle",
+    "requestAt": 315,
+    "releaseAt": 315.8,
+    "requestToReleaseMs": 0.8,
+    "releases": 1,
+    "scrollY": 826,
+    "heroSeen": 0.021,
+    "strip": "c1-hash-about.png"
+  },
+  "reload": {
+    "reason": "about-30",
+    "action": "settle",
+    "requestAt": 170.4,
+    "releaseAt": 171,
+    "requestToReleaseMs": 0.6,
+    "releases": 1,
+    "scrollYAfterReload": 1044,
+    "heroSeen": 0,
+    "strip": "c2-reload-below.png"
+  },
+  "static320": {
+    "reason": "about-30",
+    "action": "release-now",
+    "requestAt": 4636.2,
+    "releaseAt": 4636.7,
+    "requestToReleaseMs": 0.5,
+    "releases": 1,
+    "heroMode": "static",
+    "button": null,
+    "portraitFrame": [
+      128,
+      156
+    ],
+    "strip": "d1-static-320.png"
+  },
+  "paused": {
+    "reason": "about-30",
+    "action": "release-now",
+    "requestAt": 5784.3,
+    "releaseAt": 5784.9,
+    "requestToReleaseMs": 0.6,
+    "releases": 1,
+    "buttonBefore": "▶ Play swing",
+    "buttonAfter": "▶ Play swing",
+    "scrolledBackUp": {
+      "button": "▶ Play swing",
+      "moving": false
+    },
+    "strip": "d2-paused-1440.png"
+  },
+  "holding": {
+    "reason": "about-30",
+    "action": "release-now",
+    "requestAt": 9654.2,
+    "releaseAt": 9654.4,
+    "requestToReleaseMs": 0.2,
+    "releases": 1,
+    "buttonBefore": "↻ Swing again",
+    "buttonAfter": "↻ Swing again"
+  },
+  "reduced": {
+    "reason": "hero-40",
+    "action": "release-now",
+    "requestAt": 2350.6,
+    "releaseAt": 2350.9,
+    "requestToReleaseMs": 0.3,
+    "releases": 1,
+    "heroMode": "static",
+    "button": "↻ Swing it",
+    "portraitTransform": "css (hanging straight)",
+    "strip": "d3-reduced-390.png"
+  },
+  "hidden": {
+    "reason": "about-30",
+    "action": "settle",
+    "requestAt": 4114,
+    "releaseAt": 5735.7,
+    "requestToReleaseMs": 1621.7,
+    "releases": 1,
+    "method": "Target.activateTarget on a second tab (headless Chrome 158: document.visibilityState = hidden)",
+    "visibilityEvents": [
+      [
+        4521.5,
+        "hidden"
+      ],
+      [
+        5746.7,
+        "visible"
+      ]
+    ],
+    "hiddenAfterRequestMs": 407.5,
+    "shownAfterRequestMs": 1632.7,
+    "releasesWhileHidden": 0,
+    "releaseAfterShownMs": -11,
+    "holdCommitted": true,
+    "buttonBefore": "❚❚ Pause",
+    "buttonAfter": "❚❚ Pause",
+    "releasesLater": 1,
+    "aboutIn": true,
+    "strip": "e-hidden-mid-glide.png"
+  },
+  "desktop": {
+    "swingStrip": "f1-desktop-hero-swing.png",
+    "extremes": {
+      "neg": -15.496,
+      "pos": -3.309,
+      "twistDegMax": 24,
+      "rest": -5.003
+    },
+    "styles": {
+      "cardShadow": "none",
+      "frameShadow": "none",
+      "frameRadius": "64px",
+      "shadowLayer": "rgba(31, 22, 18, 0.55) 0px 26px 30px 12px",
+      "edges": 8,
+      "perspective": "900px"
+    },
+    "files": [
+      "f2-portrait-extreme-neg.png",
+      "f3-portrait-extreme-pos.png",
+      "f4-corners-extreme-neg-2.2x.png",
+      "f5-corners-extreme-pos-2.2x.png",
+      "f6-portrait-rest.png"
+    ]
+  }
+}

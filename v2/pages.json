@@ -1,0 +1,51 @@
+{
+  "log": [
+    {
+      "width": 1440,
+      "reducedMotion": true,
+      "pageHeight": 11830,
+      "documentWidth": 1440
+    },
+    {
+      "width": 1280,
+      "reducedMotion": true,
+      "pageHeight": 11809,
+      "documentWidth": 1280
+    },
+    {
+      "width": 1024,
+      "reducedMotion": true,
+      "pageHeight": 12280,
+      "documentWidth": 1024
+    },
+    {
+      "width": 820,
+      "reducedMotion": true,
+      "pageHeight": 9909,
+      "documentWidth": 820
+    },
+    {
+      "width": 390,
+      "reducedMotion": true,
+      "pageHeight": 11390,
+      "documentWidth": 390
+    },
+    {
+      "width": 320,
+      "reducedMotion": true,
+      "pageHeight": 11787,
+      "documentWidth": 320
+    },
+    {
+      "width": 1440,
+      "reducedMotion": false,
+      "documentWidth": 1440
+    },
+    {
+      "width": 390,
+      "reducedMotion": false,
+      "documentWidth": 390
+    }
+  ],
+  "consoleErrorsAndWarnings": []
+}
