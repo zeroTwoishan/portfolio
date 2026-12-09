@@ -2,7 +2,7 @@
 @media (width < 360px) { .about-hang { --cord: 70px; } } /* 98 × 128/180, the physics' rest length */
 .about-hang { perspective: 900px; }
 /* The figure (ring + frame) never has a shadow; the rounded frame carries border, photo and shadow. */
-.about-hang .about-card { box-shadow: none; transform-style: preserve-3d; }
+.about-hang .about-card { box-shadow: none; transform-style: preserve-3d; transform-origin: 50% 7px; } /* the ring's centre */
 .about-body { transform-style: preserve-3d; }
 .about-ring { transform: translateZ(1px); }
 .about-frame { background: var(--color-ink); box-shadow: 0 34px 44px -22px rgb(31 22 18 / 0.5); }

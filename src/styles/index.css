@@ -186,12 +186,12 @@ html.menu-open { overflow: hidden; }
 .hero-a [data-line-a] { transform: translateY(var(--rise, 0)); }
 .hero-b { clip-path: var(--clip-b); }
 @media (max-width: 1023.98px), (pointer: coarse) { .hero-a, .hero-b { padding-top: 2%; } }
-/* The tag is a 76 px tap target on touch; the cord and the layers ignore touches. */
+/* The cord, the layers and the tag ignore touches; scrolling over the hero always works. */
 /* The ring's centre (6 px down) sits on the cord's end at every angle: the offset rotates with the tag. */
 .hero-tag { transform: var(--tag) translateY(-6px); transform-origin: 50% 0; pointer-events: none; }
-/* A 76 px tap ring around tags smaller than that; clamped so a larger tag's box (88 px) doesn't shift the ring. */
-.hero-tag > span { pointer-events: auto; padding: max(0px, calc((76px - var(--tag-size)) / 2)); margin: min(0px, calc((var(--tag-size) - 76px) / 2)); }
-@media (pointer: fine) { .hero-tag > span { pointer-events: none; } }
+/* The tag is decorative: with phones swinging continuously (Pause / Play is the control), its old 76 px
+   "Swing again" tap target is gone. */
+.hero-tag > span { pointer-events: none; }
 
 /* ---------- About (MOTION.md §3) ---------- */
 .about-hang { --cord: 80px; }

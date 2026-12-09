@@ -4,6 +4,7 @@ import Header from '../components/Header.jsx'
 import { whileVisible, reducedMotion, isCompact } from '../motion/scheduler.js'
 import { introClock } from '../motion/intro-clock.js'
 import { handoff, requestHold } from '../motion/handoff-instance.js'
+import { heroPhase } from '../motion/hero-phase.js'
 import { measureFit, headlineSizes, pendulumParams } from '../motion/physics/geometry.js'
 import { createPendulum, stepPendulum, angleDeg, angularVel, placeAt, startAngleFor } from '../motion/physics/pendulum.js'
 import { clipPaths, createSwapper } from '../motion/physics/wipe.js'
@@ -21,16 +22,16 @@ const LABELS = {
   pause: ['❚❚', 'Pause swing'],
   play: ['▶', 'Play swing'],
   pauseTouch: ['❚❚', 'Pause'],
-  again: ['↻', 'Swing again'],
+  playTouch: ['▶', 'Play'],
   swingit: ['↻', 'Swing it'],
 }
 
-// Phases: wait (for the intro's drop), swing and glide (to S.glideTo) run on the scheduler. held (the touch
-// auto-hold, or the reduced-motion still), paused (the visitor's Pause) and handoff (the §17.1 hold) are at rest
-// and unsubscribed.
+// Phases: wait (for the intro's drop), swing and glide (to S.glideTo) run on the scheduler. held (the
+// reduced-motion still, and the end of its one "Swing it"), paused (the visitor's Pause) and handoff (the §17.1
+// hold) are at rest and unsubscribed. Phones swing continuously like desktop (Ishan, after PR #3): no auto-hold.
 const running = (S) => S.phase === 'wait' || S.phase === 'swing' || S.phase === 'glide'
 const resting = (S, ...phases) => phases.includes(S.phase) || (S.phase === 'glide' && phases.includes(S.glideTo))
-const ctlFor = (S) => (S.phase === 'paused' ? 'play' : S.phase === 'held' ? 'again' : S.compact ? 'pauseTouch' : 'pause')
+const ctlFor = (S) => (S.phase === 'paused' ? (S.compact ? 'playTouch' : 'play') : S.compact ? 'pauseTouch' : 'pause')
 
 // Hero (SPEC.md §5, MOTION.md §2). The server renders the static composition (also the reduced-motion and
 // "nothing fits" hero). With motion, the measured union box decides the headline size; then the loader drop
@@ -110,13 +111,15 @@ export default function Hero() {
       const { g, vw, H, compact, tag } = f
       const p = pendulumParams({ vw, H, pivotY: g.pivotY, L: g.L })
       const s = createPendulum({ ...p, startDeg: startAngleFor(g.A, p) })
-      // Under reduced motion the hero is still: the static composition, with "Swing it" where a swing fits.
-      const phase = reduce ? 'held' : !prev ? 'wait' : prev.phase === 'glide' ? prev.glideTo : prev.phase
+      // Reduced motion holds the hero still; when full motion returns, the visitor's own Pause decides, even mid
+      // "Swing it" (hero-phase.js). A resumed swing marks the catch as past, so Ask Ishan shows.
+      const { phase, fromReduced } = heroPhase({ reduce, prev })
+      const userPaused = prev?.userPaused ?? false
       const S = {
-        f, p, s, compact, phase,
+        f, p, s, compact, phase, userPaused, reduced: reduce,
         swapper: createSwapper(g.swapDeg),
         glideTo: null, glideT: 0, onGlide: null,
-        t: 0, catchT: prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: compact ? 2 : Infinity,
+        t: 0, catchT: fromReduced ? -10 : prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: Infinity,
         rope: null, ang: { x: 0, v: 0 },
       }
       // A re-layout after the drop resumes from the right extreme; a pause or hold stays put.
@@ -161,13 +164,13 @@ export default function Hero() {
           S.catchT = S.t
           setCtl(S.compact ? 'pauseTouch' : 'pause')
         }
-        // Right extremes: angular velocity crosses from + to −. Touch holds after two swings.
+        // Right extremes: angular velocity crosses from + to −. Only "Swing it" (reduced motion) sets a hold.
         const w = angularVel(s, p)
         if (s.caught && S.prevW > 0 && w <= 0 && ++S.peaks >= S.holdAt) {
           placeAt(s, angleDeg(s, p), p)
           S.phase = 'held'
-          setCtl(reduce ? 'swingit' : 'again')
-          if (reduce) setMode('static') // "Swing it" played its one swing: back to the still composition
+          setCtl('swingit')
+          setMode('static') // "Swing it" played its one swing: back to the still composition
         }
         S.prevW = w
       }
@@ -293,12 +296,12 @@ export default function Hero() {
       Object.assign(S, { phase: 'swing', holdAt: S.peaks + 1, prevW: 0, catchT: S.catchT ?? -10 })
     } else if (ctl === 'pause' || ctl === 'pauseTouch') {
       // Also from the hand-off hold, which still shows Pause: the visitor's Pause then takes over.
-      Object.assign(S, { ang: { x: angleDeg(s, p), v: angularVel(s, p) }, phase: 'glide', glideTo: S.compact ? 'held' : 'paused', glideT: 0 })
-      setCtl(S.compact ? 'again' : 'play')
-    } else if (ctl === 'play' || ctl === 'again') {
-      // Released from the extreme at rest, so the natural swing resumes. "Again" is one swing, then hold.
+      Object.assign(S, { ang: { x: angleDeg(s, p), v: angularVel(s, p) }, phase: 'glide', glideTo: 'paused', glideT: 0, userPaused: true })
+      setCtl(S.compact ? 'playTouch' : 'play')
+    } else if (ctl === 'play' || ctl === 'playTouch') {
+      // Released from the extreme at rest, so the natural swing resumes, until the visitor pauses again.
       placeAt(s, f.g.A, p)
-      Object.assign(S, { phase: 'swing', prevW: 0, holdAt: S.compact ? S.peaks + 1 : Infinity })
+      Object.assign(S, { phase: 'swing', prevW: 0, holdAt: Infinity, userPaused: false })
       setCtl(S.compact ? 'pauseTouch' : 'pause')
     }
     wake.current?.()
@@ -348,7 +351,7 @@ export default function Hero() {
         <svg aria-hidden="true" className="hero-layer pointer-events-none absolute inset-0 z-10 size-full overflow-visible">
           <path data-rope fill="none" stroke="#1F1612" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <div aria-hidden="true" className="hero-layer hero-tag absolute top-0 left-0 z-10" onPointerUp={() => ctl === 'again' && control()}>
+        <div aria-hidden="true" className="hero-layer hero-tag absolute top-0 left-0 z-10">
           <Tag />
         </div>
 
@@ -361,7 +364,7 @@ export default function Hero() {
             <button
               type="button"
               onClick={control}
-              aria-pressed={ctl === 'pause' || ctl === 'play' ? ctl === 'play' : undefined}
+              aria-pressed={ctl === 'swingit' ? undefined : ctl === 'play' || ctl === 'playTouch'}
               className="flex h-11 shrink-0 items-center gap-2 rounded-full border-[1.5px] border-ink bg-orange px-3.5 text-[12px] font-extrabold lg:absolute lg:right-0 lg:bottom-0 lg:px-[18px]"
             >
               <span aria-hidden="true">{icon}</span> {label}

@@ -26,14 +26,15 @@ if (process.argv[2] === 'poster') {
 }
 
 await mkdir('public/media/portrait', { recursive: true })
-await variants('source-media/ishan.png', 'public/media/portrait/ishan-edit', [480, 720, 1086])
-// Small screens: a tighter 4:5 head-and-shoulders crop of the same photo, so the face reads bigger and the
-// image takes less height. Box from the person outline (x 181–968, head from y≈268), with headroom so the
-// head clears the floating nav when the photo runs full-bleed to the top.
+// The portrait master: the campus photo Ishan chose (1500 × 2000), kept out of git like every master.
+const PORTRAIT = 'source-media/ishan-campus.jpg'
+await variants(PORTRAIT, 'public/media/portrait/ishan-edit', [480, 720, 1086])
+// About's hanging frame: a 4:5 head-and-shoulders crop, so the face reads at 148 px. Box centred on him (head
+// x≈655–975, hair from y≈565, shoulders x≈360–1190), with headroom for the frame's rounded corners.
 {
-  const crop = { left: 195, top: 60, width: 760, height: 950 }
+  const crop = { left: 380, top: 440, width: 800, height: 1000 }
   for (const w of [480, 760]) {
-    const img = sharp('source-media/ishan.png').extract(crop).resize({ width: w })
+    const img = sharp(PORTRAIT).extract(crop).resize({ width: w })
     await img.clone().avif({ quality: 55 }).toFile(`public/media/portrait/ishan-crop-${w}.avif`)
     await img.clone().webp({ quality: 78 }).toFile(`public/media/portrait/ishan-crop-${w}.webp`)
   }
