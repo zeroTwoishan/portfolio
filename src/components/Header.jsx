@@ -1,11 +1,12 @@
 import { Badge, Roll } from './ui.jsx'
+import SoundSwitch from './SoundSwitch.jsx'
 
 export const SECTIONS = [
   ['About', '#about'],
   ['Experience', '#experience'],
   ['Projects', '#projects'],
   ['Skills', '#skills'],
-  ['Education', '#education'],
+  ['Field notes', '#field-notes'],
 ]
 
 // The header sits on the hero and scrolls away with it. Under 1024 the Menu button lives outside the page
@@ -25,6 +26,8 @@ export default function Header() {
             </a>
           ))}
         </nav>
+        <div className="flex items-center gap-3">
+        <SoundSwitch className="site-nav hidden lg:inline-flex" />
         <a
           href="/resume.pdf"
           aria-label="CV (PDF)"
@@ -32,6 +35,7 @@ export default function Header() {
         >
           <Roll text="CV ↓" />
         </a>
+        </div>
       </div>
       {/* No JS, under 1024: section links in a row that scrolls sideways. */}
       <nav aria-label="Sections" className="nojs-links gap-4 overflow-x-auto px-6 text-[13px] font-bold whitespace-nowrap">

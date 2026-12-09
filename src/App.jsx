@@ -3,12 +3,13 @@ import Intro from './components/Intro.jsx'
 import Menu from './components/Menu.jsx'
 import Edge from './components/Edge.jsx'
 import Footer from './components/Footer.jsx'
+import Rail from './components/Rail.jsx'
 import Hero from './sections/Hero.jsx'
 import About from './sections/About.jsx'
 import Experience from './sections/Experience.jsx'
 import Projects from './sections/Projects.jsx'
 import Skills from './sections/Skills.jsx'
-import Education from './sections/Education.jsx'
+import FieldNotes from './sections/FieldNotes.jsx'
 import Credentials from './sections/Credentials.jsx'
 import Contact from './sections/Contact.jsx'
 
@@ -40,13 +41,15 @@ export default function App() {
           <Edge top={I} bottom={P} f={1.1} />
           <Projects />
           <Skills />
-          <Edge top={P} bottom={O} f={0.95} />
-          <Education />
-          <Edge top={O} bottom={P} f={1} />
+          <Edge top={P} bottom={I} f={0.95} />
+          <FieldNotes />
+          <Edge top={I} bottom={P} f={1} />
           <Credentials />
           <Edge top={P} bottom={I} f={0.9} />
           <Contact />
         </main>
+        {/* The profile rail: page level, after main and before the footer, so Tab order is ordinary (MOTION.md §13). */}
+        <Rail />
         <Footer />
       </div>
     </>

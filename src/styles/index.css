@@ -169,7 +169,7 @@ html.menu-open .menu-panel, html.menu-closing .menu-panel { visibility: visible;
 html.menu-open { overflow: hidden; }
 .menu-link { opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 14px)); }
 /* Once open, and for a focused link at any moment, every link and the email are fully shown (REVIEW-codex-2). */
-.menu-panel.settled .menu-link, .menu-link:focus-visible { opacity: 1; transform: none; }
+.menu-panel.settled .menu-link, .menu-link:focus-visible, .menu-link:focus-within { opacity: 1; transform: none; }
 
 /* ---------- Hero (MOTION.md §2) ---------- */
 .hero { --hs: 96px; --tag-size: 88px; --tag-r: 26px; touch-action: pan-y; }
