@@ -66,6 +66,7 @@ export default function Activity({ stats = saved }) {
       sc?.removeEventListener('scroll', onScroll)
       el.querySelector('.act-line')?.classList.remove('on')
       el.classList.add('barred', 'swept')
+      land(el)
     }
 
     const sweep = () => {
@@ -125,6 +126,7 @@ export default function Activity({ stats = saved }) {
     io.observe(el)
     return () => {
       io.disconnect()
+      land(el)
       timers.forEach(clearTimeout)
       off?.()
       sc?.removeEventListener('scroll', onScroll)
@@ -272,12 +274,14 @@ function flip(el) {
     const [top, bot] = tile.querySelectorAll('.g')
     const topHalf = tile.querySelector('.top'), botHalf = tile.querySelector('.bot')
     let n = 0
+    delete tile.dataset.landed
     const next = () => {
-      if (n >= seq.length - 1) return
+      if (n >= seq.length - 1 || tile.dataset.landed) return
       const cur = seq[n], nxt = seq[++n]
       top.textContent = cur
       bot.textContent = cur
       topHalf.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }], { duration: 35, fill: 'forwards' }).onfinish = () => {
+        if (tile.dataset.landed) return
         top.textContent = nxt
         bot.textContent = nxt
         topHalf.getAnimations().forEach((a) => a.cancel())
@@ -287,4 +291,14 @@ function flip(el) {
     next()
   })
   return end
+}
+
+// Every digit shows its real value whatever interrupts the flips (a hidden tab, an early finish, unmount):
+// a stopped chain must never leave a seeded in-between digit on screen.
+function land(el) {
+  el.querySelectorAll('[data-flap]').forEach((tile) => {
+    tile.dataset.landed = '1'
+    tile.querySelectorAll('.top, .bot').forEach((h) => h.getAnimations().forEach((a) => a.cancel()))
+    tile.querySelectorAll('.g').forEach((g) => (g.textContent = tile.dataset.flap))
+  })
 }
