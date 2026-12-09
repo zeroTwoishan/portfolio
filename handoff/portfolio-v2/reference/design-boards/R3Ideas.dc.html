@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ideas · calendar, sound, depth</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin:0}
+.cap{margin:12px 0 0;font-size:14px;line-height:1.5;color:#4A3F38}
+.cap b{color:#1F1612}
+.h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.lead{margin:0 0 24px;max-width:1000px;font-size:15px;line-height:1.55;color:#4A3F38}
+.note{font-size:13px;line-height:1.55;color:#4A3F38;margin:0}
+.note b{color:#1F1612}
+.spec{border-collapse:collapse;font-size:13px;width:100%}
+.spec td,.spec th{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #D9D2C8;line-height:1.45}
+.spec th{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6A5E55;font-weight:700}
+.fl{position:relative;display:inline-grid;place-items:center;background:#1F1612;color:#F3F0EA;border-radius:6px;font-weight:900;font-variant-numeric:tabular-nums}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#3A2E27}
+.cal{display:grid;grid-auto-flow:column}
+.cal i{display:block;border-radius:3px}
+.g0{background:#E6E0D7} .g1{background:#C8C3BD} .g2{background:#9C958F} .g3{background:#5E5550} .g4{background:#1F1612}
+.o0{background:#E6E0D7} .o1{background:#F1C3AE} .o2{background:#EDA283} .o3{background:#EA8661} .o4{background:#E8693F}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:#1F1612;color:#F3F0EA}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+<p class="lab" style="color: #6A5E55; margin-bottom: 12px">Revision 3 · approved 9 Dec · handoff: MOTION.md §16, SPEC.md §5b</p>
+<h1 class="disp" style="font-size: 64px; margin-bottom: 20px">Calendar, sound, depth</h1>
+<p class="lead">Three live demos to judge before anything is written into the handoff. A, the Field notes card as a wall calendar that drops in and flips its pages. B, the skills pile with collision sound (off until you turn it on). C, what “3D” looks like inside this style: objects get thickness and turn in space, the page itself stays flat.</p>
+
+<p class="h2" style="margin-top: 40px">A · The wall calendar · desktop 1280 × 720</p>
+<p class="lead">Scroll inside the frame. When the notes reach the top of the viewport, the calendar falls from above the viewport on its two cords and catches, the same drop as the hero tag and the portrait. It catches on springy cords: it bounces up on the slack cords and falls back a few times before it hangs still. Each new note lifts the top page over the binding: the corner lifts first, the sheet bends as it turns (two hinged halves, the lower one lagging), it casts a hard shadow on the page below, and it goes over the top (680 ms). Scrolling back brings it down; it lands with a small bounce. <b>Next note</b> (a real button under the calendar; Enter or Space, or a click on the calendar) scrolls the next note to the reading line and turns one page. Its destination is reserved until scrolling settles, then the page and the note on the line are reconciled. On the last note it reads “Credentials ↓”: that scrolls to the Credentials section below and, once scrolling settles, moves focus to its heading. The note is announced once, after it settles, never for pages passed on the way. <b>Open at note 5</b> shows a deep link: the calendar is already hanging on page 5, with no flips. <b>One note, one page:</b> each note is about 70% of the screen tall and the page gently snaps so the note you stop on sits beside the calendar; if you scroll past several notes at once, the pages flip one after another (300 ms each), never skipping and never cut short. Scrolling itself is never locked. The year is printed on the backing board and rolls only when the year changes. The stack of pages under the top page gets thinner as you go. The last page is NOTE, and the board's year becomes LESSON.</p>
+<div ref="{{setCalScroller}}" onScroll="{{onCalScroll}}" style="position: relative; width: 1280px; height: 720px; overflow-y: auto; scroll-snap-type: y proximity; background: #1F1612; border-radius: 6px">
+<div style="background: #F3F0EA; color: #1F1612; padding: 96px 102px 120px; height: 560px; box-sizing: border-box">
+<p class="lab" style="color: #6A5E55">End of Skills</p><p style="margin: 18px 0 28px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 760px"><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">C++</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">JavaScript</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">Python</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">React</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">Node.js</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">MongoDB</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">Docker</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #1F1612; color: #F3F0EA; font-size: 15px; font-weight: 700">Linux</span><span style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 999px; background: #E8693F; color: #1F1612; font-size: 15px; font-weight: 700">Learning ML</span></p>
+<p class="disp" style="font-size: 40px; color: #1F1612">Scroll down ↓</p><p class="note" style="margin-top: 10px">The calendar drops in when the notes column reaches the top of the viewport.</p></div>
+<div data-fnsec style="color: #F3F0EA; padding: 120px 102.4px 160px">
+<h2 class="disp" style="font-size: 92px; margin-bottom: 72px">Field notes</h2>
+<div style="display: grid; grid-template-columns: 360px 1fr; column-gap: 72px">
+<div><div data-hang style="position: sticky; top: 0; height: 720px; pointer-events: none">
+<span data-cord style="position: absolute; left: 55px; top: 0; width: 1.5px; height: 0; background: #B3A79E"></span>
+<span data-cord style="position: absolute; left: 303px; top: 0; width: 1.5px; height: 0; background: #B3A79E"></span>
+<button type="button" data-next onClick="{{nextNote}}" style="position: absolute; left: 20px; top: 556px; pointer-events: auto; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #8C7F76; background: transparent; color: #F3F0EA; font: inherit; font-size: 13px; font-weight: 800">Next note ↓</button>
+<p data-live aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0"></p>
+<div data-cal aria-hidden="true" style="position: absolute; left: 20px; top: 210px; width: 320px; height: 312px; transform: translateY(-760px); perspective: 900px">
+  <div style="position: absolute; inset: 0; background: #E8693F; border-radius: 16px; box-shadow: 0 18px 30px -16px rgba(0,0,0,0.6)"></div>
+  <span style="position: absolute; left: 31px; top: -6px; width: 10px; height: 18px; border-radius: 5px; border: 2px solid #1F1612; box-sizing: border-box; background: #F3F0EA; z-index: 3"></span>
+  <span style="position: absolute; left: 279px; top: -6px; width: 10px; height: 18px; border-radius: 5px; border: 2px solid #1F1612; box-sizing: border-box; background: #F3F0EA; z-index: 3"></span>
+  <div data-yearwin style="position: absolute; left: 22px; top: 24px; width: 276px; height: 36px; overflow: hidden"><span class="disp" style="position: absolute; left: 0; top: 0; font-size: 40px; color: #1F1612">2025</span></div>
+  <div data-stack style="position: absolute; left: 14px; right: 14px; top: 72px; height: 226px"></div>
+  <div data-pad style="position: absolute; left: 14px; right: 14px; top: 72px; height: 214px; transform-style: preserve-3d">
+    <div data-page style="position: absolute; inset: 0; background: #F3F0EA; border-radius: 10px; color: #1F1612"></div>
+  </div>
+</div></div></div>
+<ol style="list-style: none; margin: 0; padding: 0 0 0 26px"><li style="min-height: 504px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #E8693F"></span><p class="lab" style="color: #E8693F; font-variant-numeric: tabular-nums">01 · 2025</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">Qualified JEE Advanced and joined NIT Jalandhar (B.Tech ICE)</h3><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: #E4DDD5; max-width: 560px">B.Tech, Instrumentation and Control Engineering<br>Dr B R Ambedkar National Institute of Technology Jalandhar<br>2025 – present · CGPA 8.44</p></div></div></li><li style="min-height: 504px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #3A2E27"></span><p class="lab" style="color: #B3A79E; font-variant-numeric: tabular-nums">02 · Jun–Jul 2026</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">First web projects over the summer break, including CineScope and LitGit</h3></div></div></li><li style="min-height: 504px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #3A2E27"></span><p class="lab" style="color: #B3A79E; font-variant-numeric: tabular-nums">03 · Aug 2026</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">Joined Team XCEED as a full-stack developer and built features for XCEED Learning</h3></div></div></li><li style="min-height: 504px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #3A2E27"></span><p class="lab" style="color: #B3A79E; font-variant-numeric: tabular-nums">04 · Sep 2026</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">Selected after the Smart India Hackathon 2026 internal round at NIT Jalandhar</h3></div></div></li><li style="min-height: 504px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #3A2E27"></span><p class="lab" style="color: #B3A79E; font-variant-numeric: tabular-nums">05 · Oct 2026</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">Darkroom went live; 300 LeetCode problems solved</h3></div></div></li><li style="min-height: 504px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #3A2E27"></span><p class="lab" style="color: #B3A79E; font-variant-numeric: tabular-nums">06 · Nov 2026</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">Started learning machine learning; applied for IIT research internships</h3></div></div></li><li style="min-height: 560px; display: flex; align-items: center; scroll-snap-align: center"><div data-fe><div style="position: relative"><span style="position: absolute; left: -26px; top: 3px; width: 9px; height: 9px; background: #3A2E27"></span><p class="lab" style="color: #B3A79E; font-variant-numeric: tabular-nums">07 · Lesson · Darkroom</p><h3 style="margin: 10px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; color: #F3F0EA; max-width: 560px">Free hosting goes to sleep</h3><p style="margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #E4DDD5; max-width: 560px">Darkroom's API runs on Render's free plan, which sleeps after 15 idle minutes, so the first request after a break takes about a minute.</p><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #F3F0EA; max-width: 560px"><b style="font-weight: 800">Learned:</b> Free hosting has cold starts. Plan for them from the start: tell visitors the server is waking up, or keep it warm with a scheduled ping.</p></div></div></li></ol>
+</div></div>
+<section data-cred aria-labelledby="cred-h" style="background: #F3F0EA; color: #1F1612; padding: 96px 102px 120px; height: 560px; box-sizing: border-box">
+<h2 id="cred-h" data-credh tabindex="-1" class="disp" style="display: inline-block; font-size: 92px; outline-offset: 8px">Credentials</h2>
+<p class="note" style="margin-top: 18px; max-width: 620px">Where <b>Credentials ↓</b> lands. The page scrolls here, and once scrolling has settled this heading takes focus (<code>tabindex="-1"</code>, <code>focus({ preventScroll: true })</code>), so the next Tab continues inside Credentials rather than back at the calendar.</p></section></div>
+<div style="display: flex; gap: 12px; align-items: center; margin-top: 14px"><button type="button" onClick="{{replayDrop}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: #E8693F">↺ Back to the top and drop again</button><button type="button" onClick="{{openAt}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: transparent">Open at note 5 (deep link)</button><button type="button" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: {{soundBg}}">{{soundLabel}}</button><p class="note">With sound on, each page flip makes a short paper swish and flap (made in the browser, no files). One switch for the whole site.</p></div>
+
+<p class="h2" style="margin-top: 56px">B · Skills, with sound</p>
+<p class="lead">Turn the sound on, then drop the chips (or shove them with the cursor). Each hit is a short woody clack made in the browser (no audio files): louder for harder hits, lower for wider chips, never more than one every 24 ms, so the pile sounds like a handful of tiles, not a drum roll.</p>
+<div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px"><button type="button" onClick="{{dropPile}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: #E8693F">▶ Drop the chips</button><button type="button" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: {{soundBg}}">{{soundLabel}}</button><p class="note">On the site the sound would be off by default, behind this same button in the Skills header.</p></div>
+<div ref="{{setPile}}" onMouseMove="{{onPileMove}}" style="position: relative; width: 1200px; height: 260px; overflow: hidden; border-bottom: 1.5px solid #1F1612; background: #F3F0EA"></div>
+
+<p class="h2" style="margin-top: 56px">C · Depth that fits the style</p>
+<p class="lead">Not a 3D scene. The hanging objects get real thickness and turn in space as they swing, and cards tilt toward the cursor with their contents at different depths. Text, the hero wipe and the sections stay flat, so the poster look and the type stay sharp.</p>
+<div style="display: flex; gap: 32px; align-items: flex-start">
+<figure style="margin: 0; width: 420px"><div style="width: 420px; height: 340px; position: relative; perspective: 900px; overflow: hidden">
+<span style="position: absolute; left: 209px; top: 0; width: 1.5px; height: 50px; background: #1F1612"></span>
+<div data-h3 ref="{{setH3}}" style="position: absolute; left: 140px; top: 44px; width: 140px; height: 270px; transform-origin: 70px 6px; transform-style: preserve-3d">
+<span style="position: absolute; left: 63px; top: 0; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid #1F1612; background: #F3F0EA; box-sizing: border-box; transform: translateZ(2px)"></span>
+<div style="position: absolute; left: 0; top: 10px; width: 140px; height: 172px; transform-style: preserve-3d"><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-1px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-2px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-3px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-4px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-5px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-6px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-7px)"></div><div style="position: absolute; inset: 0; border-radius: 40px; background: #1F1612; transform: translateZ(-8px)"></div>
+<div style="position: absolute; inset: 0; border-radius: 40px; overflow: hidden; border: 3px solid #1F1612; background: #1F1612"><img src="/_blob/62470888d823321b4008b0a16459b988" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div></div></div><p class="cap"><b>Hanging objects twist.</b> The portrait (also the IK tag and the calendar) has 8 px of ink edge, so when it turns on its cord you see its side. The twist is a slow second motion on top of the swing.</p></figure>
+<figure style="margin: 0; width: 420px"><div onMouseMove="{{onTilt}}" onMouseLeave="{{onTiltOut}}" style="width: 420px; height: 340px; display: grid; place-items: center; perspective: 900px">
+<div data-tilt style="width: 340px; height: 260px; position: relative; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(.3,1.6,.45,1)">
+<div style="position: absolute; inset: 0; background: #F3F0EA; border: 3px solid #1F1612; border-radius: 16px; box-shadow: 14px 16px 0 -2px rgba(31,22,18,0.18)"></div>
+<div style="position: absolute; left: 18px; right: 18px; top: 18px; height: 150px; border-radius: 10px; overflow: hidden; border: 2px solid #1F1612; transform: translateZ(36px)"><img src="/_blob/6c3bfb8060bea3da042684ba4f8e70ca" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<p style="position: absolute; left: 20px; bottom: 44px; margin: 0; font-size: 22px; font-weight: 800; transform: translateZ(22px)">CineScope</p>
+<p style="position: absolute; left: 20px; bottom: 20px; margin: 0; font-size: 13px; font-weight: 700; color: #6A5E55; transform: translateZ(12px)">Two APIs, one search.</p>
+</div></div><p class="cap"><b>Project cards tilt.</b> Hover: the card turns up to ±8° toward the cursor; the screenshot sits 36 px in front, the title 22, the line 12. Hard offset shadow, no blur. Springs back on leave.</p></figure>
+<div style="width: 360px"><p class="h2" style="font-size: 17px">Already 3D</p><p class="note">The split-flaps (they fold in 3D), the calendar page flip (A), and the Activity board's tiles.</p>
+<p class="h2" style="font-size: 17px; margin-top: 18px">Where it stays flat</p><p class="note">The hero words (the cord wipe depends on them being flat), body text, section backgrounds and edges. Reduced motion turns every 3D move off.</p></div>
+</div>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2330}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sound: false };
+    this.cal = { sc: null, armed: true, dropped: false, shown: 0, target: 0, y: -760, vy: 0, phi: 0, w: 0, raf: 0, last: 0, flipping: null };
+    this.pages = [['—','2025',76],['JUN–JUL','2026',46],['AUG','2026',76],['SEP','2026',76],['OCT','2026',76],['NOV','2026',76],['NOTE','LESSON',73]];
+    this.pile = { el: null, chips: [], raf: 0, last: 0, ptr: null, lastSound: 0 };
+    this.labels = ["C++", "JavaScript", "Python", "C", "Java (basics)", "React", "Vite", "Tailwind CSS", "React Router", "Chakra UI", "Node.js", "Express", "REST APIs", "JWT", "MongoDB", "Git", "GitHub Actions", "Docker", "Linux", "Vercel", "Chrome Extensions", "NumPy", "pandas", "Learning ML"];
+    this.ac = null;
+    this.h3 = { el: null, raf: 0, t0: 0 };
+  }
+  componentWillUnmount() { if (this.cal.flipEnd) this.cal.flipEnd(); cancelAnimationFrame(this.cal.raf); cancelAnimationFrame(this.pile.raf); cancelAnimationFrame(this.h3.raf); }
+
+  // ---------- A · calendar
+  q(s) { return this.cal.sc.querySelector(s); }
+  pageHTML(i) {
+    const [m, , fs] = this.pages[i];
+    const lab = i === 6 ? 'Lesson · Darkroom' : 'Field note';
+    return `<p class="lab" style="position:absolute;left:22px;top:18px;color:#6A5E55">${lab}</p><p class="lab" style="position:absolute;right:22px;top:18px;font-variant-numeric:tabular-nums">${String(i + 1).padStart(2, '0')} / 07</p><span class="disp" style="position:absolute;left:22px;bottom:20px;font-size:${fs}px">${m}</span>`;
+  }
+  stack(i) {
+    const n = 6 - i, s = this.q('[data-stack]');
+    let h = '';
+    for (let k = n; k >= 1; k--) h += `<span style="position:absolute;left:${k}px;right:${k}px;top:0;height:${214 + k * 2}px;border-radius:10px;background:${k % 2 ? '#E6E0D7' : '#F3F0EA'};box-shadow:0 0 0 0.5px rgba(31,22,18,0.25)"></span>`;
+    s.innerHTML = h;
+  }
+  rollYear(text, dir) {
+    const win = this.q('[data-yearwin]');
+    const old = win.lastElementChild;
+    if (old && old.textContent === text) return;
+    const el = document.createElement('span'); el.className = 'disp';
+    el.style.cssText = 'position:absolute;left:0;top:0;font-size:40px;color:#1F1612'; el.textContent = text; win.appendChild(el);
+    while (win.children.length > 2) win.firstElementChild.remove();
+    const o = { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' };
+    el.animate([{ transform: `translateY(${100 * dir}%)` }, { transform: 'translateY(0)' }], o);
+    if (old) old.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-100 * dir}%)` }], o).onfinish = () => old.remove();
+  }
+  // A page that bends as it lifts: two hinged halves. The top half turns about the binding (a); the bottom half
+  // turns about the middle of the page (b) and lags behind, so the sheet curls. Driven per frame, 680 ms.
+  half(i, which) {
+    const inner = `<div style="position:absolute;left:0;right:0;height:214px;top:${which === 'top' ? 0 : -107}px">${this.pageHTML(i)}</div>`;
+    return `<div data-face style="position:absolute;inset:0;overflow:hidden;background:#F3F0EA;color:#1F1612;border-radius:${which === 'top' ? '10px 10px 0 0' : '0 0 10px 10px'};backface-visibility:hidden">${inner}<span data-shade style="position:absolute;inset:0;background:#1F1612;opacity:0"></span></div>` +
+      `<div data-face style="position:absolute;inset:0;background:#E6E0D7;border-radius:${which === 'top' ? '10px 10px 0 0' : '0 0 10px 10px'};transform:rotateX(180deg);backface-visibility:hidden"></div>`;
+  }
+  // One page per note, in order: if the reader scrolls past several notes, the pages flip one after another
+  // (faster, 300 ms each) instead of jumping. A flip is never interrupted.
+  pump() {
+    const c = this.cal;
+    if (c.flipEnd || c.shown === c.target) return;
+    const next = c.shown + (c.target > c.shown ? 1 : -1), fast = Math.abs(c.target - c.shown) > 1;
+    const from = c.shown; c.shown = next;
+    this.flip(from, next, fast);
+  }
+  flip(from, to, fast) {
+    const pad = this.q('[data-pad]'), page = this.q('[data-page]');
+    const fwd = to > from;
+    if (this.cal.flipEnd) this.cal.flipEnd();
+    const shown = fwd ? from : to;
+    const leaf = document.createElement('div');
+    leaf.style.cssText = 'position:absolute;left:0;right:0;top:0;height:107px;transform-origin:50% 0;transform-style:preserve-3d';
+    leaf.innerHTML = `<div style="position:absolute;inset:0;transform-style:preserve-3d">${this.half(shown, 'top')}</div><div data-lower style="position:absolute;left:0;right:0;top:107px;height:107px;transform-origin:50% 0;transform-style:preserve-3d">${this.half(shown, 'bottom')}</div>`;
+    const cast = document.createElement('span');
+    cast.style.cssText = 'position:absolute;left:0;right:0;top:0;height:0;border-radius:10px 10px 0 0;background:#1F1612;opacity:0';
+    pad.appendChild(cast); pad.appendChild(leaf);
+    if (fwd) { page.innerHTML = this.pageHTML(to); this.stack(to); }
+    const lower = leaf.querySelector('[data-lower]'), faces = leaf.querySelectorAll('[data-face]'), shades = leaf.querySelectorAll('[data-shade]');
+    const D = fast ? 300 : 680, t0 = performance.now(), ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    let raf = 0, done = false;
+    const end = () => {
+      if (done) return; done = true; cancelAnimationFrame(raf);
+      if (!fwd) { page.innerHTML = this.pageHTML(to); this.stack(to); this.settle(); }
+      leaf.remove(); cast.remove(); this.cal.flipEnd = null;
+      setTimeout(() => this.pump(), 0);
+    };
+    this.cal.flipEnd = end;
+    const frame = (t) => {
+      let u = Math.min(1, (t - t0) / D);
+      const p = fwd ? u : 1 - u;
+      // a little lift of the corner first (anticipation), then the turn
+      const e = ease(p);
+      const A = 196 * e + 7 * Math.sin(Math.PI * Math.min(1, p / 0.16)) * (p < 0.16 ? 1 : 0);
+      const B = -46 * Math.sin(Math.PI * p) * (1 - 0.35 * p);
+      leaf.style.transform = `rotateX(${A.toFixed(2)}deg)`;
+      lower.style.transform = `rotateX(${B.toFixed(2)}deg)`;
+      const fade = p > 0.84 ? Math.max(0, 1 - (p - 0.84) / 0.12) : 1;
+      faces.forEach((f) => (f.style.opacity = fade.toFixed(3)));
+      shades.forEach((sh) => (sh.style.opacity = (0.2 * Math.sin(Math.min(Math.PI, A * Math.PI / 180))).toFixed(3)));
+      // the page casts a hard shadow on the page below while it is lifted
+      const proj = Math.max(0, Math.cos(A * Math.PI / 180)) * 214;
+      cast.style.height = proj.toFixed(1) + 'px'; cast.style.opacity = (A < 90 ? 0.14 * Math.sin(A * Math.PI / 90 / 2) : 0).toFixed(3);
+      if (u < 1) raf = requestAnimationFrame(frame); else end();
+    };
+    raf = requestAnimationFrame(frame);
+    this.paperSound(fwd);
+    this.rollYear(this.pages[to][1], fwd ? 1 : -1);
+    this.kick((fwd ? 1 : -1) * (this.pages[to][1] !== this.pages[from][1] ? 0.5 : 0.3));
+  }
+  // backward flips land: the page overshoots the board by a few degrees and settles (springy, 260 ms)
+  settle() {
+    const page = this.q('[data-page]');
+    page.style.transformOrigin = '50% 0';
+    page.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-6deg)', offset: 0.35 }, { transform: 'rotateX(2deg)', offset: 0.7 }, { transform: 'rotateX(0deg)' }], { duration: 260, easing: 'ease-out' });
+  }
+  // Paper: a crinkly noise swish swept upward, plus a soft flap at the end. Same sound switch as the skills.
+  paperSound(fwd) {
+    if (!this.state.sound) return;
+    const ac = this.audio(), t = ac.currentTime, sr = ac.sampleRate;
+    const len = Math.floor(sr * 0.32), buf = ac.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    let amp = 1;
+    for (let i = 0; i < len; i++) { if (i % Math.floor(sr * 0.003) === 0) amp = 0.45 + Math.random() * 0.55; d[i] = (Math.random() * 2 - 1) * amp; }
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
+    bp.frequency.setValueAtTime(fwd ? 700 : 2600, t); bp.frequency.exponentialRampToValueAtTime(fwd ? 3200 : 900, t + 0.24);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.07); g.gain.exponentialRampToValueAtTime(0.05, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    src.connect(bp).connect(g).connect(ac.destination); src.start(t);
+    const flen = Math.floor(sr * 0.05), fb = ac.createBuffer(1, flen, sr), fd = fb.getChannelData(0);
+    for (let i = 0; i < flen; i++) fd[i] = (Math.random() * 2 - 1) * (1 - i / flen);
+    const fs = ac.createBufferSource(); fs.buffer = fb;
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+    const fg = ac.createGain(); fg.gain.value = 0.22;
+    fs.connect(lp).connect(fg).connect(ac.destination); fs.start(t + (fwd ? 0.5 : 0.62));
+  }
+  kick(k) { this.cal.w += k; this.calLoop(); }
+  paintCal() {
+    const c = this.cal, cal = this.q('[data-cal]'), cords = this.cal.sc.querySelectorAll('[data-cord]');
+    const L = 210, dx = L * Math.sin(c.phi), dy = L * (1 - Math.cos(c.phi));
+    cal.style.transform = `translate(${dx.toFixed(2)}px, ${(c.y + dy).toFixed(2)}px)`;
+    const len = Math.max(0, 210 + c.y + dy);
+    cords.forEach((el) => { el.style.height = (len / Math.cos(c.phi)).toFixed(1) + 'px'; el.style.transformOrigin = '50% 0'; el.style.transform = `rotate(${(-c.phi * 180 / Math.PI).toFixed(2)}deg)`; });
+  }
+  calLoop() {
+    const c = this.cal;
+    if (c.raf) return;
+    c.last = performance.now();
+    const step = (t) => {
+      let dt = Math.min(0.05, (t - c.last) / 1000); c.last = t;
+      while (dt > 0) {
+        const h = Math.min(dt, 1 / 240); dt -= h;
+        if (c.dropping) {
+          // a bungee: the cords pull only when stretched (k 520, c 10, ζ ≈ 0.22), so the card bounces up on slack
+          // cords and falls back a few times before it hangs still
+          const K = 520, C = 10, sTr = c.y + 2225 / K;
+          const acc = sTr > 0 ? 2225 - K * sTr - C * c.vy : 2225;
+          if (!c.caught && c.y >= 0) { c.caught = true; c.w += 0.35; }
+          c.vy += acc * h; c.y += c.vy * h;
+          if (c.caught && Math.abs(c.y) < 0.15 && Math.abs(c.vy) < 1.5) { c.y = 0; c.vy = 0; c.dropping = false; }
+        }
+        const g = 2225, L = 210, z = 0.2, w0 = Math.sqrt(g / L);
+        c.w += (-(g / L) * Math.sin(c.phi) - 2 * z * w0 * c.w) * h; c.phi += c.w * h;
+      }
+      this.paintCal();
+      if (!c.dropping && Math.abs(c.phi) < 0.0008 && Math.abs(c.w) < 0.008) { c.phi = 0; c.w = 0; this.paintCal(); c.raf = 0; return; }
+      c.raf = requestAnimationFrame(step);
+    };
+    c.raf = requestAnimationFrame(step);
+  }
+  initCal(el) {
+    this.cal.sc = el;
+    this.q('[data-page]').innerHTML = this.pageHTML(0);
+    this.stack(0);
+  }
+
+  retarget() {
+    const c = this.cal, sc = c.sc; let n = 0;
+    sc.querySelectorAll('[data-fe]').forEach((fe, i) => { if (fe.offsetTop <= sc.scrollTop + 0.55 * sc.clientHeight) n = i; });
+    if (n !== c.target) { c.target = n; this.markActive(n); this.pump(); }
+  }
+  markActive(n) {
+    const sc = this.cal.sc;
+    sc.querySelectorAll('[data-fe]').forEach((fe, i) => { const mk = fe.querySelector('div > span'); if (mk) mk.style.background = i === n ? '#E8693F' : '#3A2E27'; const lb = fe.querySelector('.lab'); if (lb) lb.style.color = i === n ? '#E8693F' : '#B3A79E'; });
+    const b = sc.querySelector('[data-next]'); if (b) b.textContent = n >= 6 ? 'Credentials ↓' : 'Next note ↓';
+  }
+  announce() { // once per settled note, after reconciliation (never for pages passed on the way)
+    const c = this.cal, live = c.sc.querySelector('[data-live]');
+    if (live && c.announced !== c.target) { c.announced = c.target; live.textContent = `Field note ${c.target + 1} of 7`; }
+  }
+
+  // ---------- B · pile with sound
+  audio() {
+    if (!this.ac) { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); }
+    if (this.ac.state === 'suspended') this.ac.resume();
+    return this.ac;
+  }
+  clack(impact, w) {
+    if (!this.state.sound) return;
+    const now = performance.now();
+    if (now - this.pile.lastSound < 24) return;
+    this.pile.lastSound = now;
+    const ac = this.audio(), t = ac.currentTime;
+    const vol = Math.min(1, impact / 1100) ** 1.2 * 0.32;
+    if (vol < 0.01) return;
+    const f = 1500 - Math.min(160, w) * 4.2;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.62, t + 0.05);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.09);
+    const len = Math.floor(ac.sampleRate * 0.025), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const n = ac.createBufferSource(), bp = ac.createBiquadFilter(), ng = ac.createGain();
+    n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 1.1; ng.gain.value = vol * 0.7;
+    n.connect(bp).connect(ng).connect(ac.destination); n.start(t);
+  }
+  dropPile() {
+    const p = this.pile, el = p.el; if (!el) return;
+    el.innerHTML = '';
+    let seed = 3; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    const W = 1200, CH = 42;
+    p.chips = this.labels.map((l, i) => {
+      const w = Math.round(l.length * 15 * 0.54 + 32);
+      const s = document.createElement('span');
+      const acc = l === 'Learning ML';
+      s.textContent = l;
+      s.style.cssText = `position:absolute;left:0;top:0;height:${CH}px;width:${w}px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;background:${acc ? '#E8693F' : '#1F1612'};color:${acc ? '#1F1612' : '#F3F0EA'};will-change:transform`;
+      el.appendChild(s);
+      const slot = ((i * 7) % 6) / 6;
+      return { el: s, w, h: CH, x: 8 + slot * (W - 16 - w) + rnd() * 40, y: -50 - i * 34, vx: rnd() * 80 - 40, vy: 0, tilt: rnd() * 6 - 3 };
+    });
+    p.sleep = 0;
+    this.pileLoop();
+  }
+  pileLoop() {
+    const p = this.pile;
+    if (p.raf) return;
+    p.last = performance.now();
+    const W = 1200, H = 260, F = H - 42;
+    const step = (t) => {
+      let dt = Math.min(0.05, (t - p.last) / 1000); p.last = t;
+      while (dt > 0) {
+        const h = Math.min(dt, 1 / 240); dt -= h;
+        const drag = Math.pow(0.995, 180 * h), fr = Math.pow(0.86, 180 * h);
+        for (const c of p.chips) {
+          c.vy += 1900 * h; c.x += c.vx * h; c.y += c.vy * h; c.vx *= drag;
+          if (c.x < 0) { c.x = 0; c.vx *= -0.3; }
+          if (c.x + c.w > W) { c.x = W - c.w; c.vx *= -0.3; }
+          if (c.y > F) { c.y = F; if (c.vy > 120) this.clack(c.vy, c.w); if (c.vy > 0) c.vy *= c.vy > 120 ? -0.22 : 0; c.vx *= fr; }
+        }
+        for (let it = 0; it < 4; it++) {
+          for (let i = 0; i < p.chips.length; i++) for (let j = i + 1; j < p.chips.length; j++) {
+            const a = p.chips[i], b = p.chips[j];
+            const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+            if (ox <= 0 || oy <= 0) continue;
+            if (oy < ox) {
+              const up = a.y < b.y ? a : b, dn = up === a ? b : a, fl = dn.y >= F - 0.5;
+              up.y -= fl ? oy : oy / 2; if (!fl) dn.y += oy / 2;
+              if (up.vy > dn.vy) { const rel = up.vy - dn.vy; if (it === 0 && rel > 140) this.clack(rel, up.w); const m = (up.vy + dn.vy) / 2; up.vy = Math.min(m, 0) * 0.2; dn.vy = m; }
+              up.vx += (dn.vx - up.vx) * 0.15;
+              if (ox < up.w * 0.5) up.vx += (up.x + up.w / 2 < dn.x + dn.w / 2 ? -1 : 1) * 40;
+            } else {
+              const l = a.x < b.x ? a : b, r = l === a ? b : a;
+              l.x -= ox / 2; r.x += ox / 2;
+              if (l.vx > r.vx) { const rel = l.vx - r.vx; if (it === 0 && rel > 160) this.clack(rel * 0.8, Math.min(l.w, r.w)); const m = (l.vx + r.vx) / 2; l.vx = m * 0.5; r.vx = m * 0.5; }
+            }
+          }
+          for (const c of p.chips) { if (c.y > F) c.y = F; if (c.x < 0) c.x = 0; if (c.x + c.w > W) c.x = W - c.w; }
+        }
+      }
+      for (const c of p.chips) {
+        const r = Math.max(-12, Math.min(12, c.tilt + c.vx * 0.03));
+        c.el.style.transform = `translate(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`;
+      }
+      const moving = p.chips.some((c) => Math.abs(c.vx) > 5 || Math.abs(c.vy) > 30);
+      p.sleep = moving ? 0 : p.sleep + 1;
+      if (p.sleep > 60) { p.raf = 0; return; }
+      p.raf = requestAnimationFrame(step);
+    };
+    p.raf = requestAnimationFrame(step);
+  }
+
+  // ---------- C · 3D hanging card
+  h3Loop(el) {
+    this.h3.el = el; this.h3.t0 = performance.now();
+    const step = (t) => {
+      const s = (t - this.h3.t0) / 1000;
+      const sw = 7 * Math.sin(s * 2.1) * (0.55 + 0.45 * Math.cos(s * 0.23));
+      const tw = 24 * Math.sin(s * 1.37 + 0.6);
+      el.style.transform = `rotateZ(${sw.toFixed(2)}deg) rotateY(${tw.toFixed(2)}deg)`;
+      this.h3.raf = requestAnimationFrame(step);
+    };
+    this.h3.raf = requestAnimationFrame(step);
+  }
+
+  renderVals() {
+    return {
+      setCalScroller: (el) => { if (el && !this.cal.sc) this.initCal(el); },
+      onCalScroll: (e) => {
+        const c = this.cal, sc = c.sc || e.currentTarget;
+        const col = sc.querySelector('[data-hang]').parentElement;
+        if (!c.dropped && col.offsetTop - sc.scrollTop < sc.clientHeight * 0.1) {
+          c.dropped = true; c.dropping = true; c.caught = false; c.y = -560; c.vy = 0; this.calLoop();
+        }
+        if (!c.dropped) return;
+        // A Next-note scroll reserves its destination: scroll positions passed on the way don't retarget the queue.
+        // When scrolling has been still for 150 ms, the reservation ends and the target is the note actually on the line.
+        clearTimeout(c.settle);
+        c.settle = setTimeout(() => { c.reserved = null; this.retarget(); if (c.toCred) { c.toCred = false; c.sc.querySelector('[data-credh]').focus({ preventScroll: true }); } else this.announce(); }, 150);
+        if (c.reserved == null) this.retarget();
+      },
+      nextNote: () => {
+        const c = this.cal, sc = c.sc; if (!sc) return;
+        const fes = [...sc.querySelectorAll('[data-fe]')], cur = c.reserved ?? c.target;
+        if (cur >= fes.length - 1) { const top = Math.min(sc.querySelector('[data-cred]').offsetTop, sc.scrollHeight - sc.clientHeight); if (Math.abs(sc.scrollTop - top) < 2) { sc.querySelector('[data-credh]').focus({ preventScroll: true }); return; } c.toCred = true; sc.scrollTo({ top, behavior: 'smooth' }); return; } // last note: to Credentials, then focus its heading once scrolling settles
+        const dest = cur + 1; c.reserved = dest;
+        if (!c.dropped) { c.dropped = true; c.y = 0; this.paintCal(); }
+        c.target = dest; this.markActive(dest); this.pump();
+        sc.scrollTo({ top: fes[dest].offsetTop - 0.45 * sc.clientHeight, behavior: 'smooth' });
+      },
+      openAt: () => { // a deep link / restored scroll: the calendar is already hanging on the right page, no flips
+        const c = this.cal, sc = c.sc; if (!sc) return;
+        if (c.flipEnd) c.flipEnd();
+        const fes = [...sc.querySelectorAll('[data-fe]')];
+        sc.scrollTop = fes[4].offsetTop - 0.45 * sc.clientHeight;
+        c.dropped = true; c.dropping = false; c.y = 0; c.vy = 0; c.phi = 0; c.w = 0;
+        c.shown = c.target = 4; this.q('[data-page]').innerHTML = this.pageHTML(4); this.stack(4);
+        const win = this.q('[data-yearwin]'); win.innerHTML = '<span class="disp" style="position:absolute;left:0;top:0;font-size:40px;color:#1F1612">2026</span>';
+        this.markActive(4); this.paintCal();
+      },
+      replayDrop: () => {
+        const c = this.cal; if (!c.sc) return;
+        c.sc.scrollTop = 0; c.dropped = false; c.y = -760; c.vy = 0; c.phi = 0; c.w = 0;
+        if (c.flipEnd) c.flipEnd();
+        if (c.shown !== 0 || c.target !== 0) { c.shown = 0; c.target = 0; this.q('[data-page]').innerHTML = this.pageHTML(0); this.stack(0); const win = this.q('[data-yearwin]'); win.innerHTML = '<span class="disp" style="position:absolute;left:0;top:0;font-size:40px;color:#1F1612">2025</span>'; }
+        this.paintCal();
+      },
+      setPile: (el) => { if (el && !this.pile.el) { this.pile.el = el; } },
+      dropPile: () => this.dropPile(),
+      toggleSound: () => { const on = !this.state.sound; this.setState({ sound: on }); if (on) { this.audio(); } },
+      soundLabel: this.state.sound ? '🔊 Sound on' : '🔇 Sound off',
+      soundPressed: this.state.sound ? 'true' : 'false',
+      soundBg: this.state.sound ? '#E8693F' : 'transparent',
+      onPileMove: (e) => {
+        const p = this.pile; if (!p.chips.length) return;
+        const r = e.currentTarget.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        const now = performance.now(), prev = p.ptr; p.ptr = { x, y, t: now };
+        if (!prev) return;
+        const vx = (x - prev.x) / Math.max(8, now - prev.t) * 1000;
+        for (const c of p.chips) if (x > c.x && x < c.x + c.w && y > c.y && y < c.y + c.h && Math.abs(vx) > 150) { c.vx += vx * 0.35; c.vy -= 160; this.clack(Math.abs(vx) * 0.5, c.w); }
+        this.pileLoop();
+      },
+      onTilt: (e) => {
+        const el = e.currentTarget.querySelector('[data-tilt]'), r = e.currentTarget.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transition = 'transform 0.12s ease-out';
+        el.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 16).toFixed(2)}deg)`;
+      },
+      onTiltOut: (e) => { const el = e.currentTarget.querySelector('[data-tilt]'); el.style.transition = 'transform 0.6s cubic-bezier(.3,1.6,.45,1)'; el.style.transform = 'none'; },
+      setH3: (el) => { if (el && !this.h3.el) this.h3Loop(el); },
+    };
+  }
+}
+</script>
+</body>
+</html>

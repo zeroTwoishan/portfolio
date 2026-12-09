@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>More ideas · corner, tear, chimes, tags</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin:0}
+.cap{margin:12px 0 0;font-size:14px;line-height:1.5;color:#4A3F38}
+.cap b{color:#1F1612}
+.h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.lead{margin:0 0 24px;max-width:1000px;font-size:15px;line-height:1.55;color:#4A3F38}
+.note{font-size:13px;line-height:1.55;color:#4A3F38;margin:0}
+.note b{color:#1F1612}
+.spec{border-collapse:collapse;font-size:13px;width:100%}
+.spec td,.spec th{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #D9D2C8;line-height:1.45}
+.spec th{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6A5E55;font-weight:700}
+.fl{position:relative;display:inline-grid;place-items:center;background:#1F1612;color:#F3F0EA;border-radius:6px;font-weight:900;font-variant-numeric:tabular-nums}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#3A2E27}
+.cal{display:grid;grid-auto-flow:column}
+.cal i{display:block;border-radius:3px}
+.g0{background:#E6E0D7} .g1{background:#C8C3BD} .g2{background:#9C958F} .g3{background:#5E5550} .g4{background:#1F1612}
+.o0{background:#E6E0D7} .o1{background:#F1C3AE} .o2{background:#EDA283} .o3{background:#EA8661} .o4{background:#E8693F}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:#1F1612;color:#F3F0EA}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px 80px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+<p class="lab" style="color: #6A5E55; margin-bottom: 12px">Revision 3 · approved 9 Dec · handoff: MOTION.md §16, SPEC.md §5b</p>
+<h1 class="disp" style="font-size: 64px; margin-bottom: 20px">Corner, tear, chimes, tags</h1>
+<p class="lead">Four more live demos (ideas 3, 4, 5 and 6). They reuse what is already approved: the calendar pages and flip, the paper sound, the cord swing and the hanging-object look. Sound is off until you turn it on, and it is the same single switch as the skills and the calendar.</p>
+<div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px"><button type="button" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: {{soundBg}}">{{soundLabel}}</button><p class="note">Turn it on to hear the peek, the tear and the chimes.</p></div>
+
+<p class="h2" style="margin-top: 48px">3 · The calendar corner peeks</p>
+<p class="lead">Hover the calendar: its bottom-left corner lifts a little, on a spring. Move toward that corner and it lifts further, until you can see the start of next month's word underneath. Leave and it drops back with a small bounce. Click (or tap) and the fold carries on from wherever the corner is, in one motion: it sweeps up and levels out until the page is folded in half, then the folded page, blank back toward you, lifts over the binding. The grey triangle you see while hovering is the back of the page. On the site, a click also scrolls to the next note.</p>
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<div><div style="width: 560px; height: 520px; background: #1F1612; border-radius: 6px; overflow: hidden; padding: 10px 30px; box-sizing: border-box"><div onMouseMove="{{onPeekMove}}" onMouseLeave="{{onPeekLeave}}" onClick="{{onPeekClick}}" style="position: relative; width: 400px; height: 390px; transform: scale(1.25); transform-origin: 0 0; cursor: pointer">
+<div ref="{{setPeek}}" style="position: absolute; left: 40px; top: 40px; width: 320px; height: 312px; perspective: 900px">
+  <div style="position: absolute; inset: 0; background: #E8693F; border-radius: 16px; box-shadow: 0 18px 30px -16px rgba(0,0,0,0.6)"></div>
+  <span style="position: absolute; left: 55px; top: -40px; width: 1.5px; height: 40px; background: #B3A79E"></span>
+  <span style="position: absolute; left: 263px; top: -40px; width: 1.5px; height: 40px; background: #B3A79E"></span>
+  <span style="position: absolute; left: 31px; top: -6px; width: 10px; height: 18px; border-radius: 5px; border: 2px solid #1F1612; box-sizing: border-box; background: #F3F0EA; z-index: 3"></span>
+  <span style="position: absolute; left: 279px; top: -6px; width: 10px; height: 18px; border-radius: 5px; border: 2px solid #1F1612; box-sizing: border-box; background: #F3F0EA; z-index: 3"></span>
+  <div style="position: absolute; left: 22px; top: 24px; width: 276px; height: 36px; overflow: hidden"><span data-pkyear class="disp" style="position: absolute; left: 0; top: 0; font-size: 40px; color: #1F1612">2026</span></div>
+  <div data-pkstack style="position: absolute; left: 14px; right: 14px; top: 72px; height: 226px"></div>
+  <div data-pkpad style="position: absolute; left: 14px; right: 14px; top: 72px; height: 214px; transform-style: preserve-3d">
+    <div data-pkunder style="position: absolute; inset: 0; background: #F3F0EA; border-radius: 10px; color: #1F1612; overflow: hidden"><div data-pkunderin style="position: absolute; inset: 0"></div><span data-pkshade style="position: absolute; left: -292px; top: -214px; width: 876px; height: 642px; pointer-events: none"></span></div>
+    <div data-pktop style="position: absolute; inset: 0; background: #F3F0EA; border-radius: 10px; color: #1F1612"></div>
+    <div data-pkflapw style="position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(3px -2px 0 rgba(31,22,18,0.22))"><div data-pkflap style="position: absolute; left: -292px; top: -214px; width: 876px; height: 642px; clip-path: polygon(0 0, 0 0, 0 0)"></div></div>
+  </div>
+</div></div></div><button type="button" onClick="{{peekReset}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: transparent; margin-top: 12px">↺ Back to AUG</button></div>
+<div style="width: 520px; padding-top: 8px">
+<p class="h2" style="font-size: 17px">How it is drawn</p><p class="note">The corner folds along a straight line (45° while hovering). Everything past the line is cut from the top page, and the cut piece, mirrored over the line, becomes the flap: the back of the page, shaded darker near the fold and casting a thin shadow on the page underneath. Spring k 380, ζ 0.42. It lifts 30 px on hover and up to 114 px right at the corner.</p>
+<p class="h2" style="font-size: 17px; margin-top: 18px">Sound</p><p class="note">A very quiet crinkle when the corner first lifts (once per hover, not on every move). The flip uses the paper swish.</p>
+<p class="h2" style="font-size: 17px; margin-top: 18px">Build notes</p><p class="note">Fine pointer only: on touch there is no hover, so a tap flips. On the last page (NOTE) nothing peeks, because there is no next page. Reduced motion: no peek. The card stays <b>aria-hidden</b>, and the notes stay the real content.</p>
+</div></div>
+
+<p class="h2" style="margin-top: 64px">4 · The message tears off the pad</p>
+<p class="lead">The Message box becomes a paper notepad sheet on the ink Contact section. Press <b>Send message</b>: “Sending…”, then on success the sheet gets a small tug and tears along its perforation from left to right. The freed left side sags under its own weight while the right is still held. When the tear finishes, the paper springs back level and the air catches it, the last snap dips the right edge, and the sheet glides out to the right, right edge first, past the bottom of Contact and over the footer. The form underneath is already empty, a torn stub stays on the binding for a moment, and the IK tag swings (the approved send swing). Try <b>Next send fails</b> too: on an error nothing tears, the tag stays still, and your message stays where it is.</p>
+<div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px"><button type="button" onClick="{{toggleFail}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: transparent">{{failLabel}}</button><button type="button" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: {{soundBg}}">{{soundLabel}}</button><p class="note">With sound on, the tear is a short rip with a snap at the end. The demo refills the form 4 s after each send.</p></div>
+<div data-tsw ref="{{setTear}}" style="position: relative; width: 1280px; height: 760px; overflow: hidden; border-radius: 6px; background: #E8693F">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; padding: 0 96px 34px; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: space-between; color: #1F1612">
+  <p class="disp" style="font-size: 92px; line-height: 0.84">Ishan<br>Keshari</p><p style="margin: 0; font-size: 14px; font-weight: 700">Email ↗ &nbsp; GitHub ↗ &nbsp; LinkedIn ↗ &nbsp; LeetCode ↗ &nbsp; Back to top ↑</p>
+</div>
+<section style="position: absolute; left: 0; top: 0; width: 1280px; height: 560px; background: #1F1612; color: #F3F0EA; border-radius: 0 0 48px 48px; box-shadow: 0 40px 60px -30px rgba(0,0,0,0.6); padding: 80px 96px; box-sizing: border-box; display: grid; grid-template-columns: 1fr 600px; column-gap: 72px">
+  <div>
+    <h2 class="disp" style="font-size: 92px">Let's<br>talk.</h2>
+    <p class="lab" style="color: #B3A79E; margin-top: 40px">Location</p><p style="margin: 6px 0 22px; font-size: 18px; font-weight: 700">Jalandhar, India</p>
+    <p style="margin: 0; display: flex; gap: 10px"><span style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #8C7F76; color: #F3F0EA; font-size: 14px; font-weight: 700">GitHub ↗</span><span style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #8C7F76; color: #F3F0EA; font-size: 14px; font-weight: 700">LinkedIn ↗</span><span style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #8C7F76; color: #F3F0EA; font-size: 14px; font-weight: 700">LeetCode ↗</span></p>
+  </div>
+  <div style="margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start">
+    <label style="display: grid; gap: 6px"><span class="lab" style="color: #B3A79E">Name</span><input data-tsname style="height: 48px; box-sizing: border-box; width: 100%; padding: 0 14px; border-radius: 10px; border: 1.5px solid #8C7F76; background: transparent; color: #F3F0EA; font: inherit; font-size: 15px"></label>
+    <label style="display: grid; gap: 6px"><span class="lab" style="color: #B3A79E">Email</span><input data-tsemail style="height: 48px; box-sizing: border-box; width: 100%; padding: 0 14px; border-radius: 10px; border: 1.5px solid #8C7F76; background: transparent; color: #F3F0EA; font: inherit; font-size: 15px"></label>
+    <label style="grid-column: 1 / -1; display: grid; gap: 6px"><span class="lab" style="color: #B3A79E">Message</span>
+      <div data-tspad style="position: relative; height: 200px">
+        <span style="position: absolute; left: 4px; right: -4px; top: 18px; bottom: -8px; border-radius: 0 0 10px 10px; background: #D9D2C8"></span>
+        <span style="position: absolute; left: 2px; right: -2px; top: 16px; bottom: -4px; border-radius: 0 0 10px 10px; background: #E6E0D7"></span>
+        <div data-tssheet style="position: absolute; left: 0; right: 0; top: 14px; bottom: 0; background: #F3F0EA; border-radius: 0 0 10px 10px">
+          <span style="position: absolute; left: 10px; right: 10px; top: 5px; border-top: 2px dotted #B3A79E"></span>
+          <textarea data-tsmsg aria-label="Message" style="position: absolute; left: 0; top: 12px; width: 100%; height: calc(100% - 12px); box-sizing: border-box; padding: 10px 16px; border: 0; background: transparent; resize: none; color: #1F1612; font: inherit; font-size: 16px; line-height: 1.5; outline: none"></textarea>
+        </div>
+        <span data-tsstub style="position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: #F3F0EA; opacity: 0; clip-path: polygon(0 0, 100% 0, 100.00% 30%, 98.33% 100%, 96.67% 30%, 95.00% 100%, 93.33% 30%, 91.67% 100%, 90.00% 30%, 88.33% 100%, 86.67% 30%, 85.00% 100%, 83.33% 30%, 81.67% 100%, 80.00% 30%, 78.33% 100%, 76.67% 30%, 75.00% 100%, 73.33% 30%, 71.67% 100%, 70.00% 30%, 68.33% 100%, 66.67% 30%, 65.00% 100%, 63.33% 30%, 61.67% 100%, 60.00% 30%, 58.33% 100%, 56.67% 30%, 55.00% 100%, 53.33% 30%, 51.67% 100%, 50.00% 30%, 48.33% 100%, 46.67% 30%, 45.00% 100%, 43.33% 30%, 41.67% 100%, 40.00% 30%, 38.33% 100%, 36.67% 30%, 35.00% 100%, 33.33% 30%, 31.67% 100%, 30.00% 30%, 28.33% 100%, 26.67% 30%, 25.00% 100%, 23.33% 30%, 21.67% 100%, 20.00% 30%, 18.33% 100%, 16.67% 30%, 15.00% 100%, 13.33% 30%, 11.67% 100%, 10.00% 30%, 8.33% 100%, 6.67% 30%, 5.00% 100%, 3.33% 30%, 1.67% 100%, 0.00% 30%)"></span>
+        <div style="position: absolute; left: 0; right: 0; top: 0; height: 16px; border-radius: 6px 6px 2px 2px; background: #E8693F"></div>
+      </div>
+    </label>
+    <div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; margin-top: 18px">
+      <button type="button" onClick="{{onSend}}" data-tssend style="height: 50px; padding: 0 24px; border-radius: 999px; border: 0; background: #E8693F; color: #1F1612; font: inherit; font-size: 15px; font-weight: 800; min-width: 170px"><span data-tslab>Send message</span></button>
+      <p data-tsstatus role="status" style="margin: 0; font-size: 14px; line-height: 1.45; color: #E4DDD5; max-width: 360px"></p>
+    </div>
+  </div>
+  <div data-tsik style="position: absolute; right: 14px; top: 0; width: 72px; height: 184px; transform-origin: 36px 0">
+    <span style="position: absolute; left: 35px; top: 0; width: 1.5px; height: 112px; background: #8C7F76"></span>
+    <div style="position: absolute; left: 0; top: 108px; width: 72px; height: 72px; border-radius: 20px; background: #E8693F; display: grid; place-items: center; box-shadow: 0 12px 16px -8px rgba(0,0,0,0.6)"><span style="position: absolute; top: 6px; left: 31px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #1F1612; box-sizing: border-box"></span><span style="font-weight: 900; font-size: 28px; color: #1F1612; font-stretch: 112%; margin-top: 8px">IK</span></div>
+  </div>
+</section></div>
+<p class="note" style="margin-top: 12px; max-width: 1000px"><b>Build notes:</b> the fall is simulated, not keyframed: a flexible sheet of 15 points along its torn edge, with bend stiffness, gravity, air drag (strong across the sheet, weak along it) and the air's turning moment, drawn as 14 warped strips so the text bends with it. The tear plays only after Formspree confirms the send. It is added on top of the approved “Sent ✓” and tag swing, not in place of them. The falling sheet is an <b>aria-hidden</b> copy, and the real textarea is cleared at once, so screen readers only hear the <b>role="status"</b> message. Reduced motion: no tear, and the sheet simply clears. The sheet is 4.6:1 or better for its ink text and placeholder.</p>
+
+<p class="h2" style="margin-top: 64px">5 · The footer wordmark is a wind chime</p>
+<p class="lead">Each letter of ISHAN / KESHARI hangs on its own thread from a rod. Brush across the letters with the cursor and they swing, knocking into their neighbours and passing the swing along the row. Each letter has a slightly different length, so they drift out of step, like real chimes. With sound on, each knock rings the two letters' notes, a soft bell on a pentatonic scale, so no combination sounds wrong. Click a letter to tap it.</p>
+<p class="lead"><b>The breeze:</b> when you reach the footer (at least half of it in view), a gust blows through from left to right, top row a beat ahead, and the letters knock and settle. Scroll back up until the footer is out of sight and come back, and it blows again. After that, the cursor takes over. With sound on there is a soft whoosh under the chimes.</p>
+<div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px"><button type="button" onClick="{{toggleSound}}" aria-pressed="{{soundPressed}}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #1F1612; color: #1F1612; font: inherit; font-size: 13px; font-weight: 800; background: {{soundBg}}">{{soundLabel}}</button><p class="note">Scroll inside the frame to reach the footer. At rest the letters line up exactly, so the wordmark reads normally.</p></div>
+<div data-chsc ref="{{setChimeScroller}}" onScroll="{{onChimeScroll}}" style="position: relative; width: 1280px; height: 600px; overflow-y: auto; overflow-x: hidden; border-radius: 6px; background: #E8693F">
+<div style="height: 760px; box-sizing: border-box; background: #1F1612; color: #F3F0EA; border-radius: 0 0 48px 48px; box-shadow: 0 40px 60px -30px rgba(0,0,0,0.6); padding: 90px 96px; position: relative; z-index: 1">
+<h2 class="disp" style="font-size: 92px">Let's<br>talk.</h2>
+<p class="disp" style="font-size: 32px; margin-top: 60px; color: #E8693F">Scroll down to the footer ↓</p>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #E4DDD5; max-width: 560px">When at least half the footer is in view, a gust blows through the letters from left to right. Scroll back up until it is out of sight, come back, and it blows again.</p>
+</div>
+<div ref="{{setChimes}}" onMouseMove="{{onChimeMove}}" onMouseLeave="{{onChimeLeave}}" onClick="{{onChimeTap}}" style="position: relative; width: 1280px; height: 600px; overflow: hidden; background: #E8693F; color: #1F1612">
+<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">Ishan Keshari</p>
+<div data-chrows aria-hidden="true" style="position: absolute; inset: 0"></div>
+<div style="position: absolute; left: 96px; right: 96px; bottom: 44px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700"><span>Email ↗ &nbsp; GitHub ↗ &nbsp; LinkedIn ↗ &nbsp; LeetCode ↗ &nbsp; Back to top ↑</span><span>© 2026 Ishan Keshari</span></div>
+</div></div>
+<p class="note" style="margin-top: 12px; max-width: 1000px"><b>Build notes:</b> desktop 178–200 px. On phones (58 px) it is tap only. The letters are <b>aria-hidden</b>, and the name is real text for screen readers. Pendulums use the same fixed 1/240 s step, with ζ 0.045 so they ring on a while; knocks have restitution 0.45 and no more than one sound per letter every 60 ms. Gust trigger: an IntersectionObserver on the footer (threshold 0.5 to blow, below 0.15 to re-arm, at most one gust every 1.5 s). Reduced motion: no gust, and the letters hang still on their threads.</p>
+
+<p class="h2" style="margin-top: 64px">6 · Experience tags swing when reached</p>
+<p class="lead">The orange marker on the timeline becomes a nail with a small tag hanging from it: <b>NOW</b> for the current role and <b>NEXT</b> for the incoming one (past roles would show their year). When an entry reaches the reading line, its tag swings once (about 15°) and settles in about 2 s. Scroll back up and it swings the other way, a little less. Hovering a tag nudges it.</p>
+<div data-exsc ref="{{setEx}}" onScroll="{{onExScroll}}" style="position: relative; width: 1280px; height: 640px; overflow-y: auto; background: #1F1612; border-radius: 6px">
+<div style="background: #F3F0EA; color: #1F1612; padding: 96px 96px; height: 380px; box-sizing: border-box"><p class="lab" style="color: #6A5E55">End of About</p><p class="disp" style="font-size: 40px; margin-top: 18px">Scroll down ↓</p><p class="note" style="margin-top: 10px">Each tag swings once as its entry reaches the reading line (62% down the viewport). Scroll back up and it swings the other way, a little less.</p></div>
+<section style="color: #F3F0EA; padding: 120px 96px 180px">
+<h2 class="disp" style="font-size: 104px; margin-bottom: 80px">Experience</h2>
+<ol data-exol onMouseOver="{{onExHover}}" style="list-style: none; margin: 0; padding: 0; border-left: 1.5px solid #3A2E27; display: flex; flex-direction: column; gap: 64px">
+<li data-exli style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+<span aria-hidden="true" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: #E8693F; z-index: 2"></span>
+<span data-extag aria-hidden="true" style="position: absolute; left: -30px; top: 11px; width: 58px; height: 46px; transform-origin: 29px 0; z-index: 1">
+  <span style="position: absolute; left: 28.25px; top: 0; width: 1.5px; height: 18px; background: #B3A79E"></span>
+  <span style="position: absolute; left: 0; top: 16px; width: 58px; height: 28px; border-radius: 8px; background: #E8693F; color: #1F1612; display: grid; place-items: center; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; box-shadow: 0 6px 10px -4px rgba(0,0,0,0.55)"><span style="position: absolute; top: 3px; left: 26px; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid #1F1612; box-sizing: border-box"></span><span style="margin-top: 6px">NEXT</span></span>
+</span>
+<p style="margin: 2px 0 0 56px; font-size: 13px; color: #B3A79E">Dec 2026 – Jan 2027<br>Incoming</p>
+<div style="max-width: 720px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 800">Research Intern (Winter)</h3>
+<p style="margin: 4px 0 14px; font-size: 14px; color: #B3A79E">NLP Lab · IIT Bhubaneswar</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E4DDD5">LLM output annotation under Dr. Abhik Jana.</p>
+</div></li>
+<li data-exli style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; position: relative">
+<span aria-hidden="true" style="position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; background: #E8693F; z-index: 2"></span>
+<span data-extag aria-hidden="true" style="position: absolute; left: -30px; top: 11px; width: 58px; height: 46px; transform-origin: 29px 0; z-index: 1">
+  <span style="position: absolute; left: 28.25px; top: 0; width: 1.5px; height: 18px; background: #B3A79E"></span>
+  <span style="position: absolute; left: 0; top: 16px; width: 58px; height: 28px; border-radius: 8px; background: #E8693F; color: #1F1612; display: grid; place-items: center; font-size: 12px; font-weight: 900; letter-spacing: 0.08em; box-shadow: 0 6px 10px -4px rgba(0,0,0,0.55)"><span style="position: absolute; top: 3px; left: 26px; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid #1F1612; box-sizing: border-box"></span><span style="margin-top: 6px">NOW</span></span>
+</span>
+<p style="margin: 2px 0 0 56px; font-size: 13px; color: #B3A79E">Aug 2026 – Present</p>
+<div style="max-width: 720px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 800">Full-Stack Developer</h3>
+<p style="margin: 4px 0 14px; font-size: 14px; color: #B3A79E">Team XCEED · NIT Jalandhar</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E4DDD5">Core contributor to the Learning module of XCEED, the institute's in-house platform for attendance, timetables and teaching (web, Android and iOS), with 260+ GitHub contributions to the team's repositories in 2026.</p><ul style="margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.55; color: #E4DDD5"><li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Runs and auto-checks students' Python and C notebook submissions in the browser against hidden test cases, replacing PDF uploads.</li><li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Quiz timer enforced on the server; answer keys never reach the student's browser.</li><li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Student onboarding from the institute's ERP roster (.xlsx), with email invitations.</li><li style="display: flex; gap: 14px"><span aria-hidden="true" style="flex: 0 0 6px; height: 6px; margin-top: 9px; background: #E8693F"></span>Timetable integration, plus a node-cron job that reminds faculty at 9 AM to set up missing classrooms.</li></ul>
+</div></li>
+</ol></section>
+<div style="background: #F3F0EA; color: #1F1612; padding: 96px; height: 520px; box-sizing: border-box"><h2 class="disp" style="font-size: 104px">Projects</h2></div>
+</div>
+<p class="note" style="margin-top: 12px; max-width: 1000px"><b>Build notes:</b> the tag text comes from the data (<b>status: 'Incoming'</b> → NEXT; “Present” → NOW). The tags are <b>aria-hidden</b>, because the dates already say it. The date text moves 24 px right to make room. No sound here, which keeps it quiet. Reduced motion: the tags hang still.</p>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4090}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sound: false, fail: false };
+    this.ac = null;
+    this.pages = [['—','2025',76],['JUN–JUL','2026',46],['AUG','2026',76],['SEP','2026',76],['OCT','2026',76],['NOV','2026',76],['NOTE','LESSON',73]];
+    this.pk = { el: null, i: 2, s: 0, v: 0, target: 0, raf: 0, last: 0, hover: false, busy: false };
+    this.ts = { el: null, busy: false, fail: false, timers: [], raf: 0, ikRaf: 0 };
+    this.ch = { el: null, rows: [], all: [], raf: 0, last: 0, ptr: null, lastSnd: 0 };
+    this.ex = { el: null, tags: [], raf: 0, last: 0, side: null };
+  }
+  componentWillUnmount() {
+    [this.pk.raf, this.ts.raf, this.ts.ikRaf, this.ch.raf, this.ex.raf].forEach(cancelAnimationFrame);
+    this.ts.timers.forEach(clearTimeout); clearInterval(this.ts.dots);
+  }
+  audio() {
+    if (!this.ac) { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); }
+    if (this.ac.state === 'suspended') this.ac.resume();
+    return this.ac;
+  }
+  scaleOf(el) { const r = el.getBoundingClientRect(); return { r, k: r.width / el.offsetWidth }; }
+  noiseBuf(sec, fill) { const ac = this.audio(), n = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = fill(i, n, ac.sampleRate); return b; }
+
+  // ======================================================= 3 · peeking corner
+  pageHTML(i) {
+    const [m, , fs] = this.pages[i];
+    const lab = i === 6 ? 'Lesson · Darkroom' : 'Field note';
+    return `<p class="lab" style="position:absolute;left:22px;top:18px;color:#6A5E55">${lab}</p><p class="lab" style="position:absolute;right:22px;top:18px;font-variant-numeric:tabular-nums">${String(i + 1).padStart(2, '0')} / 07</p><span class="disp" style="position:absolute;left:22px;bottom:20px;font-size:${fs}px">${m}</span>`;
+  }
+  pq(s) { return this.pk.el.querySelector(s); }
+  pkStack(i) {
+    const n = 6 - i; let h = '';
+    for (let k = n; k >= 1; k--) h += `<span style="position:absolute;left:${k}px;right:${k}px;top:0;height:${214 + k * 2}px;border-radius:10px;background:${k % 2 ? '#E6E0D7' : '#F3F0EA'};box-shadow:0 0 0 0.5px rgba(31,22,18,0.25)"></span>`;
+    this.pq('[data-pkstack]').innerHTML = h;
+  }
+  pkShow() {
+    const i = this.pk.i;
+    this.pq('[data-pktop]').innerHTML = this.pageHTML(i);
+    const under = this.pq('[data-pkunder]');
+    if (i < 6) { this.pq('[data-pkunderin]').innerHTML = this.pageHTML(i + 1); under.style.visibility = 'visible'; } else under.style.visibility = 'hidden';
+    this.pq('[data-pkyear]').textContent = this.pages[i][1];
+    this.pkStack(i);
+  }
+  clipHalf(pts, f) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length], fa = f(a), fb = f(b);
+      if (fa >= 0) out.push(a);
+      if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+    }
+    return out;
+  }
+  // The fold, in general: everything on the far side of a straight line (n·p > c, n pointing into the folded part)
+  // is cut from the top page, and that piece, mirrored over the line, is the flap (the back of the page), shaded
+  // darker near the fold. `flat` (0–1) evens the flap's shading out toward the plain back of the page.
+  pkFold(n, c, flat = 0) {
+    const W = 292, H = 214;
+    const top = this.pq('[data-pktop]'), flap = this.pq('[data-pkflap]'), shade = this.pq('[data-pkshade]');
+    const rect = [[0, 0], [W, 0], [W, H], [0, H]], dot = (q) => q[0] * n[0] + q[1] * n[1];
+    const cut = this.clipHalf(rect, (q) => dot(q) - c);
+    if (cut.length < 3) { top.style.clipPath = 'none'; flap.style.clipPath = 'polygon(0 0,0 0,0 0)'; shade.style.background = 'none'; return; }
+    const vis = this.clipHalf(rect, (q) => c - dot(q));
+    const fl = cut.map((q) => { const k = 2 * (dot(q) - c); return [q[0] - k * n[0] + W, q[1] - k * n[1] + H]; });
+    const poly = (pts) => `polygon(${pts.map((q) => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(',')})`;
+    top.style.clipPath = vis.length >= 3 ? poly(vis) : 'polygon(0 0,0 0,0 0)';
+    flap.style.clipPath = poly(fl);
+    // gradient across the fold: direction d = −n, CSS angle measured from "up", clockwise
+    const d = [-n[0], -n[1]], ang = Math.atan2(d[0], -d[1]), bw = 3 * W, bh = 3 * H;
+    const Lg = Math.abs(bw * Math.sin(ang)) + Math.abs(bh * Math.cos(ang));
+    const Q = [n[0] * c + W, n[1] * c + H], tf = (Q[0] - bw / 2) * d[0] + (Q[1] - bh / 2) * d[1] + Lg / 2;
+    const mix = (x, y) => { const a = parseInt(x.slice(1), 16), b = parseInt(y.slice(1), 16); return 'rgb(' + [16, 8, 0].map((sh) => Math.round(((a >> sh) & 255) * (1 - flat) + ((b >> sh) & 255) * flat)).join(',') + ')'; };
+    const deg = (ang * 180 / Math.PI).toFixed(2);
+    flap.style.background = `linear-gradient(${deg}deg, ${mix('#C9C0B4', '#D9D2C8')} ${tf.toFixed(1)}px, ${mix('#E4DED5', '#E6E0D7')} ${(tf + 22).toFixed(1)}px, ${mix('#EFEBE5', '#E6E0D7')} ${(tf + 80).toFixed(1)}px)`;
+    shade.style.background = `linear-gradient(${deg}deg, rgba(31,22,18,0) ${(tf - 30).toFixed(1)}px, rgba(31,22,18,0.32) ${tf.toFixed(1)}px, rgba(31,22,18,0) ${(tf + 1).toFixed(1)}px)`;
+  }
+  // Hover: the bottom-left corner folds up along a 45° line, s px along each edge.
+  pkPaint() {
+    const H = 214, s = Math.max(0, this.pk.s);
+    if (s < 0.4) { this.pkFold([0, 1], 1e6); return; }
+    this.pkFold([-Math.SQRT1_2, Math.SQRT1_2], (H - s) * Math.SQRT1_2);
+  }
+  pkLoop() {
+    const p = this.pk; if (p.raf) return;
+    p.last = performance.now();
+    const step = (t) => {
+      let dt = Math.min(0.05, (t - p.last) / 1000); p.last = t;
+      while (dt > 0) { const h = Math.min(dt, 1 / 240); dt -= h; const acc = 380 * (p.target - p.s) - 16.4 * p.v; p.v += acc * h; p.s += p.v * h; }
+      this.pkPaint();
+      if (Math.abs(p.target - p.s) < 0.2 && Math.abs(p.v) < 2) { p.s = p.target; p.v = 0; this.pkPaint(); p.raf = 0; return; }
+      p.raf = requestAnimationFrame(step);
+    };
+    p.raf = requestAnimationFrame(step);
+  }
+  half(i, which) {
+    const inner = `<div style="position:absolute;left:0;right:0;height:214px;top:${which === 'top' ? 0 : -107}px">${this.pageHTML(i)}</div>`;
+    return `<div data-face style="position:absolute;inset:0;overflow:hidden;background:#F3F0EA;color:#1F1612;border-radius:${which === 'top' ? '10px 10px 0 0' : '0 0 10px 10px'};backface-visibility:hidden">${inner}<span data-shade style="position:absolute;inset:0;background:#1F1612;opacity:0"></span></div>` +
+      `<div data-face style="position:absolute;inset:0;background:#E6E0D7;border-radius:${which === 'top' ? '10px 10px 0 0' : '0 0 10px 10px'};transform:rotateX(180deg);backface-visibility:hidden"></div>`;
+  }
+  // Click carries on from wherever the hover left the corner, with no reset. Phase 1 (2D, 280 ms): the fold keeps
+  // going, its line turning from 45° to level as it rises to the middle of the page, so the corner curl becomes the
+  // page folded in half. Phase 2 (3D, 560 ms): that folded page, its blank back toward you, lifts over the binding.
+  // The 2D flap and the 3D back face meet at exactly the same place, so the hand-off is invisible.
+  pkFlip() {
+    const p = this.pk; if (p.busy) return;
+    if (p.i >= 6) return; // the last page (NOTE) is final: no peek, no wrap
+    p.busy = true; cancelAnimationFrame(p.raf); p.raf = 0;
+    const W = 292, H = 214, s0 = Math.max(0, p.s), from = p.i;
+    const P0 = [s0 / 2, H - s0 / 2], P1 = [W / 2, H / 2], a0 = 0.75 * Math.PI, a1 = 0.5 * Math.PI;
+    const t0 = performance.now(), D1 = 280;
+    this.paper(1, true);
+    const fold = (t) => {
+      const u = Math.min(1, (t - t0) / D1), e = u * u * (1.6 - 0.6 * u); // starts gently, ends moving
+      const a = a0 + (a1 - a0) * e, n = [Math.cos(a), Math.sin(a)];
+      const P = [P0[0] + (P1[0] - P0[0]) * e, P0[1] + (P1[1] - P0[1]) * e];
+      this.pkFold(n, n[0] * P[0] + n[1] * P[1], Math.max(0, (e - 0.55) / 0.45));
+      if (u < 1) requestAnimationFrame(fold); else this.pkLift(from);
+    };
+    requestAnimationFrame(fold);
+  }
+  pkLift(from) {
+    const p = this.pk, pad = this.pq('[data-pkpad]');
+    const leaf = document.createElement('div');
+    leaf.style.cssText = 'position:absolute;left:0;right:0;top:0;height:107px;transform-origin:50% 0;transform-style:preserve-3d;z-index:4;transform:rotateX(0deg)';
+    leaf.innerHTML = `<div style="position:absolute;inset:0;transform-style:preserve-3d">${this.half(from, 'top')}</div><div data-lower style="position:absolute;left:0;right:0;top:107px;height:107px;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(179deg)">${this.half(from, 'bottom')}</div>`;
+    pad.appendChild(leaf);
+    p.i = from + 1; this.pkShow(); this.pkFold([0, 1], 1e6);
+    const lower = leaf.querySelector('[data-lower]'), faces = leaf.querySelectorAll('[data-face]');
+    lower.querySelector('[data-face]').style.visibility = 'hidden'; // the folded half's printed side never comes round to you
+    const t0 = performance.now(), D = 560;
+    const frame = (t) => {
+      const u = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - u, 2.4); // picks up the fold's speed, then eases
+      leaf.style.transform = `rotateX(${(196 * e).toFixed(2)}deg)`;
+      lower.style.transform = `rotateX(${(179 - 34 * e).toFixed(2)}deg)`;
+      const fade = u > 0.8 ? Math.max(0, 1 - (u - 0.8) / 0.15) : 1;
+      faces.forEach((f) => (f.style.opacity = fade.toFixed(3)));
+      if (u < 1) requestAnimationFrame(frame);
+      else { leaf.remove(); p.busy = false; p.s = 0; p.v = 0; if (p.hover) { p.target = 30; this.pkLoop(); } }
+    };
+    requestAnimationFrame(frame);
+  }
+  paper(vol, fwd) {
+    if (!this.state.sound) return;
+    const ac = this.audio(), t = ac.currentTime, sr = ac.sampleRate;
+    let amp = 1;
+    const buf = this.noiseBuf(0.32, (i) => { if (i % Math.floor(sr * 0.003) === 0) amp = 0.45 + Math.random() * 0.55; return (Math.random() * 2 - 1) * amp; });
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
+    bp.frequency.setValueAtTime(fwd ? 700 : 2600, t); bp.frequency.exponentialRampToValueAtTime(fwd ? 3200 : 900, t + 0.24);
+    const g = ac.createGain(), pk = 0.16 * vol;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + 0.07); g.gain.exponentialRampToValueAtTime(pk * 0.3, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    src.connect(bp).connect(g).connect(ac.destination); src.start(t);
+  }
+  // a soft lift: a short, quiet crinkle, once each time the pointer arrives
+  lift() {
+    if (!this.state.sound) return;
+    const ac = this.audio(), t = ac.currentTime;
+    const src = ac.createBufferSource(); src.buffer = this.noiseBuf(0.12, (i, n) => (Math.random() * 2 - 1) * (Math.random() < 0.25 ? 1 : 0.2) * (1 - i / n));
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.9;
+    const g = ac.createGain(); g.gain.value = 0.07;
+    src.connect(bp).connect(g).connect(ac.destination); src.start(t);
+  }
+
+  // ======================================================= 4 · tear-off send
+  tq(s) { return this.ts.el.querySelector(s); }
+  fillForm(m) { this.tq('[data-tsname]').value = 'Riya'; this.tq('[data-tsemail]').value = 'riya@example.com'; this.tq('[data-tsmsg]').value = m; }
+  later(fn, ms) { this.ts.timers.push(setTimeout(fn, ms)); }
+  rip() {
+    if (!this.state.sound) return;
+    const ac = this.audio(), t = ac.currentTime;
+    const src = ac.createBufferSource();
+    src.buffer = this.noiseBuf(0.36, (i, n) => { const q = i / n, pr = 0.08 + 0.5 * q; return (Math.random() * 2 - 1) * (Math.random() < pr ? 1 : 0.12); });
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(1300, t); bp.frequency.exponentialRampToValueAtTime(3800, t + 0.32);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.03); g.gain.setValueAtTime(0.2, t + 0.28); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+    src.connect(bp).connect(g).connect(ac.destination); src.start(t);
+    const sn = ac.createBufferSource(); sn.buffer = this.noiseBuf(0.03, (i, n) => (Math.random() * 2 - 1) * (1 - i / n));
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500;
+    const sg = ac.createGain(); sg.gain.value = 0.25;
+    sn.connect(hp).connect(sg).connect(ac.destination); sn.start(t + 0.33);
+  }
+  send() {
+    const ts = this.ts; if (ts.busy) return;
+    const msg = this.tq('[data-tsmsg]'), lab = this.tq('[data-tslab]'), st = this.tq('[data-tsstatus]');
+    if (!msg.value.trim()) { st.textContent = 'Write a message first.'; return; }
+    ts.busy = true; st.textContent = ''; st.style.color = '#E4DDD5';
+    let k = 0; lab.textContent = 'Sending'; clearInterval(ts.dots);
+    ts.dots = setInterval(() => { k = (k + 1) % 4; lab.textContent = 'Sending' + '.'.repeat(k); }, 250);
+    this.later(() => {
+      clearInterval(ts.dots);
+      if (ts.fail) {
+        lab.textContent = 'Send message'; ts.busy = false;
+        st.style.color = '#F1C3AE';
+        st.textContent = "Couldn't send. Your message is still here. Try again, or email me instead ↗";
+        return;
+      }
+      this.tear();
+      lab.textContent = 'Sent ✓';
+      st.textContent = "Sent ✓ Thanks. I'll reply soon.";
+      this.later(() => { lab.textContent = 'Send message'; }, 2600);
+      this.later(() => {
+        this.fillForm('One more: would a weekend hackathon team-up work for you?');
+        st.textContent = ''; ts.busy = false;
+      }, 4200);
+    }, 900);
+  }
+  // The message sheet tears off and falls as a flexible sheet of paper. It is simulated, not keyframed: 15 points
+  // along the torn top edge (Verlet), held at a fixed spacing, with bend stiffness, gravity and air drag that is
+  // strong across the sheet and weak along it.
+  //   Tear (500 ms): the tear runs left to right and frees the points it passes. The freed left side sags under its
+  //   own weight while the right side is still held.
+  //   Release: once nothing holds it, gravity no longer bends it, so the paper's stiffness springs it back flat and
+  //   the air catches it. The last snap of the tear dips the right edge.
+  //   Then the air's turning moment (it turns a sheet moving at an angle toward broadside) levels it, carries it
+  //   past level so the right side leads, and it glides out to the right on a light breeze.
+  // It is drawn as 14 strips, each mapped onto its four corner points with a projective transform, so neighbouring
+  // strips share edges and the text bends with the paper.
+  tear() {
+    const ts = this.ts, wrap = ts.el, sheet = this.tq('[data-tssheet]'), msg = this.tq('[data-tsmsg]'), stub = this.tq('[data-tsstub]');
+    const { r: wr, k } = this.scaleOf(wrap), sr = sheet.getBoundingClientRect();
+    const x0 = (sr.left - wr.left) / k, y0 = (sr.top - wr.top) / k + 6, w = sr.width / k, h = sr.height / k - 6;
+    const N = 14, L = w / N, text = msg.value;
+    msg.value = ''; this.tq('[data-tsname]').value = ''; this.tq('[data-tsemail]').value = '';
+    let teeth = ''; for (let i = 0; i <= 60; i++) teeth += `${(i * w / 60).toFixed(1)}px ${i % 2 ? 4 : 0}px,`;
+    const layer = document.createElement('div');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:6;filter:drop-shadow(0 10px 0 rgba(0,0,0,0.26))';
+    const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    const strips = [];
+    for (let i = 0; i < N; i++) {
+      const st = document.createElement('div');
+      st.style.cssText = `position:absolute;left:0;top:0;width:${(L + 1).toFixed(2)}px;height:${h}px;overflow:hidden;transform-origin:0 0`;
+      st.innerHTML = `<div style="position:absolute;left:${(-i * L).toFixed(2)}px;top:0;width:${w}px;height:${h}px;background:#F3F0EA;border-radius:0 0 10px 10px;clip-path:polygon(${teeth}${w}px ${h}px, 0 ${h}px)"><div style="position:absolute;left:0;right:0;top:6px;padding:10px 16px;color:#1F1612;font-size:16px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word">${esc(text)}</div></div>`;
+      layer.appendChild(st); strips.push({ el: st });
+    }
+    wrap.appendChild(layer);
+    const P = []; for (let i = 0; i <= N; i++) P.push({ x: x0 + i * L, y: y0, px: x0 + i * L, py: y0, pin: true });
+    const S = { P, N, L, kn: 0.006, kb: 0.01, kb3: 0, km: 0 };
+    const t0 = performance.now(); let last = t0, simT = 0, released = false, relT = 0, clock = 0;
+    this.later(() => this.rip(), 90);
+    stub.style.transition = 'none'; stub.style.opacity = '1';
+    this.later(() => { stub.style.transition = 'opacity 0.6s'; stub.style.opacity = '0'; }, 2000);
+    const TEAR = 0.5, TUG = 0.14, SPEED = 1.1;
+    const frame = (t) => {
+      const dt = Math.min(0.05, (t - last) / 1000) * SPEED; last = t; clock += dt; const ms = clock;
+      if (ms < TUG) { const e = 1 - Math.pow(1 - ms / TUG, 3); P.forEach((p) => { p.y = p.py = y0 + 4 * e; }); }
+      else {
+        const prog = Math.min(1, (ms - TUG) / TEAR);
+        if (!released) {
+          P.forEach((p, i) => { if (i < prog * (N + 0.999)) p.pin = false; });
+          if (prog >= 1) {
+            released = true; relT = simT; P.forEach((p) => (p.pin = false));
+            for (let i = N - 3; i <= N; i++) { const f = (i - N + 4) / 4; P[i].py -= 150 * f / 240; P[i].px -= 45 * f / 240; } // the last snap dips the right edge
+            this.swingIK();
+          }
+        }
+        let left = dt; while (left > 1e-6) { const hh = Math.min(left, 1 / 240); left -= hh; simT += hh; this.sheetStep(S, hh, released ? simT - relT : -1); }
+      }
+      this.sheetPaint(S, strips, h);
+      const minX = Math.min(...P.map((p) => p.x)), minY = Math.min(...P.map((p) => p.y));
+      const out = minX > wrap.offsetWidth + 10 || minY > wrap.offsetHeight + 10;
+      if (released && simT - relT > 2.2) layer.style.opacity = Math.max(0, 1 - (simT - relT - 2.2) / 0.4).toFixed(3);
+      if (out || (released && simT - relT > 2.6)) { layer.remove(); ts.raf = 0; return; }
+      ts.raf = requestAnimationFrame(frame);
+    };
+    ts.raf = requestAnimationFrame(frame);
+  }
+  sheetStep(S, h, tr) {
+    const P = S.P, N = S.N, g = 2000, kt = 0.0016, cp = 0.6;
+    if (tr >= 0) { const ramp = Math.min(1, tr / 0.25); S.kb = 0.01 + 0.59 * ramp; S.kb3 = 0.3 * ramp; S.kn = 0.006 + 0.044 * ramp; S.km = 0.04; }
+    const air = [tr >= 0 ? 900 * Math.min(1, tr / 0.5) : 0, 0]; // a draft to the right once it is free
+    let cx = 0, cy = 0, Vx = 0, Vy = 0;
+    for (const p of P) { cx += p.x; cy += p.y; Vx += (p.x - p.px) / h - air[0]; Vy += (p.y - p.py) / h - air[1]; }
+    cx /= N + 1; cy /= N + 1; Vx /= N + 1; Vy /= N + 1;
+    const Vl = Math.hypot(Vx, Vy) || 1, ux = Vx / Vl, uy = Vy / Vl, half = S.L * N / 2;
+    let Tx = P[N].x - P[0].x, Ty = P[N].y - P[0].y; const Tl = Math.hypot(Tx, Ty) || 1; Tx /= Tl; Ty /= Tl;
+    const Nx = -Ty, Ny = Tx, munk = S.km * (Vx * Tx + Vy * Ty) * (Vx * Nx + Vy * Ny), free = !P.some((q) => q.pin);
+    for (let k = 0; k <= N; k++) {
+      const p = P[k]; if (p.pin) { p.px = p.x; p.py = p.y; continue; }
+      const a = P[Math.max(0, k - 1)], b = P[Math.min(N, k + 1)];
+      let tx = b.x - a.x, ty = b.y - a.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const nx = -ty, ny = tx, vx = (p.x - p.px) / h - air[0], vy = (p.y - p.py) / h - air[1];
+      const vn = vx * nx + vy * ny, vt = vx * tx + vy * ty;
+      // the edge leading into the airflow is pushed a little harder (centre of pressure ahead of the middle)
+      const lead = Math.max(-1, Math.min(1, ((p.x - cx) * ux + (p.y - cy) * uy) / half)), kn = S.kn * (1 + cp * lead);
+      let ax = -kn * vn * Math.abs(vn) * nx - kt * vt * Math.abs(vt) * tx;
+      let ay = g - kn * vn * Math.abs(vn) * ny - kt * vt * Math.abs(vt) * ty;
+      if (free) { const r = ((p.x - cx) * Tx + (p.y - cy) * Ty) / half; ax -= munk * r * Nx; ay -= munk * r * Ny; }
+      const nxp = p.x + (p.x - p.px) * 0.9995 + ax * h * h, nyp = p.y + (p.y - p.py) * 0.9995 + ay * h * h;
+      p.px = p.x; p.py = p.y; p.x = nxp; p.y = nyp;
+    }
+    const fix = (a, b, rest, stiff) => {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-6;
+      if (stiff < 1 && d > rest) return;
+      const wa = a.pin ? 0 : 1, wb = b.pin ? 0 : 1, ws = wa + wb; if (!ws) return;
+      const diff = (d - rest) / d * stiff;
+      a.x += dx * diff * wa / ws; a.y += dy * diff * wa / ws; b.x -= dx * diff * wb / ws; b.y -= dy * diff * wb / ws;
+    };
+    for (let it = 0; it < 12; it++) {
+      for (let k = 0; k < N; k++) fix(P[k], P[k + 1], S.L, 1);
+      for (let k = 0; k + 2 <= N; k++) fix(P[k], P[k + 2], 2 * S.L, S.kb);
+      if (S.kb3) for (let k = 0; k + 3 <= N; k++) fix(P[k], P[k + 3], 3 * S.L, S.kb3);
+    }
+  }
+  // Each strip is the sheet's slice i, mapped onto the quad between top points i, i+1 and the points h px along
+  // the sheet's normal below them (square-to-quad homography, as a CSS matrix3d).
+  sheetPaint(S, strips, h) {
+    const P = S.P, N = S.N, L = S.L;
+    const seg = []; for (let i = 0; i < N; i++) { const dx = P[i + 1].x - P[i].x, dy = P[i + 1].y - P[i].y, l = Math.hypot(dx, dy) || 1; seg.push([dx / l, dy / l, Math.atan2(dy, dx)]); }
+    const nrm = []; for (let k = 0; k <= N; k++) { const a = seg[Math.max(0, k - 1)], b = seg[Math.min(N - 1, k)]; let nx = -(a[1] + b[1]), ny = a[0] + b[0]; const l = Math.hypot(nx, ny) || 1; nrm.push([nx / l, ny / l]); }
+    for (let i = 0; i < N; i++) {
+      const ex = 1 / L, A0 = P[i], A1 = P[i + 1];
+      const p0 = [A0.x, A0.y], p1 = [A1.x + (A1.x - A0.x) * ex, A1.y + (A1.y - A0.y) * ex];
+      const b1n = [A1.x + h * nrm[i + 1][0], A1.y + h * nrm[i + 1][1]], b0 = [A0.x + h * nrm[i][0], A0.y + h * nrm[i][1]];
+      const p2 = [b1n[0] + (b1n[0] - b0[0]) * ex, b1n[1] + (b1n[1] - b0[1]) * ex], p3 = b0;
+      const sx = p0[0] - p1[0] + p2[0] - p3[0], sy = p0[1] - p1[1] + p2[1] - p3[1];
+      let A, B, C, D, E, F, G = 0, H = 0;
+      if (Math.abs(sx) < 1e-6 && Math.abs(sy) < 1e-6) { A = p1[0] - p0[0]; B = p3[0] - p0[0]; D = p1[1] - p0[1]; E = p3[1] - p0[1]; }
+      else {
+        const dx1 = p1[0] - p2[0], dx2 = p3[0] - p2[0], dy1 = p1[1] - p2[1], dy2 = p3[1] - p2[1], den = dx1 * dy2 - dx2 * dy1;
+        G = (sx * dy2 - dx2 * sy) / den; H = (dx1 * sy - sx * dy1) / den;
+        A = p1[0] - p0[0] + G * p1[0]; B = p3[0] - p0[0] + H * p3[0]; D = p1[1] - p0[1] + G * p1[1]; E = p3[1] - p0[1] + H * p3[1];
+      }
+      C = p0[0]; F = p0[1];
+      const sw = L + 1, m = [A / sw, D / sw, 0, G / sw, B / h, E / h, 0, H / h, 0, 0, 1, 0, C, F, 0, 1];
+      strips[i].el.style.transform = `matrix3d(${m.map((v) => +v.toFixed(6)).join(',')})`;
+    }
+  }
+  swingIK() {
+    const el = this.tq('[data-tsik]'), t0 = performance.now();
+    cancelAnimationFrame(this.ts.ikRaf);
+    const f = (t) => {
+      const s = (t - t0) / 1000;
+      el.style.transform = `rotate(${(16 * Math.exp(-s / 0.9) * Math.sin(2 * Math.PI * s / 1.1)).toFixed(2)}deg)`;
+      if (s < 4) this.ts.ikRaf = requestAnimationFrame(f); else el.style.transform = 'none';
+    };
+    this.ts.ikRaf = requestAnimationFrame(f);
+  }
+
+  // ======================================================= 5 · wind-chime footer
+  // Each letter hangs on its own thread from a rod and swings as a pendulum. Brushing a letter with the cursor
+  // pushes it; neighbours knock into each other and pass the swing along. With sound on, each knock rings the two
+  // letters' notes (a pentatonic scale, so any knock sounds fine).
+  buildChimes() {
+    const ch = this.ch, host = ch.el.querySelector('[data-chrows]');
+    const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32];
+    const FS = 178, GAP = 8, T = 40, LEFT = 96;
+    const ATTACH = { I: [0.5], S: [0.36, 0.64], H: [0.13, 0.87], A: [0.43, 0.57], N: [0.13, 0.87], K: [0.14, 0.84], E: [0.16, 0.8], R: [0.16, 0.6] };
+    const meas = document.createElement('span'); meas.className = 'disp';
+    meas.style.cssText = `position:absolute;visibility:hidden;font-size:${FS}px;line-height:0.74;display:inline-block`;
+    host.appendChild(meas);
+    let note = 0, rodY = 52;
+    host.querySelectorAll('[data-built]').forEach((n) => n.remove());
+    ch.rows = []; ch.all = [];
+    ['ISHAN', 'KESHARI'].forEach((word) => {
+      const row = []; let x = LEFT, hgt = 0;
+      for (const c of word) { meas.textContent = c; const w = meas.offsetWidth; hgt = meas.offsetHeight; row.push({ c, w, x }); x += w + GAP; }
+      const rod = document.createElement('span'); rod.dataset.built = 1;
+      rod.style.cssText = `position:absolute;left:${LEFT - 14}px;top:${rodY}px;width:${x - GAP - LEFT + 28}px;height:2px;background:#1F1612;border-radius:1px`;
+      host.appendChild(rod);
+      const top = rodY + T, r = T + hgt;
+      row.forEach((L, j) => {
+        const el = document.createElement('span'); el.dataset.built = 1; el.className = 'disp';
+        el.style.cssText = `position:absolute;left:0;top:0;width:${L.w}px;height:${hgt}px;font-size:${FS}px;line-height:0.74;text-align:center;color:#1F1612;transform-origin:50% -${T}px;will-change:transform`;
+        const at = ATTACH[L.c] || [0.5], hook = L.w / 2, sink = 10;
+        const lines = at.map((f) => `<line x1="${hook}" y1="0" x2="${(f * L.w).toFixed(1)}" y2="${T + sink}" stroke="#1F1612" stroke-width="1.5" stroke-linecap="round"></line>`).join('');
+        el.innerHTML = `<svg width="${L.w}" height="${T + sink}" style="position:absolute;left:0;top:-${T}px;overflow:visible">${lines}<circle cx="${hook}" cy="0" r="3.2" fill="#1F1612"></circle></svg>${L.c}`;
+        host.appendChild(el);
+        Object.assign(L, { el, top, h: hgt, T, r, leff: 28 + 0.55 * hgt + ((j * 37) % 5 - 2) * 5, phi: 0, om: 0, m: L.w, f: NOTES[note++], snd: 0, inside: false });
+        ch.all.push(L);
+      });
+      ch.rows.push(row);
+      rodY = top + hgt + 30;
+    });
+    meas.remove();
+    this.chPaint();
+  }
+  chPaint() { for (const L of this.ch.all) L.el.style.transform = `translate(${L.x.toFixed(1)}px, ${L.top}px) rotate(${L.phi.toFixed(4)}rad)`; }
+  ring(f, vol) {
+    if (!this.state.sound || vol < 0.004) return;
+    const ac = this.audio(), t = ac.currentTime, out = ac.createGain();
+    out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(vol, t + 0.003); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    out.connect(ac.destination);
+    [[1, 1], [2.76, 0.35], [5.4, 0.12]].forEach(([m, a]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.value = a; o.connect(g).connect(out); o.start(t); o.stop(t + 1.35); });
+  }
+  chLoop() {
+    const ch = this.ch; if (ch.raf) return;
+    ch.last = performance.now();
+    const step = (t) => {
+      let dt = Math.min(0.05, (t - ch.last) / 1000); ch.last = t;
+      while (dt > 0) {
+        const h = Math.min(dt, 1 / 240); dt -= h;
+        for (const L of ch.all) { const w0 = Math.sqrt(2225 / L.leff); L.om += (-(w0 * w0) * Math.sin(L.phi) - 2 * 0.045 * w0 * L.om) * h; L.phi += L.om * h; if (Math.abs(L.phi) > 0.45) { L.phi = Math.sign(L.phi) * 0.45; L.om *= -0.3; } }
+        for (const row of ch.rows) for (let j = 0; j + 1 < row.length; j++) {
+          const a = row[j], b = row[j + 1], r = a.r;
+          const gap = 8 + r * (Math.sin(a.phi) - Math.sin(b.phi));
+          if (gap >= 0) continue;
+          const va = -r * a.om, vb = -r * b.om;
+          if (va > vb) {
+            const e = 0.45, M = a.m + b.m, rel = va - vb;
+            const na = (a.m * va + b.m * vb - b.m * e * rel) / M, nb = (a.m * va + b.m * vb + a.m * e * rel) / M;
+            a.om = -na / r; b.om = -nb / r;
+            if (rel > 35) {
+              const now = performance.now(), vol = Math.min(1, rel / 650) * 0.1;
+              if (now - a.snd > 60) { a.snd = now; this.ring(a.f, vol); }
+              if (now - b.snd > 60) { b.snd = now; this.ring(b.f, vol * 0.8); }
+            }
+          }
+          const fix = Math.min(0.01, -gap / (2 * r)); a.phi += fix; b.phi -= fix;
+        }
+      }
+      this.chPaint();
+      if (ch.all.every((L) => Math.abs(L.om) < 0.003 && Math.abs(L.phi) < 0.0008)) { ch.all.forEach((L) => { L.om = 0; L.phi = 0; }); this.chPaint(); ch.raf = 0; return; }
+      ch.raf = requestAnimationFrame(step);
+    };
+    ch.raf = requestAnimationFrame(step);
+  }
+  // A gust from the left: it reaches the letters one after another (left to right, top row a beat ahead), each
+  // gets a push to the right that varies a little, and the knocks that follow ring like chimes.
+  gust() {
+    const ch = this.ch; if (!ch.all.length) return;
+    ch.all.forEach((L) => {
+      const delay = (L.x - 96) * 0.55 + (L.top > 200 ? 90 : 0);
+      setTimeout(() => { L.om -= 0.5 + Math.random() * 0.3; this.chLoop(); }, delay);
+    });
+    this.whoosh();
+  }
+  whoosh() {
+    if (!this.state.sound) return;
+    const ac = this.audio(), t = ac.currentTime, src = ac.createBufferSource();
+    src.buffer = this.noiseBuf(1.3, () => Math.random() * 2 - 1);
+    const lp = ac.createBiquadFilter(); lp.type = 'bandpass'; lp.Q.value = 0.6;
+    lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(1100, t + 0.5); lp.frequency.exponentialRampToValueAtTime(400, t + 1.2);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.25);
+    src.connect(lp).connect(g).connect(ac.destination); src.start(t);
+  }
+  chPoint(e) { const { r, k } = this.scaleOf(this.ch.el); return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; }
+
+  // ======================================================= 6 · Experience tags
+  exLoop() {
+    const ex = this.ex; if (ex.raf) return;
+    ex.last = performance.now();
+    const step = (t) => {
+      let dt = Math.min(0.05, (t - ex.last) / 1000); ex.last = t;
+      const w0 = Math.sqrt(2225 / 30);
+      while (dt > 0) { const h = Math.min(dt, 1 / 240); dt -= h; for (const g of ex.tags) { g.om += (-(w0 * w0) * Math.sin(g.phi) - 2 * 0.1 * w0 * g.om) * h; g.phi += g.om * h; } }
+      ex.tags.forEach((g) => (g.el.style.transform = `rotate(${g.phi.toFixed(4)}rad)`));
+      if (ex.tags.every((g) => Math.abs(g.om) < 0.004 && Math.abs(g.phi) < 0.0008)) { ex.tags.forEach((g) => { g.phi = 0; g.om = 0; g.el.style.transform = 'none'; }); ex.raf = 0; return; }
+      ex.raf = requestAnimationFrame(step);
+    };
+    ex.raf = requestAnimationFrame(step);
+  }
+
+  renderVals() {
+    return {
+      toggleSound: () => { const on = !this.state.sound; this.setState({ sound: on }); if (on) this.audio(); },
+      soundLabel: this.state.sound ? '🔊 Sound on' : '🔇 Sound off',
+      soundPressed: this.state.sound ? 'true' : 'false',
+      soundBg: this.state.sound ? '#E8693F' : 'transparent',
+
+      setPeek: (el) => { if (el && !this.pk.el) { this.pk.el = el; this.pkShow(); } },
+      onPeekMove: (e) => {
+        const p = this.pk; if (!p.el || p.busy) return;
+        const pad = this.pq('[data-pkpad]'), { r, k } = this.scaleOf(pad);
+        const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k, d = Math.hypot(x, 214 - y);
+        if (!p.hover) { p.hover = true; this.lift(); }
+        p.target = p.i >= 6 ? 0 : (d < 130 ? 30 + (1 - d / 130) * 84 : 30);
+        this.pkLoop();
+      },
+      onPeekLeave: () => { const p = this.pk; p.hover = false; p.target = 0; if (!p.busy) this.pkLoop(); },
+      onPeekClick: () => this.pkFlip(),
+      peekReset: () => { const p = this.pk; if (p.busy) return; p.i = 2; p.s = 0; p.v = 0; p.target = 0; this.pkShow(); this.pkPaint(); },
+
+      setTear: (el) => { if (el && !this.ts.el) { this.ts.el = el; this.fillForm('Hi Ishan, the Field notes calendar is great. Are you open to a frontend internship this summer?'); } },
+      onSend: () => this.send(),
+      toggleFail: () => { this.ts.fail = !this.state.fail; this.setState({ fail: this.ts.fail }); },
+      failLabel: this.state.fail ? '✕ Next send fails' : '✓ Next send succeeds',
+
+      setChimes: (el) => { if (el && !this.ch.el) { this.ch.el = el; (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => this.buildChimes()); } },
+      onChimeMove: (e) => {
+        const ch = this.ch; if (!ch.all.length) return;
+        const p = this.chPoint(e), now = performance.now(), prev = ch.ptr; ch.ptr = { ...p, t: now };
+        if (!prev) return;
+        const vx = (p.x - prev.x) / Math.max(8, now - prev.t) * 1000;
+        let pushed = false;
+        for (const L of ch.all) {
+          const off = -L.r * Math.sin(L.phi) * 0.6;
+          const inside = p.x > L.x + off && p.x < L.x + L.w + off && p.y > L.top && p.y < L.top + L.h;
+          if (inside && !L.inside && Math.abs(vx) > 60) {
+            // a brush, not a slap: even a fast swipe gives about 12°
+            const v = Math.max(-900, Math.min(900, vx));
+            L.om = Math.max(-1.1, Math.min(1.1, L.om - v * 0.0011)); pushed = true;
+          }
+          L.inside = inside;
+        }
+        if (pushed) this.chLoop();
+      },
+      onChimeLeave: () => { this.ch.ptr = null; this.ch.all.forEach((L) => (L.inside = false)); },
+      onChimeTap: (e) => {
+        const ch = this.ch, p = this.chPoint(e);
+        for (const L of ch.all) if (p.x > L.x && p.x < L.x + L.w && p.y > L.top && p.y < L.top + L.h) { L.om += p.x < L.x + L.w / 2 ? -0.8 : 0.8; this.chLoop(); }
+      },
+      setChimeScroller: (el) => { if (el && !this.ch.sc) this.ch.sc = el; },
+      // Reaching the footer: when at least half of it is in view, a gust blows through once. It re-arms only once
+      // the footer has gone (less than 15% in view), so scrolling back and returning blows it again; never more than
+      // one gust every 1.5 s.
+      onChimeScroll: (e) => {
+        const ch = this.ch, sc = ch.sc || e.currentTarget, ft = ch.el; if (!ft) return;
+        const seen = Math.max(0, Math.min(1, (sc.scrollTop + sc.clientHeight - ft.offsetTop) / ft.offsetHeight));
+        if (ch.armed !== false && seen >= 0.5 && performance.now() - (ch.lastGust || 0) > 1500) { ch.armed = false; ch.lastGust = performance.now(); this.gust(); }
+        else if (seen < 0.15) ch.armed = true;
+      },
+
+      setEx: (el) => { if (el && !this.ex.el) { this.ex.el = el; this.ex.tags = [...el.querySelectorAll('[data-extag]')].map((t) => ({ el: t, phi: 0, om: 0 })); } },
+      onExScroll: (e) => {
+        const ex = this.ex, sc = ex.el, { r, k } = this.scaleOf(sc), line = sc.clientHeight * 0.62;
+        const side = [...sc.querySelectorAll('[data-exli]')].map((li) => (li.getBoundingClientRect().top - r.top) / k < line);
+        if (ex.side) side.forEach((above, i) => { if (above !== ex.side[i]) { ex.tags[i].om += above ? 2.3 : -1.5; this.exLoop(); } });
+        ex.side = side;
+      },
+      onExHover: (e) => {
+        const t = e.target.closest && e.target.closest('[data-extag]'); if (!t) return;
+        if (e.relatedTarget && t.contains(e.relatedTarget)) return;
+        const g = this.ex.tags.find((x) => x.el === t); if (!g) return;
+        g.om += (e.movementX || 1) > 0 ? -1.6 : 1.6; this.exLoop();
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

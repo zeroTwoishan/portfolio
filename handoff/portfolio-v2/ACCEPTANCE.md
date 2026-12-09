@@ -1,6 +1,6 @@
 # Portfolio V2: acceptance criteria
 
-The PR is ready for Ishan when every box is true. Claude Code ticks these in the draft PR description. Codex checks them in review. Revised after Codex's design review (8 Dec 2026); the finding each item answers is in brackets.
+The PR is ready for Ishan when every box is true. Claude Code ticks these in the draft PR description. Codex checks them in review. Revised after Codex's design review (8 Dec 2026); the finding each item answers is in brackets. **Revision 2 (9 Dec 2026)** adds the section at the end and changes the items marked [R2]; for the Revision 2 PR work, every box here must stay true and the Revision 2 boxes must be ticked too.
 
 ## Build and repo
 - [ ] Work is on a feature branch from `main` (suggested: `feat/portfolio-v2`), in a draft PR into `main`.
@@ -15,14 +15,14 @@ The PR is ready for Ishan when every box is true. Claude Code ticks these in the
 - [ ] Unused V1 components, fonts and styles are removed; data and scripts are kept.
 
 ## Content
-- [ ] Experience shows the IIT Bhubaneswar entry exactly as in SPEC.md, and Education shows "CGPA 8.44".
+- [ ] Experience shows the IIT Bhubaneswar entry exactly as in SPEC.md, and the opening Field note shows "CGPA 8.44" with the NIT Jalandhar detail. [R2]
 - [ ] XCEED reads "…with 260+ GitHub contributions to the team's repositories in 2026", from the shared data in `src/data/projects.js`. No "170+" remains anywhere in the site. [11]
 - [ ] Each project card shows its one-line engineering decision from the `decision` field, and each line is true from the repo or the résumé. [creative]
 - [ ] "NITJ Data Science Club" and the Languages list are not rendered unless the README records Ishan's confirmation; the data keeps them flagged. [questions]
-- [ ] The boards' reference headline wording does not ship. Claude Code's final headlines live in one exported array in `src/data/projects.js`, every line is true from the repo, and none hints at a chatbot. The PR lists every line.
+- [ ] The boards' reference headline wording does not ship. The headlines live in one exported array in `src/data/projects.js`; Layer A is "Ask Ishan" (no period) [R2]; the questions are true from the repo and none hints at a chatbot. The PR lists every line.
 
 ## Design fidelity (against SPEC.md and the boards)
-- [ ] Section order and colours: Hero (orange), About (paper), Experience (ink), Projects + Skills (paper), Education (orange), Credentials (paper), Contact (ink), footer (orange).
+- [ ] Section order and colours: Hero (orange), About (paper), Experience (ink), Projects + Skills (paper), Field notes (ink) [R2], Credentials (paper), Contact (ink), footer (orange).
 - [ ] Archivo is the only typeface, using the sizes and settings in SPEC.md §3. Section titles never wrap on their own: one line at 320, 390 and 1440, except the intentional break in "MEET / ISHAN."
 - [ ] Desktop at 1440 and mobile at 390 match the Main and Mobile boards. Screenshots of both are in the PR, plus 820 (tablet) and 320.
 - [ ] Hero headlines: the geometry fit result for each test size (320, 360, 390, 430, 820, 1024, 1440) is in the PR: the chosen font size, or "static composition". Screenshots of each question at 390 and 1440, and of the static composition at 320 when the final copy falls back there (or with the reference wording, which does). [3]
@@ -95,3 +95,137 @@ The PR is ready for Ishan when every box is true. Claude Code ticks these in the
   - a true zero (e.g. 0 PRs merged) renders 0 and appears in the sentence;
   - a missing PR count omits that tile and its clause;
   - an incomplete provider response (HTTP 200, empty LeetCode counts) leaves the saved LeetCode entry unchanged (if the fetch-stats commit is in).
+
+## Revision 2 (9 Dec 2026)
+
+Boards `R2Rail`, `R2FieldNotes`, `R2Activity`, `R2PortraitHero`; SPEC.md §5; MOTION.md §3, §13–15.
+
+### Profile rail
+- [ ] At ≥ 1024 the rail shows GitHub, LinkedIn, LeetCode, Email (that order) and the line, centred in the left gutter, 28 px above the bottom. It is absent under 1024 and without JS.
+- [ ] Each link is a 44 × 44 target that never moves; hover and `:focus-visible` tilt only the mark and show its label; the focus ring passes 3 : 1 on every background.
+- [ ] Screenshots at 1440: over the hero, About, Experience, and with a section boundary crossing the rail (one between marks, one through a mark). Every pixel of the rail is ink on light or paper on dark.
+- [ ] It gives way only when the footer's link row is uncovered: a screenshot just before (rail visible, links partly covered) and just after (rail gone). While gone it is `inert` and out of the tab order; scrolling back restores it.
+- [ ] **Tab order** (corrected): the rail `<nav>` is a page-level sibling right after `</main>`, outside the hero. Tabbing from the last control in Contact reaches GitHub, LinkedIn, LeetCode, Email, then the footer's first focusable element; Shift+Tab walks back the same way. With a rail link focused and the footer link row uncovered, the rail stays; after the next Tab it gives way. Focus is never moved by script.
+- [ ] Contact's pills and the footer row read GitHub, LinkedIn, LeetCode, Email at every width.
+- [ ] Reduced motion: no tilt or slide; the split still follows the page.
+
+### Field notes
+- [ ] The nav, menu and no-JS link row say "Field notes" and go to `#field-notes`; `#education` still lands on the section.
+- [ ] Seven notes: the six `story` milestones, then "Free hosting goes to sleep" with both paragraphs. The prerendered HTML contains all of them.
+- [ ] Desktop: the calendar follows the note whose text crosses 55% of the viewport, in both scroll directions (kept). **Superseded on desktop by Revision 3 (wall calendar, confirmed by Ishan 9 Dec):** ~~Only changed year digits roll; 2025 → 2026 moves one digit. The last note turns the card to LESSON / NOTE, and no frame shows an empty card (check by recording the transition, or by sampling frames during it).~~ The Revision 3 checks below replace it: the whole year label rolls, and NOTE / LESSON arrive by a page turn.
+- [ ] **Superseded on desktop by Revision 3 (wall calendar, confirmed by Ishan 9 Dec):** ~~The card swings level on its two cords after each change and comes to rest; the kick sizes follow MOTION.md §14.~~ The calendar's swing is tested in Revision 3 (L 210).
+- [ ] Under 1024: **replaced by the compact calendar** (Mobile pass, below). Without JS: no sticky element, year headings, dated notes, and the lesson card with its own binding.
+- [ ] Reduced motion: the card follows instantly, with no roll or swing. No JS: no card, phone layout.
+
+### Activity board
+- [ ] Credentials shows Achievements, then the Activity board: five counters (LeetCode solved, GitHub contributions last year, PRs authored, **PRs merged**, Public repos), the difficulty bar and legend, and both calendars on one date axis, all from `stats.json`. "Merged into main" appears nowhere.
+- [ ] Settled screenshots at **1440, 1280, 1024, 820, 390 and 320** follow SPEC §5b “Activity sizing” and `R5Activity`. Nothing overflows at 1024, and phones get the shared scroller opening at the latest week.
+- [ ] The entrance plays once: flaps settle, then the bar fills at its real proportions, then one line sweeps both calendars together. Reduced motion, SSR and no JS show the settled board.
+- [ ] Missing data closes the layout up and zero is shown (fixtures below).
+- [ ] The screen-reader sentence has five clauses with the snapshot numbers; flaps and calendars are hidden from assistive tech; legend and captions are text.
+- [ ] The `stats-guard` fixes from Codex's build review are in (merged ≤ authored, PR pair kept together, calendar levels 0–4 with valid unique dates).
+
+### Portrait and hero
+- [ ] The portrait's border and shadow follow the rounded frame at rest and at both extremes of a cursor-hit swing; no square or pale corner shows at any of the three sizes. The ring and cord stay above it.
+- [ ] The hero answer reads ASK ISHAN (no period) in the swing, the paused hold, the static composition and the screen-reader text. The PR includes the re-run fit table.
+
+### Tests (`node --test`)
+- [ ] `src/data/stats.test.js`: `counters()` returns five tiles in order from the snapshot; a missing PR pair returns three; a missing LeetCode provider returns four and no difficulty data; `prsMerged: 0` and `hard: 0` are kept; fractional or negative values are dropped; the sentence matches each case.
+- [ ] `src/data/derive.test.js` (or a new file): the calendar layout puts 2025-12-07 (a Sunday) in row 0 of column 0, yields 53 columns for the snapshot, ~~keeps the latest N whole weeks for narrow widths~~ **retains every intersecting week at every width** (53 at 390 and 320 too; narrow widths pan, they never drop history), intersects two ranges that differ, and counts active days (70 and 147 for the snapshot).
+- [ ] A Field notes helper (pure): from the cached note tops and `scrollY`, the active index (kept). ~~Which windows roll… 2025 → 2026 rolls digit 3 only~~ (superseded: the year rolls as a word).
+- [ ] A rail helper (pure): from cached section bands and the rail's box, the clip insets for the light and dark layers, including an edge through a mark; and the give-way condition from main's bottom and the link row's top.
+- [ ] ~~The bifilar swing with L 64: kicks of 0.41, 0.69 and 0.96 rad/s…~~ (superseded: the calendar's bifilar swing, L 210, is tested in Revision 3).
+
+## Revision 3 (9 Dec 2026)
+
+Boards `R3Ideas`, `R4More`; SPEC.md §5b; MOTION.md §16. Every Revision 2 box and every earlier box stays true.
+
+### Sound
+- [ ] Nothing plays until the visitor turns sound on. The switch is in the header (≥ 1024), the menu (under 1024) and the Skills header, with one shared state, `aria-pressed`, and the visible labels "Sound off" / "Sound on".
+- [ ] The setting lasts for the visit (`sessionStorage`), not across visits. No audio files and no new dependency. The `AudioContext` is created on the first switch-on.
+- [ ] No switch and no sound under reduced motion or without JS.
+
+### Field notes calendar (desktop)
+- [ ] The calendar drops in once per page load when the notes reach the top 10% of the viewport. It bounces on its cords and comes to rest, and loading past the trigger shows it already hanging.
+- [ ] **One note, one page:** scrolling past several notes at once plays one complete flip per note, in order (300 ms each while more remain). No page is skipped, no flip is cut short, and scrolling is never locked. Record a fast scroll from note 1 to note 5 and list the pages seen (expected: 2, 3, 4, 5, with flips of 300, 300, 300 and 680 ms).
+- [ ] **Next note:** Tab reaches the button; Enter turns one page and scrolls that note to the reading line; pressing twice quickly lands on note n + 2 (the destination is reserved); a click on the calendar does the same; the live region announces each settled note once (never pages passed on the way); on note 7 the button reads “Credentials ↓”, and activating it scrolls to Credentials and then focuses the Credentials heading (`document.activeElement` is that `h2`; the next Tab lands on the first control inside Credentials). Activating the NOTE page does nothing. Reversing the scroll mid-flip finishes that flip, then walks back. Opening at `#field-notes` scrolled to note 5 shows page 5 with no flips. NOTE never wraps.
+- [ ] Each flip bends (two hinged halves), casts a shadow, and goes over the binding; backward flips land with the small settle. The year on the board rolls only when it changes (2025 → 2026, then LESSON).
+- [ ] Snapping is proximity only, only while Field notes is in view at ≥ 1024; the rest of the page never snaps.
+- [ ] Reduced motion: hanging still, instant page changes. No JS: no calendar (phone layout).
+- [ ] **Reduced motion switched on mid-flip** (emulate the media query change while a leaf is turning, and again during a queued fast scroll): in the same frame there is no leaf, no running year roll, swing or settle, no pending paper sound, and the page on top is the note on the reading line. Nothing animates afterwards.
+
+### Corner peek
+- [ ] With a fine pointer, hovering lifts the bottom-left corner on a spring (30 px; up to 114 px near the corner), showing the start of the next month. Leaving drops it back.
+- [ ] A click continues the fold (it levels and folds the page in half), then lifts it over the binding, in one motion with no reset or flicker. The page then matches the next note, and no second flip plays. Show it as frames.
+- [ ] No peek on the last page, on touch, under reduced motion or without JS.
+
+### Skills sound
+- [ ] With sound on, hits clack, louder for harder hits and lower for wider chips. Never more than one clack per 24 ms.
+
+### Depth
+- [ ] The portrait and Contact's IK tag show an ink edge when they turn, and twist a little as they swing; the hero tag stays flat.
+- [ ] Project cards tilt toward a fine pointer (±7° / ±8°) with content at depth, and spring back on leave. No tilt on touch or under reduced motion.
+
+### Tear-off send
+- [ ] The Message field is a notepad sheet, and its focus ring is ink.
+- [ ] On a **confirmed** send: tug, a left-to-right tear in which the freed left side sags, the sheet springs level, the right edge dips, and the sheet glides out to the right over the footer. The form is cleared, the stub fades, the IK tag swings and "Sent ✓" shows. Record it as frames.
+- [ ] On an error: no tear, no swing, the message stays, and the inline error shows.
+- [ ] The falling sheet is `aria-hidden` in a fixed overlay that never blocks input. Reduced motion: no tear.
+
+### Chime footer
+- [ ] At rest the letters line up exactly. A cursor swipe swings them about 12° at most, neighbours knock and never overlap, and they settle.
+- [ ] Reaching the footer (reveal ≥ 0.5) blows one gust, left to right. Scrolling away (below 0.15) and back blows another. Small scrolls at the footer don't, and gusts are ≥ 1.5 s apart.
+- [ ] The links and Back to top stay reachable and uncovered. The name is real text for screen readers. Reduced motion: still letters, no gust.
+
+### Experience tags
+- [ ] Each marker is a nail with a tag: NEXT (IIT Bhubaneswar), NOW (XCEED), from the data. Dates sit 56 px from the line.
+- [ ] A tag swings as its marker fills and swings back, smaller, as it unfills. Reduced motion: still.
+
+### Tests (`node --test`)
+- [ ] **Bungee drop** (pure, 1/240 s): from y = −560 the extremes are 49.6, −120.4, 21.3, −20.2 px (± 1) and it rests by 3.0 s.
+- [ ] **Swings:** the calendar (L 210, ζ 0.2) kicked 0.3 / 0.5 / 0.35 rad/s peaks at 4.0° / 6.6° / 4.6° (± 0.2°). The Experience tag (L 30, ζ 0.1) kicked 2.3 / 1.5 peaks at 13.2° / 8.6° (± 0.3°).
+- [ ] **Flip queue:** from shown 0, target 4 yields flips 0→1, 1→2, 2→3 (fast) and 3→4 (normal), one at a time. A target change mid-flip never interrupts it, and reversing the target walks back the same way.
+- [ ] **Page fold:** for the hover line (45°, s = 60) and a level line at mid-page, the visible polygon and the mirrored flap match hand-computed corners (± 0.5 px), and the flap stays inside the page for s ≤ 214.
+- [ ] **Homography:** the unit square maps exactly onto any convex quad's four corners (± 0.01 px), and a rectangle maps to an affine matrix.
+- [ ] **Paper sheet** (deterministic, all in simulation time; reference frame: a 600 px sheet, top edge at y = 300 from x = 560, in a 1280 × 760 frame; “centre” = the centroid of the 15 top-edge points; tilt = the chord from the first to the last point):
+  - at release (0.64 s: tug 0.14 + tear 0.5), the left end is 150–200 px below the right (≈ 170);
+  - the **first crossing** of |tilt| ≤ 3° after release happens within 0.45 s;
+  - the centre passes x = 1280 while it is still above y = 760, with the right side lower (tilt > 10°) at that moment.
+- [ ] **Paper sheet, scaled** (after Codex's mobile review): run the same fixture at s = 0.57 (a 342 px sheet, every length × s, g, the draft and the 45 / 150 px/s snap impulses × s, kn, kt and the 0.04 turning coefficient ÷ s). The release sag ÷ s matches the s = 1 sag within 3% (reference runs: 169.7 and 96.7 ÷ 0.57 = 169.7; Codex's replay 167.9 and 95.7), and the first level crossing matches within 0.01 s (0.333 s here, 0.338 s in Codex's replay).
+- [ ] **Chimes** (the MOTION §16.6 fixture: those widths, heights and the timed swipe from rest): no neighbour gap below −1 px after any constraint pass, |φ| ≤ 0.45 throughout, and sleep (|ω| < 0.003, |φ| < 0.0008) within 40 s (ζ 0.045 rings long by design). The gust's delayed kicks count in simulation time. The gust helper fires at reveal 0.5, not again until the reveal has dropped below 0.15, and never within 1.5 s.
+- [ ] **Sound throttle:** a burst of 50 clack requests within 100 ms schedules at most 5.
+
+## Mobile pass (after Codex's Revision 3 review, 9 Dec 2026)
+
+Boards `R5Phone390`, `R5Phone320`, `R5Walkthrough`, `R5FieldNotesPhone`, `R5Activity`, `R5Fixes`, `R6FooterFit`; SPEC.md §5c; MOTION.md §17 and the amendments in §13, §15 and §16.
+
+### Pages
+- [ ] Whole-page screenshots at 390 and 320 match `R5Phone390` / `R5Phone320` (settled), plus reduced motion at 390.
+- [ ] 320: the hero shows the static composition (with the reference wording) and **no “Swing it”**; the About portrait is 128 × 156; the Experience bar carries the counter; the lesson text column is 232 px; the footer wordmark is 45 px and inside the gutters; nothing scrolls sideways except the calendar scroller.
+- [ ] Reduced motion at 390 (geometry passes): the still hero shows “Swing it”, and it plays exactly one swing. Under reduced motion at 320 (geometry fails) there is no button.
+- [ ] **Footer fit, rendered** (Chromium, Safari and Firefox, after `document.fonts.ready`, at 320, 360 and 390): for both rods and every letter element, `getBoundingClientRect()` lies within the footer's content box (between the 24 px gutters), at rest. Expected sizes 45 / 52 / 57 px. Repeat at 1024 and 1440 against the desktop content box (144 / 200 px). `R6FooterFit` runs the same check live.
+
+### Moments (record them as frame strips, like `R5Walkthrough`)
+- [ ] **The hand-off** (MOTION §17.1; record each as a strip with timestamps, like `R5Walkthrough` 03–09):
+  - **Slow scroll that stops between the thresholds** (About ≥ 30% in view while the hero is still ≥ 40% in view): the swaps stop, the tag glides to ASK ISHAN, and the portrait drops no later than 0.6 s after the request.
+  - **One-frame fling** past the hero while it swings: the portrait drops in the first frame About is eligible (the hero is off-screen, so there is no wait).
+  - **Direct entry** at `#about`, scroll restoration and reload below the hero: the portrait drops at once (or is already hanging), with no wait on the hero.
+  - **320 static hero**, **paused** hero, **reduced motion**: immediate release.
+  - A visitor's Pause survives the hand-off (the button still reads Play afterwards). The two never swing together.
+- [ ] **Experience:** the sticky bar and counter; a tag swings as its marker fills, and swings back smaller on the way up.
+- [ ] **Previews:** the press moves the preview 4 px onto its shadow and never blocks a scroll; Darkroom plays only after “▶ Play clip”, pauses off-screen and when the tab is hidden, and has no play button under reduced motion.
+- [ ] **The compact calendar:** it sticks, turns one sheet per note (queue as desktop), the year rolls 2025 → 2026 → LESSON, the sheet turns to NOTE, and the lesson docks under it. Both lesson paragraphs are readable at 390 and 320. Reduced motion is instant; no JS gives the year-heading list.
+- [ ] **Reduced motion switched on mid-turn** and during a queued fast scroll: the leaf is gone in the same frame, the year shows the current year, no tug or paper sound follows, and the strip shows the note on the reading line.
+- [ ] **Activity:** flaps, bar, then the sweep across the visible weeks; the scroller opens at the latest week and holds all 53 weeks. Focus it and press ArrowLeft: it pans into earlier weeks (Home reaches the first week). A horizontal swipe pans it; a vertical drag that starts on it scrolls the page. Panning during the entrance shows newly visible weeks at once.
+- [ ] **The tear on a phone** (success) and the **error** with the typed message kept, focus in the form.
+- [ ] **The footer:** reveal, the gust at half revealed, the links reachable in 44 px rows.
+- [ ] **The menu:** sections, then Sound, CV, Email; the focus order is sections → Sound → CV → Email → Close.
+
+### Tests (`node --test`)
+- [ ] Compact calendar: the same queue helper as desktop (shared module); the dock is layout only (no test needed); entry sets the sheet without turns.
+- [ ] ~~Footer fit: `min(58, floor(178 × W ÷ 937))` gives 58 at 342, 58 at 312 and 51 at 272.~~ (superseded: the 937 px row was an estimate.)
+- [ ] Footer fit (pure): `fitSize(W, need, cap)` with need = 1057 gives 57 at 342, 52 at 312 and 45 at 272 (cap 58), and 144 at 860, 181 at 1075, 200 at 1200 (cap 200). The `need` helper sums measured advances + 6 × 8 + 2 × 14. The rendered check above is the one that proves the fit.
+- [ ] Hero → About hand-off (pure): the helper returns `release-now` for off-screen, static, paused, holding, absent and reduced-motion heroes; for a moving visible hero it returns `settle` with a deadline 0.6 s after the request; either trigger (About 30% or hero 40%) issues the request, and a second trigger is ignored.
+- [ ] Live reduced-motion change (pure queue helper, shared by desktop and phone): `cancelAll()` clears the running turn and the queue and returns `shown = target =` the active index.
+- [ ] Activity sizing: the rule picks left/16 at W 1210, above/16 at 1075, above/13 at 860, above/10 at 689 and scroll/12 at 342 and 272.
+- [ ] Sound: a saved “on” doesn't create a running context before a gesture; muting cancels a pending flap thump and pending gust kicks.
