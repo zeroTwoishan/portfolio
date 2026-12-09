@@ -1,7 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { counters, statsSentence, difficulty, updatedAt, isCount, isDay } from './stats.js'
-import snapshot from './stats.json' with { type: 'json' }
+// A frozen snapshot: stats.json is refreshed daily, so exact dates and counts are asserted against this copy.
+import snapshot from './fixtures/stats-2026-12-08.json' with { type: 'json' }
+import live from './stats.json' with { type: 'json' }
 
 const copy = () => structuredClone(snapshot)
 const keys = (stats) => counters(stats).map((c) => c.key)
@@ -82,4 +84,12 @@ test('updatedAt falls back to LeetCode, and ignores a bad date', () => {
   assert.equal(updatedAt({ github: {} }), null)
   assert.equal(isDay('2026-02-31'), false)
   assert.equal(isDay('2026-02-28'), true)
+})
+
+// The live, daily-refreshed stats.json: shape only, never its dates or counts.
+test('the live stats.json still gives whole-number tiles and a sentence', () => {
+  const tiles = counters(live)
+  assert.ok(tiles.length > 0)
+  assert.ok(tiles.every((t) => isCount(t.value)))
+  assert.match(statsSentence(live), /\.$/)
 })

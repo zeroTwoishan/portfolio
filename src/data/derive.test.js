@@ -2,7 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { baseName, skillLabel, logStatus, calendarLevels, validHeat, calendarWeeks, activityLayout, tagLabel, fieldNotes, activeNote } from './derive.js'
 import { projects, skills, experience, story, lessons, education } from './projects.js'
-import stats from './stats.json' with { type: 'json' }
+// A frozen snapshot: stats.json is refreshed daily, so exact dates and counts are asserted against this copy.
+import stats from './fixtures/stats-2026-12-08.json' with { type: 'json' }
+import live from './stats.json' with { type: 'json' }
 
 test('baseName strips versions and parentheses', () => {
   assert.equal(baseName('React 19'), 'React')
@@ -118,4 +120,12 @@ test('activeNote follows the 55% line in both directions', () => {
   assert.equal(at(2050), 2)
   assert.equal(at(1249), 0) // scrolling back up walks back
   assert.equal(activeNote(tops, 800, 1000, 1), 1) // a custom line
+})
+
+// The live, daily-refreshed stats.json: valid calendars that lay out a full year, whatever the date.
+test('the live stats.json calendars are valid and cover a year', () => {
+  assert.equal(validHeat(live.github.heat), true)
+  assert.equal(validHeat(live.leetcode.heat), true)
+  const cal = calendarWeeks(live.github.heat, live.leetcode.heat)
+  assert.ok(cal.weeks >= 52 && cal.weeks <= 54, String(cal.weeks))
 })
