@@ -1,99 +1,389 @@
-import { useRef } from 'react'
-import { MagneticA } from '../components/Magnetic.jsx'
-import { gsap, SplitText, useGSAP, MOTION } from '../motion/gsap.js'
-import RoleFlip from '../components/RoleFlip.jsx'
-import { bio } from '../data/projects.js'
+import { useEffect, useRef, useState } from 'react'
+import { contact, headlines } from '../data/projects.js'
+import Header from '../components/Header.jsx'
+import { whileVisible, reducedMotion, isCompact } from '../motion/scheduler.js'
+import { introClock } from '../motion/intro-clock.js'
+import { handoff, requestHold } from '../motion/handoff-instance.js'
+import { measureFit, headlineSizes, pendulumParams } from '../motion/physics/geometry.js'
+import { createPendulum, stepPendulum, angleDeg, angularVel, placeAt, startAngleFor } from '../motion/physics/pendulum.js'
+import { clipPaths, createSwapper } from '../motion/physics/wipe.js'
+import { createRope, stepRope, prewarm } from '../motion/physics/rope.js'
+import { stepCritical, criticalK, settled } from '../motion/physics/spring.js'
+import '../styles/hero.css'
 
-const srcset = (ext) => [480, 720, 1086].map((w) => `/media/portrait/ishan-edit-${w}.${ext} ${w}w`).join(', ')
-const sizes = '(min-width: 1024px) 54vw, 100vw'
-// On phones the browser picks a tighter 4:5 head-and-shoulders crop of the same photo (art direction).
-const crop = (ext) => [480, 760].map((w) => `/media/portrait/ishan-crop-${w}.${ext} ${w}w`).join(', ')
-const SMALL = '(max-width: 767px)' // phones; tablets use the full photo, which already has room around the face
-const cropSizes = '100vw'
+const answer = headlines.answer[0]
+const questions = headlines.questions
+const RAD = Math.PI / 180
+const out = (x) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3
+const DROP_AT = 2450 // ms on the intro clock (MOTION.md §1)
 
+const LABELS = {
+  pause: ['❚❚', 'Pause swing'],
+  play: ['▶', 'Play swing'],
+  pauseTouch: ['❚❚', 'Pause'],
+  again: ['↻', 'Swing again'],
+  swingit: ['↻', 'Swing it'],
+}
+
+// Phases: wait (for the intro's drop), swing and glide (to S.glideTo) run on the scheduler. held (the touch
+// auto-hold, or the reduced-motion still), paused (the visitor's Pause) and handoff (the §17.1 hold) are at rest
+// and unsubscribed.
+const running = (S) => S.phase === 'wait' || S.phase === 'swing' || S.phase === 'glide'
+const resting = (S, ...phases) => phases.includes(S.phase) || (S.phase === 'glide' && phases.includes(S.glideTo))
+const ctlFor = (S) => (S.phase === 'paused' ? 'play' : S.phase === 'held' ? 'again' : S.compact ? 'pauseTouch' : 'pause')
+
+// Hero (SPEC.md §5, MOTION.md §2). The server renders the static composition (also the reduced-motion and
+// "nothing fits" hero). With motion, the measured union box decides the headline size; then the loader drop
+// and the pendulum wipe run on the shared scheduler. Both visual layers are aria-hidden; the h1 is real text.
 export default function Hero() {
-  const scope = useRef(null)
+  const root = useRef(null)
+  const [mode, setMode] = useState('static') // static | swing
+  const [qi, setQi] = useState(0)
+  const [ctl, setCtl] = useState(null) // a LABELS key, or null for no control
+  const sim = useRef(null)
+  const kept = useRef(null) // the last simulation, kept through widths where nothing fits (the visitor's Pause survives)
+  const wake = useRef(null)
 
-  useGSAP(() => {
-    const html = document.documentElement
-    if (!html.classList.contains('js')) return // the safety net already fired: everything is in its final state
+  useEffect(() => {
+    const el = root.current
+    let reduce = reducedMotion()
+    const intro = introClock()
+    const introPlayed = !intro.released && intro.now() < DROP_AT
+    let off = null
+    let timer = 0
 
-    const mm = gsap.matchMedia()
+    const run = () => { if (!off) off = whileVisible(el, { step, frame }) }
+    const stop = () => (off?.(), (off = null))
+    wake.current = run
 
-    mm.add(MOTION, () => {
-      // Switch the CSS hiding rule off in the same task, before the tweens read the elements' styles.
-      html.classList.add('hero-live')
+    // Measure the union of Layer A and every question at the current --hs, relative to the hero.
+    const union = () => {
+      const r0 = el.getBoundingClientRect()
+      const boxes = [el.querySelector('[data-line-a]'), ...el.querySelectorAll('[data-q]')].map((n) => n.getBoundingClientRect())
+      return {
+        left: Math.min(...boxes.map((b) => b.left)) - r0.left,
+        right: Math.max(...boxes.map((b) => b.right)) - r0.left,
+        top: Math.min(...boxes.map((b) => b.top)) - r0.top,
+        bottom: Math.max(...boxes.map((b) => b.bottom)) - r0.top,
+      }
+    }
 
-      gsap.timeline({ defaults: { ease: 'power2.out' } })
-        .from('.hero-meta', { y: 12, opacity: 0, duration: 0.5, stagger: 0.05 }, 0.7)
-      // autoSplit re-splits if the display font loads mid-entrance, so masked lines never break wrongly.
-      SplitText.create('.hero-title', {
-        type: 'lines', mask: 'lines', autoSplit: true,
-        onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 0.9, delay: 0.15, stagger: 0.08, ease: 'expo.out' }),
-      })
-      // The photo drifts and pushes in slightly as the hero scrolls away.
-      gsap.to('.hero-photo', { yPercent: 10, scale: 1.08, ease: 'none', scrollTrigger: { trigger: scope.current, start: 'top top', end: 'bottom top', scrub: true } })
+    const fit = () => {
+      const vw = el.clientWidth, H = el.clientHeight, compact = isCompact()
+      // Measure the settled layout: Layer A may still be lowered behind its mask, waiting for the catch, and the
+      // hero may still be scaled by the intro hand-off.
+      const rise = el.style.getPropertyValue('--rise'), heroT = el.style.getPropertyValue('--hero-t')
+      el.style.setProperty('--rise', '0%')
+      el.style.setProperty('--hero-t', 'none')
+      try {
+        for (const size of headlineSizes(vw, compact)) {
+          el.style.setProperty('--hs', `${size}px`)
+          const g = measureFit({ vw, H, union: union(), compact })
+          if (g.ok) return { size, g, vw, H, compact, tag: compact ? 56 : 88 }
+        }
+        return null
+      } finally {
+        el.style.setProperty('--rise', rise)
+        el.style.setProperty('--hero-t', heroT)
+      }
+    }
+
+    // A fresh rope from the pivot to the tag where it is now (the board pre-warms 90 steps of 1/60 s).
+    const hang = (S) => {
+      const { p } = S, ring = ringOf(S), pivot = { x: p.px, y: p.py }
+      S.rope = createRope(24, pivot, ring)
+      prewarm(S.rope, pivot, ring, ropeOpts(S), 1.5)
+    }
+
+    const setup = () => {
+      const prev = sim.current ?? kept.current
+      const f = fit()
+      if (!f) {
+        // Static composition: no swing, no swaps, no button. Keep the state for a width where it fits again.
+        stop()
+        if (sim.current) kept.current = sim.current
+        sim.current = null
+        setMode('static'), setCtl(null)
+        el.style.setProperty('--nav-o', 1)
+        return
+      }
+      const { g, vw, H, compact, tag } = f
+      const p = pendulumParams({ vw, H, pivotY: g.pivotY, L: g.L })
+      const s = createPendulum({ ...p, startDeg: startAngleFor(g.A, p) })
+      // Under reduced motion the hero is still: the static composition, with "Swing it" where a swing fits.
+      const phase = reduce ? 'held' : !prev ? 'wait' : prev.phase === 'glide' ? prev.glideTo : prev.phase
+      const S = {
+        f, p, s, compact, phase,
+        swapper: createSwapper(g.swapDeg),
+        glideTo: null, glideT: 0, onGlide: null,
+        t: 0, catchT: prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: compact ? 2 : Infinity,
+        rope: null, ang: { x: 0, v: 0 },
+      }
+      // A re-layout after the drop resumes from the right extreme; a pause or hold stays put.
+      if (S.phase !== 'wait') placeAt(s, g.A, p)
+      hang(S)
+      sim.current = S
+      kept.current = null
+      setMode(reduce ? 'static' : 'swing')
+      setCtl(reduce ? 'swingit' : S.catchT != null ? ctlFor(S) : null)
+      stop(), run()
+      frame() // paints, and unsubscribes again at once when at rest
+    }
+
+    const step = (h) => {
+      const S = sim.current
+      if (!S) return
+      const { s, p, f } = S
+      if (S.phase === 'wait') {
+        if (!(intro.released || intro.now() >= DROP_AT)) return
+        S.phase = 'swing'
+      }
+      if (!running(S)) return
+      S.t += h
+      if (S.phase === 'glide') {
+        // Pause and the hand-off hold: a critically damped spring on the angle glides the tag to the right extreme
+        // (Layer A fully shown) in ~0.6 s.
+        stepCritical(S.ang, f.g.A, criticalK(0.6), h)
+        placeAt(s, S.ang.x, p)
+        S.glideT += h
+        // The hand-off's glide reports done by 0.55 s (within ~1% of the extreme), inside the helper's 0.6 s deadline.
+        if (settled(S.ang, f.g.A) || (S.glideTo === 'handoff' && S.glideT >= 0.55)) {
+          S.phase = S.glideTo
+          placeAt(s, f.g.A, p)
+          const done = S.onGlide
+          S.onGlide = null
+          if (done) queueMicrotask(done) // after this frame, so About's drop starts outside the loop
+        }
+      } else {
+        const wasCaught = s.caught
+        stepPendulum(s, h, p)
+        if (!wasCaught && s.caught && S.catchT == null) {
+          S.catchT = S.t
+          setCtl(S.compact ? 'pauseTouch' : 'pause')
+        }
+        // Right extremes: angular velocity crosses from + to −. Touch holds after two swings.
+        const w = angularVel(s, p)
+        if (s.caught && S.prevW > 0 && w <= 0 && ++S.peaks >= S.holdAt) {
+          placeAt(s, angleDeg(s, p), p)
+          S.phase = 'held'
+          setCtl(reduce ? 'swingit' : 'again')
+          if (reduce) setMode('static') // "Swing it" played its one swing: back to the still composition
+        }
+        S.prevW = w
+      }
+      if (S.swapper.update(angleDeg(s, p), { paused: S.phase !== 'swing' }) && s.caught) setQi((q) => (q + 1) % questions.length)
+      stepRope(S.rope, h, { x: p.px, y: p.py }, ringOf(S), ropeOpts(S))
+    }
+
+    const frame = () => {
+      const S = sim.current
+      if (!S) return
+      const { s, p, f } = S
+      const deg = angleDeg(s, p)
+      const { a, b } = clipPaths({ deg, pivotDepth: -p.py, H: f.H, cx: p.px })
+      el.style.setProperty('--clip-a', a)
+      el.style.setProperty('--clip-b', b)
+      // Tag at the rope's end, rotated to the last segment.
+      const R = S.rope, ring = ringOf(S), last = R[R.length - 2]
+      const rot = Math.atan2(ring.x - last.x, ring.y - last.y) / RAD
+      el.style.setProperty('--tag', `translate(${ring.x - f.tag / 2}px, ${ring.y}px) rotate(${-rot}deg)`)
+      let d = `M${R[0].x.toFixed(1)} ${R[0].y.toFixed(1)}`
+      for (let i = 1; i < R.length - 1; i++) d += ` Q${R[i].x.toFixed(1)} ${R[i].y.toFixed(1)} ${((R[i].x + R[i + 1].x) / 2).toFixed(1)} ${((R[i].y + R[i + 1].y) / 2).toFixed(1)}`
+      el.querySelector('[data-rope]').setAttribute('d', `${d} L${ring.x.toFixed(1)} ${ring.y.toFixed(1)}`)
+      // At the catch: Layer A rises, nav and foot fade in, the hero takes a small jolt.
+      const live = running(S)
+      const since = S.catchT == null ? -1 : S.t - S.catchT
+      const shown = reduce || !live ? 1 : since < 0 ? 0 : out(since / 0.5)
+      el.style.setProperty('--rise', `${(1 - shown) * 110}%`)
+      el.style.setProperty('--nav-o', reduce || !introPlayed || !live ? 1 : since < 0 ? 0 : out((since - 0.15) / 0.5))
+      const jolt = !reduce && since >= 0 && since < 0.45 ? 3.5 * Math.exp(-since / 0.1) * Math.sin((2 * Math.PI * since) / 0.09) : 0
+      // Hand-off from the intro: the hero settles from 1.09 to 1 between 2400 and 3050 ms on the intro clock.
+      const q = introPlayed && !reduce ? out((intro.now() - 2400) / 650) : 1
+      el.style.setProperty('--hero-t', `translateY(${jolt.toFixed(2)}px) scale(${1 + 0.09 * (1 - q)})`)
+      if (!live && q >= 1) stop() // at rest: nothing runs until a control, the hand-off, a resize or a return wakes it
+    }
+
+    // §17.1, the hero's side of the hand-off. settle() is the hold: the swaps stop and the tag glides to Layer A
+    // like Pause, without touching the Pause button.
+    const settle = (done) => {
+      const S = sim.current
+      if (S.phase === 'wait') {
+        // Scrolled away before the intro's drop: hang at Layer A at once.
+        placeAt(S.s, S.f.g.A, S.p)
+        Object.assign(S, { phase: 'handoff', catchT: S.t - 10 })
+        done() // release first: the rope's pre-warm below takes a few tens of ms
+        hang(S), frame()
+        return
+      }
+      Object.assign(S, { ang: { x: angleDeg(S.s, S.p), v: angularVel(S.s, S.p) }, phase: 'glide', glideTo: 'handoff', glideT: 0, onGlide: done })
+      run()
+    }
+    const unregister = handoff.register({
+      visible: () => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight },
+      get static() { return !sim.current },
+      get paused() { return !!sim.current && resting(sim.current, 'paused') },
+      get holding() { return !!sim.current && resting(sim.current, 'held', 'handoff') },
+      get reduced() { return reduce },
+      settle,
     })
-  }, { scope })
+    // The deadline came first (the glide lost its frames, or the tab was hidden): commit the hold.
+    const offRelease = handoff.onRelease(() => {
+      const S = sim.current
+      if (!S || S.phase !== 'glide' || S.glideTo !== 'handoff') return
+      placeAt(S.s, S.f.g.A, S.p) // the glide was already close: the rope follows on the next frames
+      Object.assign(S, { phase: 'handoff', onGlide: null })
+      frame()
+    })
+    // Scrolled back up: resume from Layer A, only if the hold interrupted a swing.
+    const resume = () => {
+      const S = sim.current
+      if (!S || S.phase !== 'handoff' || !handoff.released) return
+      placeAt(S.s, S.f.g.A, S.p)
+      Object.assign(S, { phase: 'swing', prevW: 0 })
+      setCtl(ctlFor(S))
+      run()
+    }
+    // Real viewport visibility (no margin), as a share of the height the hero can show: under 40% requests the
+    // hold; back over 90% counts as scrolled back up.
+    const io = new IntersectionObserver(([e]) => {
+      const seen = e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, e.rootBounds?.height ?? innerHeight))
+      if (seen < 0.4) requestHold('hero-40')
+      else if (seen >= 0.9) resume()
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) })
+    io.observe(el)
 
+    const start = () => {
+      try {
+        setup()
+      } catch (err) {
+        console.error('Hero motion failed; showing the static hero.', err)
+        stop()
+        setMode('static')
+      }
+    }
+    const onResize = () => (clearTimeout(timer), (timer = setTimeout(start, 200)))
+    const mq = matchMedia('(prefers-reduced-motion: reduce)')
+    const onReduce = () => ((reduce = mq.matches), start())
+    // Measure with Archivo, never the fallback face (SPEC.md §3); again if the face loads late.
+    document.fonts.ready.then(start)
+    document.fonts.addEventListener?.('loadingdone', onResize)
+    mq.addEventListener('change', onReduce)
+    const ro = new ResizeObserver(onResize)
+    ro.observe(el)
+    return () => {
+      stop()
+      io.disconnect()
+      unregister()
+      offRelease()
+      ro.disconnect()
+      clearTimeout(timer)
+      mq.removeEventListener('change', onReduce)
+      document.fonts.removeEventListener?.('loadingdone', onResize)
+    }
+  }, [])
+
+  const control = () => {
+    const S = sim.current
+    if (!S) return
+    const { s, p, f } = S
+    if (ctl === 'swingit') {
+      // Reduced motion: exactly one swing on request, from the right extreme, then back to the still composition.
+      setMode('swing')
+      placeAt(s, f.g.A, p)
+      Object.assign(S, { phase: 'swing', holdAt: S.peaks + 1, prevW: 0, catchT: S.catchT ?? -10 })
+    } else if (ctl === 'pause' || ctl === 'pauseTouch') {
+      // Also from the hand-off hold, which still shows Pause: the visitor's Pause then takes over.
+      Object.assign(S, { ang: { x: angleDeg(s, p), v: angularVel(s, p) }, phase: 'glide', glideTo: S.compact ? 'held' : 'paused', glideT: 0 })
+      setCtl(S.compact ? 'again' : 'play')
+    } else if (ctl === 'play' || ctl === 'again') {
+      // Released from the extreme at rest, so the natural swing resumes. "Again" is one swing, then hold.
+      placeAt(s, f.g.A, p)
+      Object.assign(S, { phase: 'swing', prevW: 0, holdAt: S.compact ? S.peaks + 1 : Infinity })
+      setCtl(S.compact ? 'pauseTouch' : 'pause')
+    }
+    wake.current?.()
+  }
+
+
+  const [icon, label] = ctl ? LABELS[ctl] : []
   return (
     <section
       id="top"
-      data-tone="ember"
-      ref={scope}
-      aria-labelledby="hero-title"
-      className="wrap relative grid gap-y-8 pb-20 lg:min-h-svh lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:pt-36"
+      ref={root}
+      data-mode={mode}
+      aria-labelledby="hero-h"
+      className="hero relative h-[100svh] min-h-[640px] overflow-hidden bg-orange text-ink"
     >
-      <div className="relative z-10 -mt-[30vw] md:-mt-[16vw] lg:col-span-7 lg:mt-0">
-        <p className="hero-meta reveal label text-ash">Ishan Keshari · Portfolio / 2026</p>
-        <h1 id="hero-title" className="hero-title reveal mt-6 poster text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.95]">
-          I build things.<br />
-          <em>And make them work.</em>
-        </h1>
-        <RoleFlip className="hero-meta reveal mt-8" />
-      </div>
+      {/* The header stays out of the hand-off scale, so a control focused during the intro is fully on screen. */}
+      <Header />
+      <div className="hero-inner absolute inset-0">
+        <h1 id="hero-h" className="sr-only">Ishan Keshari, full-stack developer</h1>
+        <p className="sr-only">{questions.map((q) => q.join(' ')).join(' ')} {answer}</p>
 
-      {/* Poster photo: full-bleed on every screen. Phones/tablets: on top, fading out at the bottom. Desktop: the
-          right half of the screen from the top edge, fading into the headline (left) and the page (bottom). */}
-      <figure className="relative order-first -mx-5 md:-mx-10 lg:absolute lg:inset-y-0 lg:right-[calc(50%-50vw)] lg:mx-0 lg:w-[54vw]">
-        <div className="relative aspect-[4/5] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_50%,transparent_96%)] md:aspect-[4/3] lg:aspect-auto lg:h-full lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(to_right,transparent,#000_45%),linear-gradient(to_bottom,#000_70%,transparent)]">
-          <picture>
-            <source media={SMALL} type="image/avif" srcSet={crop('avif')} sizes={cropSizes} />
-            <source media={SMALL} type="image/webp" srcSet={crop('webp')} sizes={cropSizes} />
-            <source type="image/avif" srcSet={srcset('avif')} sizes={sizes} />
-            <img
-              src={bio.photo}
-              srcSet={srcset('webp')}
-              sizes={sizes}
-              width="1086"
-              height="1448"
-              fetchPriority="high"
-              alt={`Portrait of ${bio.name}, lit in red against a dark background`}
-              className="hero-photo size-full object-cover object-top lg:object-[50%_30%]"
-            />
-          </picture>
+        {/* Static composition: whole headline white, first question as an ink kicker, cord hanging at 86%. */}
+        <div aria-hidden="true" className="hero-static absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 lg:gap-[18px]">
+          <p className="text-center text-[12px] font-extrabold tracking-[0.12em] uppercase lg:text-[14px]">{questions[0].join(' ')}</p>
+          <p className="disp text-[clamp(28px,9vw,96px)] whitespace-nowrap text-white">{answer}</p>
         </div>
-      </figure>
+        <div aria-hidden="true" className="hero-static pointer-events-none absolute top-0 left-[86%] flex h-[68%] flex-col items-center">
+          <span className="w-[1.5px] flex-1 bg-ink" />
+          <Tag className="hero-tag-static" />
+        </div>
 
-      <div className="lg:col-span-7 lg:self-end">
-        <p className="hero-meta reveal max-w-xl text-ash">{bio.pitch}</p>
-        <div className="hero-meta reveal mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <a href="#work" className="group glass rounded-full px-6 py-3 text-center text-silver">
-            Explore my work <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none">→</span>
-          </a>
-          <MagneticA href="/resume.pdf" className="rounded-full border border-silver/20 px-6 py-3 text-center transition-colors hover:bg-silver/10">Résumé</MagneticA>
+        {/* Swing layers: A (white answer) left of the cord, B (the current question) right of it. */}
+        <div aria-hidden="true" className="hero-layer hero-a absolute inset-0 flex items-center justify-center">
+          <span className="block overflow-hidden pt-1 pr-1.5 pb-0.5">
+            <span data-line-a className="disp hero-line block whitespace-nowrap text-white">{answer}</span>
+          </span>
         </div>
-        <p className="hero-meta reveal label mt-10 text-ash">{bio.role} │ NIT Jalandhar</p>
-        {bio.openTo && (
-          <p className="hero-meta reveal mt-3 max-w-xl text-[0.9375rem] text-silver/85">
-            <span aria-hidden="true" className="mr-2 inline-block size-1.5 rounded-full bg-safelight-bright align-middle" />
-            {bio.openTo}
-          </p>
-        )}
-        <p aria-hidden="true" className="scroll-cue label mt-10 hidden items-center gap-3 text-ash lg:flex">
-          Scroll <span className="relative block h-px w-16 overflow-hidden bg-line"><span className="absolute inset-y-0 left-0 w-4 bg-silver" /></span>
-        </p>
+        <div aria-hidden="true" className="hero-layer hero-b absolute inset-0 grid place-items-center">
+          {questions.map((q, i) => (
+            <p key={i} data-q className="disp hero-line col-start-1 row-start-1 text-center" style={{ visibility: i === qi ? 'visible' : 'hidden' }}>
+              {q.map((line, j) => (
+                <span key={j} className="block whitespace-nowrap">{line}</span>
+              ))}
+            </p>
+          ))}
+        </div>
+        <svg aria-hidden="true" className="hero-layer pointer-events-none absolute inset-0 z-10 size-full overflow-visible">
+          <path data-rope fill="none" stroke="#1F1612" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <div aria-hidden="true" className="hero-layer hero-tag absolute top-0 left-0 z-10" onPointerUp={() => ctl === 'again' && control()}>
+          <Tag />
+        </div>
+
+        <div className="site-nav absolute inset-x-6 bottom-7 z-20 flex items-end justify-between gap-3 lg:inset-x-12 lg:bottom-10 lg:justify-center">
+          <div className="lg:text-center">
+            <p className="lab leading-[1.6]">Full-stack developer<span className="max-lg:hidden"> · </span><br className="lg:hidden" />Learning ML</p>
+            <p className="mt-2 text-[13px] max-lg:hidden"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          </div>
+          {ctl && (
+            <button
+              type="button"
+              onClick={control}
+              aria-pressed={ctl === 'pause' || ctl === 'play' ? ctl === 'play' : undefined}
+              className="flex h-11 shrink-0 items-center gap-2 rounded-full border-[1.5px] border-ink bg-orange px-3.5 text-[12px] font-extrabold lg:absolute lg:right-0 lg:bottom-0 lg:px-[18px]"
+            >
+              <span aria-hidden="true">{icon}</span> {label}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   )
 }
+
+const Tag = ({ className = '' }) => (
+  <span className={`flex flex-col items-center ${className}`}>
+    <span className="-mb-[3px] size-3 rounded-full border-[2.5px] border-ink" />
+    <span className="hero-tag-face grid place-items-center bg-ink font-black text-orange [font-stretch:112%]">IK</span>
+  </span>
+)
+
+// The rope ends at the ring on top of the tag: tag/2 above its centre, along the cord.
+function ringOf(S) {
+  const { s, p, f } = S
+  const dx = s.x - p.px, dy = s.y - p.py, d = Math.hypot(dx, dy) || 1
+  return { x: s.x - (dx / d) * (f.tag / 2), y: s.y - (dy / d) * (f.tag / 2) }
+}
+const ropeOpts = (S) => ({ length: S.p.L - S.f.tag / 2, g: S.p.g, damping: 0.985, iterations: 24 })

@@ -1,94 +1,174 @@
-import { useEffect, useRef, useState } from 'react'
-import { useMagnetic } from './Magnetic.jsx'
-import TechIcon from './TechIcon.jsx'
-import { bio, contact } from '../data/projects.js'
+import { useEffect, useRef } from 'react'
+import { contact } from '../data/projects.js'
+import { Arrow } from './ui.jsx'
+import { MOTION } from '../motion/gsap.js'
+import { subscribe } from '../motion/scheduler.js'
+import { createChimes, stepChimes, push, tap, createGust, asleep, need, fitSize } from '../motion/physics/chimes.js'
+import { bell, whoosh, addPending } from '../motion/sound.js'
+import '../styles/footer.css'
 
-export const SOCIAL = [
-  ['GitHub', contact.github],
-  ['LinkedIn', contact.linkedin],
-  ['LeetCode', contact.leetcode],
-]
+const ROWS = ['ISHAN', 'KESHARI']
+// Bridle attachment points on the glyph's top, as fractions of the letter's width (MOTION.md §16.6).
+const ATTACH = { I: [0.5], S: [0.36, 0.64], H: [0.13, 0.87], A: [0.43, 0.57], N: [0.13, 0.87], K: [0.14, 0.84], E: [0.16, 0.8], R: [0.16, 0.6] }
 
-// Brand colours shown on hover/focus. GitHub's mark is white on dark backgrounds.
-const BRAND = { GitHub: '#f0f6fc', LinkedIn: '#0a66c2', LeetCode: '#ffa116', Email: '#c4474a' }
-
-// Magnetic pull (useMagnetic): on a mouse the button leans toward the cursor; others get the colour change only.
-function MagneticLink({ name, href }) {
-  const ref = useRef(null)
-  useMagnetic(ref)
-
-  const email = name === 'Email'
-  return (
-    <a
-      ref={ref}
-      href={href}
-      target={email ? undefined : '_blank'}
-      rel="noreferrer"
-      aria-label={email ? `Email ${contact.email}` : `${name} (opens in a new tab)`}
-      style={{ '--brand': BRAND[name] }}
-      className="grid size-12 place-items-center rounded-full text-ash ring-1 ring-transparent transition-[color,background-color,box-shadow] duration-300 hover:bg-[color-mix(in_srgb,var(--brand)_16%,transparent)] hover:text-[var(--brand)] hover:ring-[color-mix(in_srgb,var(--brand)_45%,transparent)] focus-visible:text-[var(--brand)]"
-    >
-      <TechIcon name={name} className="size-6" />
-    </a>
-  )
-}
-
-// Fixed icon rail on the left edge (desktop), like a film edge: GitHub, LinkedIn, LeetCode, Email.
-export function SocialRail() {
-  // The footer repeats these links, so the rail fades away (and leaves the tab order) while it is on screen.
-  const [hidden, setHidden] = useState(false)
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting))
-    io.observe(document.querySelector('footer'))
-    return () => io.disconnect()
-  }, [])
-  return (
-    <nav aria-label="Profiles" inert={hidden} className={`fixed bottom-8 left-5 z-40 hidden flex-col items-center gap-2 transition-opacity duration-700 lg:flex ${hidden ? 'opacity-0' : ''}`}>
-      {[...SOCIAL, ['Email', `mailto:${contact.email}`]].map(([name, href]) => (
-        <MagneticLink key={name} name={name} href={href} />
-      ))}
-      <span aria-hidden="true" className="mt-2 h-20 w-px bg-silver/20" />
-    </nav>
-  )
-}
-
-const Arrow = () => <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">↗</span>
-
+// Footer (SPEC.md §5, §5b, §5c; MOTION.md §9, §16.6): sticky under Contact and revealed as Contact scrolls off it.
+// The wordmark is a wind chime: each letter hangs from a rod and swings. Server and first render: still letters.
 export default function Footer() {
+  const root = useRef(null)
+
+  useEffect(() => {
+    const el = root.current, box = el.querySelector('.chime-box'), word = el.querySelector('[data-word]')
+    const letters = [...word.querySelectorAll('.ch-l')]
+    const motion = matchMedia(MOTION).matches
+    let adv = null, W = 0, fs = 0, dead = false
+    let c = null, G = null, off = null, unPending = null, p = 0
+
+    // ---- Fit (§16.6): the seven KESHARI advances at 178 px, measured once the font is ready; W on resize.
+    const fit = () => {
+      if (!adv || !W) return
+      const size = fitSize(W, need([...'KESHARI'].map((ch) => adv[ch])), innerWidth >= 1024 ? 200 : 58)
+      if (size === fs) return
+      fs = size
+      word.style.fontSize = `${fs}px`
+      if (motion) build()
+    }
+    const advances = () => {
+      if (dead) return
+      const m = document.createElement('span')
+      m.className = 'disp ch-l' // outside the word, whose parallax scale would skew the measure
+      m.style.cssText = 'position:absolute;visibility:hidden;font-size:178px'
+      box.appendChild(m)
+      adv = {}
+      for (const ch of 'ISHANKER') {
+        m.textContent = ch
+        adv[ch] = m.getBoundingClientRect().width
+      }
+      m.remove()
+      fs = 0
+      fit()
+    }
+    // A face that starts loading late (after fonts.ready resolved) measures again when it lands.
+    document.fonts.ready.then(advances)
+    document.fonts.addEventListener('loadingdone', advances)
+    const ro = new ResizeObserver(([e]) => ((W = e.contentRect.width), fit()))
+    ro.observe(box)
+
+    // ---- Motion only: the chime, the gust and the §9 reveal parallax.
+    function build() {
+      const s = fs / 178
+      c = createChimes({ rows: ROWS.map((w) => [...w].map((ch) => adv[ch] * s)), h: 0.74 * fs, s })
+      c.all.forEach((L, i) => ((L.i = i), (L.el = letters[i]), (L.el.style.transform = '')))
+      G = createGust(c)
+    }
+    const unfonts = () => document.fonts.removeEventListener('loadingdone', advances)
+    if (!motion) return () => ((dead = true), ro.disconnect(), unfonts())
+
+    const paint = () => { for (const L of c.all) L.el.style.transform = L.phi ? `rotate(${L.phi.toFixed(4)}rad)` : '' }
+    const sub = {
+      step(h) {
+        G.step(h)
+        for (const { a, b, rel } of stepChimes(c, h)) {
+          if (rel <= 35) continue
+          const vol = Math.min(1, rel / 650) * 0.1
+          bell(a.i, vol)
+          bell(b.i, vol * 0.8)
+        }
+      },
+      frame() {
+        if (!G.pending.length && unPending) (unPending(), (unPending = null))
+        const still = !G.pending.length && asleep(c)
+        paint()
+        if (still) (off(), (off = null)) // nothing runs once settled
+      },
+    }
+    // Runs only while the footer is uncovered (p > 0): being sticky, it "intersects" the viewport all along.
+    const wake = () => { if (c && !off && p > 0) off = subscribe(sub) }
+
+    let vx = 0, lx = 0, lt = 0
+    const onMove = (e) => {
+      if (e.pointerType === 'touch') return
+      if (lt) vx = ((e.clientX - lx) / Math.max(8, e.timeStamp - lt)) * 1000
+      lx = e.clientX
+      lt = e.timeStamp
+    }
+    const onLeave = () => (lt = vx = 0)
+    const onEnter = (e) => {
+      if (!c || e.pointerType === 'touch' || Math.abs(vx) <= 60) return
+      push(c.all[letters.indexOf(e.currentTarget)], vx) // one push per entry
+      wake()
+    }
+    const onTap = (e) => {
+      if (!c) return
+      const r = e.currentTarget.getBoundingClientRect()
+      tap(c.all[letters.indexOf(e.currentTarget)], e.clientX < r.left + r.width / 2)
+      wake()
+    }
+    word.addEventListener('pointermove', onMove)
+    word.addEventListener('pointerleave', onLeave)
+    for (const l of letters) (l.addEventListener('pointerenter', onEnter), l.addEventListener('click', onTap))
+
+    const contactEl = document.getElementById('contact')
+    let bottom = 0, h = 1, max = 48
+    const measure = () => {
+      bottom = contactEl.getBoundingClientRect().bottom + scrollY
+      h = el.offsetHeight
+      max = innerWidth < 768 ? 28 : 48
+      onScroll()
+    }
+    const onScroll = () => {
+      p = Math.max(0, Math.min(1, (scrollY + innerHeight - bottom) / h))
+      word.style.transform = `translateY(${(1 - p) * 40}px) scale(${0.94 + 0.06 * p})`
+      contactEl.style.setProperty('--contact-r', `${p * max}px`)
+      if (p <= 0 && off) (off(), (off = null)) // frozen off-screen; resumes from the same state
+      if (!G) return
+      if (G.reveal(p)) {
+        whoosh()
+        unPending?.()
+        unPending = addPending(() => (G.pending.length = 0)) // muting or hiding drops the gust's pending kicks
+      }
+      wake()
+    }
+    const ro2 = new ResizeObserver(measure)
+    ro2.observe(document.body)
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      dead = true
+      unfonts()
+      ro.disconnect()
+      ro2.disconnect()
+      removeEventListener('scroll', onScroll)
+      off?.()
+      unPending?.()
+    }
+  }, [])
+
   return (
-    <footer data-tone="signal" className="wrap pt-20 pb-12">
-      <p className="poster text-[clamp(3.25rem,11vw,9.5rem)] leading-none">{bio.name}</p>
-      <div className="mt-14 grid gap-12 border-t border-silver/10 pt-10 md:grid-cols-3">
-        <dl className="space-y-6">
-          <div>
-            <dt className="label text-ash">Email</dt>
-            <dd className="mt-2"><a href={`mailto:${contact.email}`} className="break-all hover:text-silver hover:underline">{contact.email}</a></dd>
-          </div>
-          <div>
-            <dt className="label text-ash">Location</dt>
-            <dd className="mt-2">NIT Jalandhar, Punjab, India</dd>
-          </div>
-        </dl>
-        <div>
-          <h2 className="label text-ash">Social</h2>
-          <ul className="mt-2">
-            {[...SOCIAL, ['Résumé', '/resume.pdf']].map(([name, href]) => (
-              <li key={name}>
-                <a href={href} target="_blank" rel="noreferrer" className="group inline-flex min-w-48 items-center justify-between gap-6 border-b border-silver/30 py-2 font-display text-3xl transition-colors hover:border-safelight-bright">
-                  {name} <Arrow /><span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <footer ref={root} className="sticky bottom-0 z-0 bg-orange pt-[92px] pb-7 text-ink lg:pt-[120px] lg:pb-10">
+      <div className="wrap chime-box">
+        <p className="sr-only">Ishan Keshari</p>
+        <div data-word aria-hidden="true" className="chime disp w-max origin-bottom-left">
+          {ROWS.map((w) => (
+            <div key={w} className="ch-row">
+              <span className="ch-rod" />
+              {[...w].map((ch, j) => (
+                <span key={j} className="ch-l">
+                  <svg>
+                    {ATTACH[ch].map((f) => <line key={f} x1="50%" y1="0" x2={`${f * 100}%`} y2="100%" />)}
+                    <circle cx="50%" cy="0" r="1.6" />
+                  </svg>
+                  {ch}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-        <div className="space-y-6">
-          <p className="text-2xl leading-snug">
-            Designed and developed<br />by <span className="text-safelight-bright">{bio.name}</span>
-          </p>
-          <p className="label flex items-center gap-3 text-ash">
-            <span aria-hidden="true" className="rounded-full border border-silver/25 px-2 py-1 text-silver">IK</span>
-            © 2026 · Beyond the frame. · FR.06 · End of roll
-          </p>
+        <div data-footer-links className="mt-10 flex flex-wrap items-center gap-x-7 text-[15px] lg:mt-14">
+          <Arrow href={contact.github}>GitHub</Arrow>
+          <Arrow href={contact.linkedin}>LinkedIn</Arrow>
+          <Arrow href={contact.leetcode}>LeetCode</Arrow>
+          <Arrow href={`mailto:${contact.email}`}>Email</Arrow>
+          <Arrow href="#top" glyph="↑">Back to top</Arrow>
+          <span className="w-full font-medium md:ml-auto md:w-auto">© 2026 Ishan Keshari</span>
         </div>
       </div>
     </footer>

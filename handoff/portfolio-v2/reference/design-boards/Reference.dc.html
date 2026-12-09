@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reference recording — observed vs inferred</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.cap{margin:8px 0 0;font-size:13px;color:#B3A79E}
+li{margin-bottom:8px}
+</style>
+</helmet>
+<div style="width: 1200px; box-sizing: border-box; padding: 48px; background: #1F1612; color: #F3F0EA; font-family: Archivo, sans-serif">
+  <p style="margin: 0 0 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #B3A79E">Screen Recording 2026-12-06 004623.mp4 · 19.5 s · 476×852 phone capture of a laptop</p>
+  <h1 class="disp" style="font-size: 56px; margin-bottom: 40px">Reference frames</h1>
+
+  <img src="/_blob/55749a98a5eccbcda9a16b264dc1cd8c" alt="40 hero frames at 10 fps, 0 to 3.9 s, showing the cord wiping from the question to Ask Daniel and back" style="width: 1104px; display: block; border-radius: 6px">
+  <p class="cap">Hero crop at 10 fps, 0–3.9 s, read left to right. Row 2: cord moves right and turns glyphs white. Rows 4–5: on the way back the new question appears.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px">
+    <figure style="margin: 0"><img src="/_blob/1d8e3ab3d1bed2fd9614d06270916309" alt="Hero at the left extreme: Need product-led growth in ink" style="width: 100%; display: block; border-radius: 6px"><figcaption class="cap">0.3 s · left extreme</figcaption></figure>
+    <figure style="margin: 0"><img src="/_blob/d15f90d3133d826d8960c81429f132b4" alt="Hero at the right extreme: Ask Daniel in white" style="width: 100%; display: block; border-radius: 6px"><figcaption class="cap">2.3 s · right extreme</figcaption></figure>
+    <figure style="margin: 0"><img src="/_blob/2aae6108569ecc12c0cefceb14133fff" alt="About section with a portrait hanging in a rounded frame" style="width: 100%; display: block; border-radius: 6px"><figcaption class="cap">7.2 s · About with the hanging portrait</figcaption></figure>
+    <figure style="margin: 0"><img src="/_blob/a3aeab64a89ecc1939c70572b0f436da" alt="Sixteen frames scrolling from About through Contact" style="width: 100%; display: block; border-radius: 6px"><figcaption class="cap">6.5–14 s · scroll through every section</figcaption></figure>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 48px; font-size: 15px; line-height: 1.5">
+    <div>
+      <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 800; color: #E8693F">Observed</h2>
+      <ul style="margin: 0; padding-left: 18px">
+        <li>Thin dark cord with a dark rounded-square “DM” tag (orange letters, small ring, drop shadow). The tag tilts with the cord.</li>
+        <li>Two headline treatments. Left of the cord: “ASK DANIEL.” in white on one line. Right of it: a dark question stacked over 2–4 lines. Glyphs are cut exactly at the cord.</li>
+        <li>The question changes between passes: “Need product-led growth?” → “Need SEO &amp; content?” → back again.</li>
+        <li>The cord enters at a different x on each side, so the pivot is above the viewport.</li>
+        <li>Swing never stopped during the clip (about 3.2 s per full swing).</li>
+        <li>Nav: square mark + two-weight name at left, 5 text links, dark pill button at right. Small caps role line and email at the hero foot.</li>
+        <li>Portrait in a thick-bordered squircle, hung by a thin line from the top of the About section, with a ring and soft shadow.</li>
+        <li>Order and colour: Hero orange · About light · Experience dark · Projects + Skills light · Education orange · Credentials light · Contact dark.</li>
+        <li>Experience and Education are timelines with square / round markers. Projects is a 2-column text grid. Skills are dark chips. Credentials has 3 ruled columns. Contact has a big title, location, icons and a form with an orange pill button.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 800; color: #E8693F">Inferred (phone angle and blur)</h2>
+      <ul style="margin: 0; padding-left: 18px">
+        <li>Exact period, ±22° amplitude and pivot depth: measured through perspective, so treat them as ±10%.</li>
+        <li>The question swaps at the right extreme. That is the only moment it is fully hidden.</li>
+        <li>The swing is automatic. A cursor sits still near the headline, but there is no sign of dragging or hover response.</li>
+        <li>Whether the portrait sways. It looked still across the frames I have.</li>
+        <li>Any loading, scroll-reveal or section entrance motion. The clip was too blurry to confirm any.</li>
+        <li>Font: a heavy, slightly wide grotesk. I used Archivo 900 at 112% width as the closest free match.</li>
+        <li>Mobile, reduced motion and touch are not shown at all. Those are my calls.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":2440}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

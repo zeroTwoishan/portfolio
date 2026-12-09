@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review fixes — intro focus, menu, contrast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin:0}
+.cap{margin:12px 0 0;font-size:14px;line-height:1.5;color:#4A3F38}
+.cap b{color:#1F1612}
+.h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.ml{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;color:#F3F0EA;text-decoration:none;display:block}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+  <p class="lab" style="color: #6A5E55; margin-bottom: 12px">Codex review · findings 1, 2, 6 · resolutions</p>
+  <h1 class="disp" style="font-size: 64px; margin-bottom: 56px">Focus, menu, contrast</h1>
+
+  <!-- 1 · Intro focus window -->
+  <p class="h2">1 · Where keyboard focus shows while the intro plays</p>
+  <p style="margin: 0 0 24px; max-width: 900px; font-size: 15px; line-height: 1.55; color: #4A3F38">No skip, no shortcut (your decision 3). Instead, the stage cuts a hard-edged <b>focus window</b> around whatever has keyboard focus, so the real control and its ring show through. It follows focus with every Tab, and goes away when focus is not visible or the intro ends.</p>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <figure style="margin: 0">
+      <div style="position: relative; width: 640px; height: 400px; background: #E8693F; overflow: hidden; border-radius: 6px">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 11px; color: #1F1612">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #1F1612"></span><b>Ishan</b> Keshari</span>
+          <span style="display: flex; gap: 14px"><span style="outline: 2px solid #1F1612; outline-offset: 3px; border-radius: 2px">About</span><span>Experience</span><span>Projects</span><span>Skills</span><span>Education</span></span>
+          <span style="background: #1F1612; color: #F3F0EA; border-radius: 999px; padding: 5px 10px; font-weight: 700">CV ↓</span>
+        </div>
+        <div style="position: absolute; inset: 0; background: #1F1612; clip-path: polygon(evenodd, 0 0, 640px 0, 640px 400px, 0 400px, 0 0, 207px 9px, 207px 35px, 249px 35px, 249px 9px, 207px 9px)">
+          <p class="disp" style="position: absolute; left: -100px; right: -100px; top: 50px; text-align: center; font-size: 150px; line-height: 0.86; color: #2A201B; white-space: pre-line; text-shadow: 0.45px 1px 0 #130D0A, 0.9px 2px 0 #130D0A, 1.35px 3px 0 #130D0A, 1.8px 4px 0 #130D0A, 2.25px 5px 0 #130D0A, 2.7px 6px 0 #130D0A, 3.15px 7px 0 #130D0A, 3.6px 8px 0 #130D0A">Ishan
+Keshari</p>
+          <div style="position: absolute; inset: 0; clip-path: polygon(181px -10px, 319px -10px, 432px 420px, 68px 420px); background: rgba(243,240,234,0.06)"></div>
+          <span style="position: absolute; left: 319px; top: 0; width: 1.5px; height: 112px; background: #B3A79E"></span>
+          <span style="position: absolute; left: 288px; top: 118px; width: 64px; height: 64px; border-radius: 18px; background: #E8693F"></span>
+          <span class="disp" style="position: absolute; left: 288px; top: 131px; width: 64px; text-align: center; font-size: 30px; color: #1F1612">IK</span>
+        </div>
+        <span style="position: absolute; left: 203px; top: 5px; width: 50px; height: 34px; box-sizing: border-box; border: 1.5px dashed #F3F0EA"></span>
+        <p class="lab" style="position: absolute; left: 258px; top: 48px; color: #F3F0EA; background: #1F1612; padding: 4px 8px; border-radius: 4px">focus window · 8 px</p>
+        <p class="lab" style="position: absolute; left: 12px; bottom: 12px; color: #B3A79E">t ≈ 0.9 s · visitor presses Tab</p>
+      </div>
+      <figcaption class="cap"><b>Desktop, mid-intro.</b> The first Tab lands on the nav (the nav is forced to full opacity while it holds focus). The rest of the intro keeps playing around the window.</figcaption>
+    </figure>
+    <figure style="margin: 0">
+      <div style="position: relative; width: 640px; height: 400px; background: #F3F0EA; overflow: hidden; border-radius: 6px">
+        <div style="position: absolute; left: 40px; top: 40px; right: 40px; color: #1F1612">
+          <span style="display: block; height: 1.5px; background: #1F1612; margin-bottom: 12px"></span>
+          <div style="display: flex; justify-content: space-between"><b style="font-size: 18px">Darkroom</b><span class="lab" style="color: #6A5E55">2026 · Live</span></div>
+          <p style="margin: 8px 0 8px; font-size: 14px; font-weight: 800">Preview edits in the browser. Render once on Apply.</p>
+          <p style="margin: 0 0 10px; font-size: 13px; line-height: 1.5; color: #4A3F38">A photo editor that runs in the browser and does the real work on a server.</p>
+          <p style="margin: 0; display: flex; gap: 16px; font-size: 13px; font-weight: 700"><span style="outline: 2px solid #1F1612; outline-offset: 3px; border-radius: 2px">Live demo ↗</span><span>Repository ↗</span></p>
+        </div>
+        <div style="position: absolute; inset: 0; background: #1F1612; clip-path: polygon(evenodd, 0 0, 640px 0, 640px 400px, 0 400px, 0 0, 33px 136px, 33px 168px, 128px 168px, 128px 136px, 33px 136px)">
+          <div style="position: absolute; inset: 0; clip-path: polygon(251px -10px, 389px -10px, 502px 420px, 138px 420px); background: rgba(243,240,234,0.06)"></div>
+          <span style="position: absolute; left: 319px; top: 0; width: 1.5px; height: 112px; background: #B3A79E"></span>
+          <span style="position: absolute; left: 288px; top: 118px; width: 64px; height: 64px; border-radius: 18px; background: #E8693F"></span>
+        </div>
+        <span style="position: absolute; left: 29px; top: 132px; width: 103px; height: 40px; box-sizing: border-box; border: 1.5px dashed #F3F0EA"></span>
+        <p class="lab" style="position: absolute; left: 12px; bottom: 12px; color: #B3A79E">refresh at /#projects · Tab</p>
+      </div>
+      <figcaption class="cap"><b>A load at a hash.</b> The browser has already scrolled to Projects under the stage; the intro never moves it. Tab starts there, and the window shows the focused link. When the intro ends, the visitor is exactly where they were.</figcaption>
+    </figure>
+  </div>
+  <div style="margin-top: 28px; border-top: 1.5px solid #1F1612; padding-top: 18px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; font-size: 13px; line-height: 1.5">
+    <div><p class="lab" style="margin-bottom: 6px">0 ms · first paint</p>A head script adds <code>html.intro</code> (motion allowed) and starts its own 3.2 s timer. CSS paints the dark stage.</div>
+    <div><p class="lab" style="margin-bottom: 6px">any time · JS starts</p>The intro clock is anchored to first paint. Late JS joins mid-way; it never restarts from 0.</div>
+    <div><p class="lab" style="margin-bottom: 6px">2.5 s · intro ends</p>The stage dissolves, <code>html.intro</code> is removed, the hero settles.</div>
+    <div><p class="lab" style="margin-bottom: 6px">3.2 s · hard release</p>The head timer removes the stage no matter what. After this, a late hydration never starts the intro.</div>
+    <div><p class="lab" style="margin-bottom: 6px">on any error</p>Intro setup throws or hydration fails → the stage is released at once. <code>motion-ready</code> is set only after hydration succeeds.</div>
+  </div>
+
+  <!-- 2 · Menu -->
+  <p class="h2" style="margin-top: 72px">2 · Menu below 1024 px, on short phones and tablets</p>
+  <p style="margin: 0 0 24px; max-width: 980px; font-size: 15px; line-height: 1.55; color: #4A3F38">One breakpoint: the page-drop menu is used for every width under 1024 px. The Menu / Close button is fixed at the top right, <b>outside</b> the page that drops, so it never becomes inert. The page, including the footer, is inert while open. The menu panel scrolls if its links don't fit.</p>
+  <div style="display: flex; gap: 40px; align-items: flex-start">
+    <sc-for list="{{phones}}" as="p" hint-placeholder-count="3">
+      <figure style="margin: 0">
+        <div style="position: relative; width: {{p.w}}px; height: {{p.h}}px; background: #1F1612; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 5px #3A2E27">
+          <div style="position: absolute; left: 0; top: 0; right: 0; height: {{p.drop}}px; overflow: hidden">
+            <div style="position: absolute; left: 22px; right: 70px; top: {{p.menuTop}}px; display: flex; flex-direction: column; gap: {{p.gap}}px">
+              <sc-for list="{{p.links}}" as="l" hint-placeholder-count="7"><span class="ml" style="font-size: {{p.fs}}px; outline: {{l.ring}}; outline-offset: 3px; align-self: flex-start">{{l.t}}</span></sc-for>
+              <span style="font-size: 11px; color: #B3A79E; margin-top: 4px">ivankaishan09092007@gmail.com</span>
+            </div>
+            <sc-if value="{{p.scroll}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 6px; top: {{p.thumbTop}}px; width: 3px; height: {{p.thumbH}}px; border-radius: 2px; background: #B3A79E"></span></sc-if>
+          </div>
+          <span style="position: absolute; left: 30px; top: 0; width: 1.5px; height: {{p.drop}}px; background: #B3A79E"></span>
+          <span style="position: absolute; right: 30px; top: 0; width: 1.5px; height: {{p.drop}}px; background: #B3A79E"></span>
+          <div style="position: absolute; left: 0; right: 0; top: {{p.drop}}px; height: {{p.h}}px; background: #E8693F; border-radius: 18px 18px 0 0; padding: 14px 18px; box-sizing: border-box">
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #1F1612"><span style="width: 14px; height: 14px; border-radius: 4px; background: #1F1612"></span><b>Ishan</b> Keshari</span>
+            <p class="lab" style="margin-top: 14px; font-size: 9px; color: #1F1612">inert while open</p>
+          </div>
+          <span style="position: absolute; right: 10px; top: 10px; height: 36px; padding: 0 12px; border-radius: 999px; background: #F3F0EA; color: #1F1612; display: grid; place-items: center; font-size: 12px; font-weight: 800">Close ×</span>
+        </div>
+        <figcaption class="cap" style="max-width: {{p.w}}px"><b>{{p.title}}</b> {{p.note}}</figcaption>
+      </figure>
+    </sc-for>
+  </div>
+  <div style="margin-top: 28px; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; font-size: 14px; line-height: 1.6; color: #2D241F">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px">
+      <p style="margin: 0 0 10px"><b>Drop distance</b> = max(0.6 × height, min(height − 120, 560)). On tall screens the page keeps at least 120 px in view, so it still reads as hanging.</p>
+      <p style="margin: 0 0 10px"><b>Open:</b> focus moves to the first link; body scroll locks; the page and the footer are <code>inert</code>. The menu panel scrolls on its own when the links don't fit.</p>
+      <p style="margin: 0 0 10px"><b>Pick a section:</b> close, unlock, scroll there, focus its heading (<code>tabindex="-1"</code>).</p>
+      <p style="margin: 0 0 10px"><b>Esc or Close:</b> close and return focus to Menu.</p>
+      <p style="margin: 0"><b>Resize past 1024 while open:</b> close instantly and clean up, with no <code>inert</code> left behind.</p>
+    </div>
+    <div style="background: #E8693F; border-radius: 8px; padding: 14px 16px; align-self: start">
+      <p class="lab" style="margin-bottom: 8px">No-JS header · 390 px</p>
+      <p style="margin: 0 0 8px; display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden">About Experience Projects Skills Education Contact</p>
+      <p style="margin: 0; font-size: 12px">Without JavaScript the header shows a plain, sideways-scrolling row of section links instead of the Menu button.</p>
+    </div>
+  </div>
+
+  <!-- 3 · Contrast -->
+  <p class="h2" style="margin-top: 72px">3 · Contrast fixes</p>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 16px">
+    <div style="background: #1F1612; color: #F3F0EA; border-radius: 8px; padding: 24px">
+      <p class="lab" style="color: #B3A79E; margin-bottom: 14px">Form fields on ink</p>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #B3A79E">Name<input placeholder="Your name" style="height: 48px; border-radius: 10px; border: 1.5px solid #857870; background: transparent; color: #F3F0EA; padding: 0 14px; font: inherit; font-size: 15px"></label>
+      <p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #E4DDD5">Border <code>#857870</code>: 4.2:1 (was <code>#3A2E27</code>, 1.35:1). Placeholder <code>#B3A79E</code>: 7.6:1. Typed text <code>#F3F0EA</code>.</p>
+    </div>
+    <div style="background: #1F1612; color: #F3F0EA; border-radius: 8px; padding: 24px">
+      <p class="lab" style="color: #B3A79E; margin-bottom: 14px">Experience entries</p>
+      <p style="margin: 0 0 4px; font-size: 17px; font-weight: 800">Full-Stack Developer</p>
+      <p style="margin: 0 0 12px; font-size: 13px; color: #B3A79E">Team XCEED · NIT Jalandhar</p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #E4DDD5">Text is always fully legible (13.2:1). The reading animation lives only on the line, tip and markers; entries no longer start at 35% opacity or slide.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <div style="background: #F3F0EA; border: 1.5px solid #D9D2C8; border-radius: 8px; padding: 16px"><span style="font-size: 14px; font-weight: 700; outline: 2px solid #1F1612; outline-offset: 3px">Link</span><p style="margin: 14px 0 0; font-size: 12px; line-height: 1.45">Focus on paper: ink ring, 15.6:1</p></div>
+      <div style="background: #E8693F; border-radius: 8px; padding: 16px"><span style="font-size: 14px; font-weight: 700; outline: 2px solid #1F1612; outline-offset: 3px">Link</span><p style="margin: 14px 0 0; font-size: 12px; line-height: 1.45">Focus on orange: ink ring, 5.5:1</p></div>
+      <div style="background: #1F1612; color: #F3F0EA; border-radius: 8px; padding: 16px"><span style="font-size: 14px; font-weight: 700; outline: 2px solid #E8693F; outline-offset: 3px">Link</span><p style="margin: 14px 0 0; font-size: 12px; line-height: 1.45">Focus on ink: orange ring, 5.5:1</p></div>
+      <div style="background: #F3F0EA; border: 1.5px solid #D9D2C8; border-radius: 8px; padding: 16px"><span style="font-size: 14px; font-weight: 700; outline: 2px solid #E8693F; outline-offset: 3px">Never</span><p style="margin: 14px 0 0; font-size: 12px; line-height: 1.45">Orange ring on paper is 2.8:1. Not used.</p></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names = ['About', 'Experience', 'Projects', 'Skills', 'Education', 'Contact', 'CV ↓'];
+    const mk = (focusIdx) => names.map((t, i) => ({ t, ring: i === focusIdx ? '2px solid #E8693F' : 'none' }));
+    return { phones: [
+      { w: 320, h: 568, drop: 448, menuTop: 64, gap: 8, fs: 30, links: mk(0), scroll: false, thumbTop: 0, thumbH: 0, title: '320 × 568, open.', note: 'Drop 448 px; all seven links and the email fit. Focus starts on About.' },
+      { w: 480, h: 270, drop: 180, menuTop: -42, gap: 6, fs: 22, links: mk(5), scroll: true, thumbTop: 96, thumbH: 72, title: 'Phone in landscape, 640 × 360, at 75%.', note: 'Drop 240 px (height − 120). The links don\'t fit, so the menu panel scrolls; shown scrolled to the end with Contact focused and the email in view.' },
+      { w: 328, h: 472, drop: 283, menuTop: 56, gap: 4, fs: 18, links: mk(-1), scroll: false, thumbTop: 0, thumbH: 0, title: 'Tablet 820 × 1180 at 40%.', note: 'Same menu (under 1024). Drop 708 px (max(0.6 × 1180, min(1180 − 120, 560))); links 44 px.' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

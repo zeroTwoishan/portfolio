@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Review fixes — hero geometry, swing control, skills, projects, stats</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin:0}
+.cap{margin:12px 0 0;font-size:14px;line-height:1.5;color:#4A3F38}
+.cap b{color:#1F1612}
+.h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.lead{margin:0 0 24px;max-width:980px;font-size:15px;line-height:1.55;color:#4A3F38}
+.td{padding:7px 10px;border-bottom:1px solid #D9D2C8;font-size:13px;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #1F1612;font-size:13px;font-weight:800;color:#1F1612;background:#E8693F}
+.lane{font-size:10.5px;font-weight:700;border:1.5px solid #1F1612;border-radius:6px;padding:4px 7px;background:#F3F0EA;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+  <p class="lab" style="color: #6A5E55; margin-bottom: 12px">Codex review · findings 3, 4, 5, 7, 9, 11 · resolutions</p>
+  <h1 class="disp" style="font-size: 64px; margin-bottom: 56px">Hero, skills, projects</h1>
+
+  <!-- 1 · Swap geometry -->
+  <p class="h2">1 · The cord hides both questions before the text swaps</p>
+  <p class="lead">Measure one box around Layer A and <b>every</b> question (the union, dashed). The swap fires only when the cord is 8 px past the union's top-right corner, the corner the cord reaches last when it leans right, so the outgoing and the incoming question are both fully covered. The swing must go 16 px further than that, and the tag's 76 px tap ring must stay on screen. Real Archivo widths, reference wording.</p>
+  <div style="display: flex; gap: 40px; align-items: flex-start">
+    <figure style="margin: 0"><svg width="605" height="378" viewBox="0 0 1440 900" role="img" aria-label="Pendulum swap geometry at 1440 by 900" style="display: block; border-radius: 6px; overflow: hidden"><rect width="1440" height="900" fill="#E8693F"></rect><rect x="563.3" y="287.6" width="313.4" height="65.7" fill="none" stroke="#1F1612" stroke-width="2.40" stroke-dasharray=""></rect><rect x="422.9" y="374.0" width="594.1" height="65.7" fill="none" stroke="#1F1612" stroke-width="2.40" stroke-dasharray=""></rect><rect x="609.4" y="460.4" width="221.2" height="65.7" fill="none" stroke="#1F1612" stroke-width="2.40" stroke-dasharray=""></rect><rect x="429.6" y="546.8" width="580.8" height="65.7" fill="none" stroke="#1F1612" stroke-width="2.40" stroke-dasharray=""></rect><rect x="379.8" y="374.0" width="680.4" height="65.7" fill="none" stroke="#1F1612" stroke-width="2.40" stroke-dasharray="6 6"></rect><rect x="408.0" y="460.4" width="624.0" height="65.7" fill="none" stroke="#1F1612" stroke-width="2.40" stroke-dasharray="6 6"></rect><rect x="361.9" y="417.2" width="716.3" height="65.7" fill="none" stroke="#FFFFFF" stroke-width="3.00"></rect><rect x="361.9" y="277.2" width="716.3" height="345.6" fill="none" stroke="#1F1612" stroke-width="4.80" stroke-dasharray="15 9"></rect><line x1="984.4" y1="0" x2="1314.8" y2="900" stroke="#1F1612" stroke-width="4.20"></line><line x1="1102.8" y1="0" x2="1382.3" y2="525.7" stroke="#1F1612" stroke-width="3.00" stroke-dasharray="9 9"></line><rect x="1338.3" y="481.7" width="88" height="88" rx="26.4" fill="#1F1612" transform="rotate(-28.00 1382.3 525.7)"></rect><circle cx="1382.3" cy="525.7" r="38" fill="none" stroke="#FFFFFF" stroke-width="3.00" stroke-dasharray="6 6"></circle><circle cx="1086.1" cy="277.2" r="6.6" fill="#FFFFFF" stroke="#1F1612" stroke-width="2.40"></circle><text x="1104.1" y="262.2" font-family="Archivo, sans-serif" font-size="30" font-weight="700" fill="#1F1612">swap: cord 20.2°, 8 px past the union's top-right</text><text x="18.0" y="876.0" font-family="Archivo, sans-serif" font-size="30" font-weight="700" fill="#1F1612">extreme 28.0° (needs ≥ 21.0°, max 28.6°) · tap target inside</text></svg><figcaption class="cap" style="max-width: 605px"><b>1440 × 900 at 96 px.</b> Solid outlines: question 1 (four lines); dashed: question 2; white: Layer A. Solid cord = the swap moment; dashed cord, tag and ring = the extreme.</figcaption></figure>
+    <figure style="margin: 0"><svg width="195" height="390" viewBox="0 0 390 780" role="img" aria-label="Pendulum swap geometry at 390 by 780" style="display: block; border-radius: 6px; overflow: hidden"><rect width="390" height="780" fill="#E8693F"></rect><rect x="146.0" y="347.0" width="98.0" height="20.5" fill="none" stroke="#1F1612" stroke-width="1.28" stroke-dasharray=""></rect><rect x="102.2" y="374.0" width="185.7" height="20.5" fill="none" stroke="#1F1612" stroke-width="1.28" stroke-dasharray=""></rect><rect x="160.4" y="401.0" width="69.1" height="20.5" fill="none" stroke="#1F1612" stroke-width="1.28" stroke-dasharray=""></rect><rect x="104.2" y="428.0" width="181.5" height="20.5" fill="none" stroke="#1F1612" stroke-width="1.28" stroke-dasharray=""></rect><rect x="88.7" y="374.0" width="212.6" height="20.5" fill="none" stroke="#1F1612" stroke-width="1.28" stroke-dasharray="3.2 3.2"></rect><rect x="97.5" y="401.0" width="195.0" height="20.5" fill="none" stroke="#1F1612" stroke-width="1.28" stroke-dasharray="3.2 3.2"></rect><rect x="83.1" y="387.5" width="223.8" height="20.5" fill="none" stroke="#FFFFFF" stroke-width="1.60"></rect><rect x="83.1" y="343.8" width="223.8" height="108.0" fill="none" stroke="#1F1612" stroke-width="2.56" stroke-dasharray="8.0 4.800000000000001"></rect><line x1="278.2" y1="0" x2="361.5" y2="780" stroke="#1F1612" stroke-width="2.24"></line><line x1="291.1" y1="0" x2="352.0" y2="494.2" stroke="#1F1612" stroke-width="1.60" stroke-dasharray="4.800000000000001 4.800000000000001"></line><rect x="324.0" y="466.2" width="56" height="56" rx="16.8" fill="#1F1612" transform="rotate(-7.02 352.0 494.2)"></rect><circle cx="352.0" cy="494.2" r="38" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-dasharray="3.2 3.2"></circle><circle cx="314.9" cy="343.8" r="3.5" fill="#FFFFFF" stroke="#1F1612" stroke-width="1.28"></circle><text x="6" y="325.8" font-family="Archivo, sans-serif" font-size="20" font-weight="700" fill="#1F1612">swap at 6.1°</text><text x="6" y="736.0" font-family="Archivo, sans-serif" font-size="20" font-weight="700" fill="#1F1612">extreme 7.0°</text><text x="6" y="762.0" font-family="Archivo, sans-serif" font-size="20" font-weight="700" fill="#1F1612">needs ≥ 6.9°</text></svg><figcaption class="cap" style="max-width: 195px"><b>390 × 780 at 30 px.</b> Passes by 2 px: the pivot sits a full hero height above the screen, so the swing is only ±7°.</figcaption></figure>
+    <figure style="margin: 0">
+      <div style="position: relative; width: 192px; height: 341px; background: #E8693F; border-radius: 6px; overflow: hidden">
+        <p style="position: absolute; left: 0; right: 0; top: 128px; margin: 0; text-align: center; font-size: 8px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #1F1612">Need product-led growth?</p>
+        <p class="disp" style="position: absolute; left: 0; right: 0; top: 144px; text-align: center; font-size: 17px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+        <span style="position: absolute; left: 165px; top: 0; width: 1px; height: 205px; background: #1F1612"></span>
+        <span style="position: absolute; left: 157px; top: 204px; width: 17px; height: 17px; border-radius: 5px; background: #1F1612"></span>
+      </div>
+      <figcaption class="cap" style="max-width: 192px"><b>320 × 568: fallback.</b> No size from 36 to 28 px passes, so this screen gets the still composition (the reduced-motion hero) with no swing and no swap.</figcaption>
+    </figure>
+  </div>
+    <div style="margin-top: 28px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start"><div>
+      <p class="lab" style="margin-bottom: 8px">Reference wording, every screen</p>
+      <table style="border-collapse: collapse; width: 100%">
+        <sc-for list="{{geoRows}}" as="r" hint-placeholder-count="8"><tr><td class="td"><b>{{r.v}}</b></td><td class="td">{{r.res}}</td></tr></sc-for>
+      </table>
+      </div><p style="margin: 0; font-size: 14px; line-height: 1.6; color: #2D241F"><b>For Claude Code's real headlines:</b> to swing at 360 px and up, no line may be wider than about 7.2 em (≈ 9 capitals); at 320 px, 5.6 em (≈ 7). Wider copy is fine; the narrowest screens just get the still composition. Run <code>reference/tools/hero-geometry.mjs</code>.</p>
+    </div>
+
+  <!-- 2 · Swing control -->
+  <p class="h2" style="margin-top: 72px">2 · A control for the ongoing swing (separate from the intro)</p>
+  <p class="lead">A stationary pill at the hero's bottom right, always in the same place, reachable by keyboard. <b>Pause</b> stops the swing and the swaps together: the tag glides to the right extreme (0.6 s), so "Ask…" stays fully readable. <b>Play</b> resumes from there. Moving focus away never resumes it; only the button does. On touch the same control says "Swing again" after the two automatic swings. The intro keeps its no-shortcut rule.</p>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <sc-for list="{{ctrl}}" as="c" hint-placeholder-count="3">
+      <figure style="margin: 0">
+        <div style="position: relative; height: 252px; background: #E8693F; border-radius: 6px; overflow: hidden">
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{c.clipA}}"><p class="disp" style="font-size: 27px; color: #FFFFFF">Ask Daniel.</p></div>
+          <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{c.clipB}}"><p class="disp" style="font-size: 27px; text-align: center">Need<br>product-<br>led<br>growth?</p></div>
+          <div style="position: absolute; left: 207px; top: -202px; width: 1.5px; height: 395px; background: #1F1612; transform-origin: 50% 0; transform: rotate({{c.rot}}deg)"><span style="position: absolute; left: -11px; top: 100%; width: 24px; height: 24px; border-radius: 7px; background: #1F1612"></span></div>
+          <span class="pill" style="position: absolute; right: 14px; bottom: 14px; outline: {{c.ring}}; outline-offset: 3px">{{c.icon}} {{c.label}}</span>
+        </div>
+        <figcaption class="cap"><b>{{c.t}}</b> {{c.note}}</figcaption>
+      </figure>
+    </sc-for>
+  </div>
+
+  <!-- 3 · Skills -->
+  <p class="h2" style="margin-top: 72px">3 · Skills: what success looks like on each size</p>
+  <p class="lead"><b>1024 px and up: the physics pile</b>, at most 6 rows (it lands in 4 at 1200 px). <b>Under 1024: "drop into place".</b> Each chip falls into its own slot in the wrapped list, with a small bounce and tilt that settle to exactly 0, so every label is readable. 8 rows at 390, 10 rows at 320 (real chip widths). Physics boxes never rotate: tilt is drawn only. Below, 390 px at 60%.</p>
+  <div style="display: flex; gap: 32px; align-items: flex-start">
+    <sc-for list="{{dropFrames}}" as="f" hint-placeholder-count="3">
+      <figure style="margin: 0">
+        <div style="position: relative; width: 205px; height: 222px; background: #F3F0EA; border: 1.5px solid #D9D2C8; border-radius: 6px; overflow: hidden">
+          <ul aria-hidden="true" style="list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0">
+            <sc-for list="{{f.chips}}" as="c" hint-placeholder-count="24"><li style="position: absolute; left: {{c.x}}px; top: {{c.y}}px; width: {{c.w}}px; height: 21.6px; box-sizing: border-box; display: grid; place-items: center; border-radius: 5px; font-size: 8.4px; font-weight: 600; white-space: nowrap; background: {{c.bg}}; color: {{c.fg}}; transform: rotate({{c.r}}deg); opacity: {{c.o}}">{{c.l}}</li></sc-for>
+          </ul>
+        </div>
+        <figcaption class="cap" style="max-width: 205px"><b>{{f.t}}</b></figcaption>
+      </figure>
+    </sc-for>
+    <div style="flex: 1; font-size: 14px; line-height: 1.6; color: #2D241F">
+      <p class="lab" style="margin-bottom: 10px">Why not a pile on phones</p>
+      <p style="margin: 0 0 10px">At 342 px the 24 chips (1,969 px of labels) need about 10 stacked rows either way, and a random pile tilts and overlaps them. The wrapped slots are the most compact <i>readable</i> arrangement, and the fall still gives the moment of weight.</p>
+      <p style="margin: 0 0 10px"><b>Timing:</b> chip i starts at i × 45 ms, falls 280 ms (back-out), with a tilt of −8° that settles to 0. Total ≈ 1.4 s.</p>
+      <p style="margin: 0"><b>Desktop pile:</b> fixed step 1/240 s, seeded random (mulberry32, seed 3), checked to 0.5 px. Reference: <code>reference/data/skills-pile-desktop-1200x230.json</code>.</p>
+    </div>
+  </div>
+
+  <!-- 4 · Projects -->
+  <p class="h2" style="margin-top: 72px">4 · Projects: one engineering decision per card</p>
+  <p class="lead">Each card leads with one short decision, in bold, under its title: the thing that explains the work in one breath, on every device. LitGit's "Clip coming" placeholder becomes a small static diagram of its two ways in. On desktop it is LitGit's hover preview; under 1024 every card shows its preview inline, since there is no hover.</p>
+  <div style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start">
+    <div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 40px">
+        <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+          <article style="border-top: 1.5px solid #1F1612; padding-top: 18px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><h3 style="margin: 0; font-size: 21px; font-weight: 800">{{c.t}}</h3><span class="lab" style="color: #6A5E55">{{c.meta}}</span></div>
+            <p style="margin: 10px 0 8px; font-size: 16px; font-weight: 800; line-height: 1.35">{{c.d}}</p>
+            <p style="margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #2D241F">{{c.s}}</p>
+            <p style="margin: 0; font-size: 12px; color: #6A5E55">{{c.stack}}</p>
+          </article>
+        </sc-for>
+      </div>
+      <div style="position: relative; height: 230px; margin-top: 24px">
+        <p class="lab" style="color: #6A5E55">Desktop · hovering LitGit</p>
+        <span style="position: absolute; left: 178px; top: 22px; width: 1.5px; height: 46px; background: #1F1612"></span>
+        <span style="position: absolute; left: 172px; top: 12px; width: 14px; height: 14px; border: 1.5px solid #1F1612; border-radius: 50%; box-sizing: border-box"></span>
+        <div style="position: absolute; left: 20px; top: 68px; transform: rotate(-3deg); transform-origin: 160px 0"><div aria-hidden="true" style="position: relative; width: 320px; height: 200px; box-sizing: border-box; background: #F3F0EA; border: 3px solid #1F1612; border-radius: 14px; padding: 12px; color: #1F1612; font-family: Archivo, sans-serif; box-shadow: 0 22px 26px -14px rgba(31,22,18,0.45)">
+          <p style="margin: 0 0 12px; font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Two ways into one repo</p>
+          <div style="display: flex; gap: 10px">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; align-items: center; gap: 6px"><span class="lane" style="white-space: normal; flex: 1">Accepted on LeetCode</span><span style="font-size: 13px">→</span><span class="lane" style="white-space: normal; flex: 1.3">1 commit: problem, code, runtime and memory</span><span style="font-size: 13px">→</span></div>
+              <div style="display: flex; align-items: center; gap: 6px"><span class="lane" style="white-space: normal; flex: 1; background: #E8693F">Bulk sync, past solutions</span><span style="font-size: 13px">→</span><span class="lane" style="white-space: normal; flex: 1.3">Background tab, rate-limited for GitHub</span><span style="font-size: 13px">→</span></div>
+            </div>
+            <div style="width: 66px; border-radius: 8px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 800; line-height: 1.3; padding: 6px">GitHub repo</div>
+          </div>
+          <p style="margin: 12px 0 0; font-size: 9.5px; color: #4A3F38">Works on LeetCode.com and LeetCode.cn</p>
+        </div></div>
+      </div>
+    </div>
+    <div>
+      <p class="lab" style="color: #6A5E55; margin-bottom: 12px">Mobile · 390 px · inline previews</p>
+      <article style="width: 342px; border-top: 1.5px solid #1F1612; padding-top: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h3 style="margin: 0; font-size: 20px; font-weight: 800">LitGit</h3><span class="lab" style="color: #6A5E55">From repo</span></div>
+        <p style="margin: 8px 0 10px; font-size: 15px; font-weight: 800; line-height: 1.35">Commit each accepted solution. Backfill the rest in one sync.</p>
+        <div style="margin-bottom: 10px"><div aria-hidden="true" style="position: relative; width: 342px; height: 200px; box-sizing: border-box; background: #F3F0EA; border: 3px solid #1F1612; border-radius: 14px; padding: 12px; color: #1F1612; font-family: Archivo, sans-serif; box-shadow: none">
+          <p style="margin: 0 0 12px; font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Two ways into one repo</p>
+          <div style="display: flex; gap: 10px">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; align-items: center; gap: 6px"><span class="lane" style="white-space: normal; flex: 1">Accepted on LeetCode</span><span style="font-size: 13px">→</span><span class="lane" style="white-space: normal; flex: 1.3">1 commit: problem, code, runtime and memory</span><span style="font-size: 13px">→</span></div>
+              <div style="display: flex; align-items: center; gap: 6px"><span class="lane" style="white-space: normal; flex: 1; background: #E8693F">Bulk sync, past solutions</span><span style="font-size: 13px">→</span><span class="lane" style="white-space: normal; flex: 1.3">Background tab, rate-limited for GitHub</span><span style="font-size: 13px">→</span></div>
+            </div>
+            <div style="width: 66px; border-radius: 8px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 800; line-height: 1.3; padding: 6px">GitHub repo</div>
+          </div>
+          <p style="margin: 12px 0 0; font-size: 9.5px; color: #4A3F38">Works on LeetCode.com and LeetCode.cn</p>
+        </div></div>
+        <p style="margin: 0 0 8px; font-size: 14px; line-height: 1.5">A Chrome extension that commits every accepted LeetCode solution to GitHub, with runtime and memory stats.</p>
+        <p style="margin: 0; font-size: 14px; font-weight: 700">Repository ↗</p>
+      </article>
+      <article style="width: 342px; border-top: 1.5px solid #1F1612; padding-top: 16px; margin-top: 28px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><h3 style="margin: 0; font-size: 20px; font-weight: 800">Darkroom</h3><span class="lab" style="color: #6A5E55">Live</span></div>
+        <p style="margin: 8px 0 10px; font-size: 15px; font-weight: 800; line-height: 1.35">Preview edits in the browser. Render once on Apply.</p>
+        <img src="/_blob/b37482a45994747f881a15e95185de36" alt="" style="display: block; width: 342px; height: 214px; object-fit: cover; object-position: top; border: 3px solid #1F1612; border-radius: 12px; box-sizing: border-box">
+        <p style="margin: 10px 0 0; font-size: 12px; color: #6A5E55">Still poster on phones and under reduced motion (the last frame of the demo; the current poster is a blurred first frame). The animated demo plays only in the desktop hover preview.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- 5 · Stats -->
+  <p class="h2" style="margin-top: 72px">5 · Credentials counters: valid, zero, missing</p>
+  <p class="lead">Counters read only their own saved provider data in <code>stats.json</code>. Zero is a real value and shows as 0. A missing or invalid field never shows: that counter is left out and the last valid saved value is kept by the refresh script. The flipping glyphs are hidden from screen readers; one sentence carries the numbers.</p>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+      <div style="border-top: 1.5px solid #1F1612; padding-top: 16px">
+        <p class="lab" style="margin-bottom: 12px">{{s.t}}</p>
+        <div style="display: flex; gap: 22px; min-height: 76px">
+          <sc-for list="{{s.counters}}" as="k" hint-placeholder-count="3"><div><span style="display: flex; gap: 4px"><sc-for list="{{k.digits}}" as="d" hint-placeholder-count="3"><span style="width: 30px; height: 44px; border-radius: 6px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; font-weight: 900; font-size: 28px">{{d}}</span></sc-for></span><p style="margin: 6px 0 0; font-size: 12px; color: #6A5E55">{{k.label}}</p></div></sc-for>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 12px; line-height: 1.5; background: #E9E4DC; border-radius: 6px; padding: 8px 10px">Screen reader: “{{s.sentence}}”</p>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const slots = [["C++", 0, 0, 54], ["JavaScript", 62, 0, 95], ["Python", 165, 0, 72], ["C", 245, 0, 36], ["Java (basics)", 0, 1, 112], ["React", 120, 1, 64], ["Vite", 192, 1, 51], ["Tailwind CSS", 0, 2, 112], ["React Router", 120, 2, 110], ["Chakra UI", 238, 2, 89], ["Node.js", 0, 3, 76], ["Express", 84, 3, 79], ["REST APIs", 171, 3, 97], ["JWT", 276, 3, 56], ["MongoDB", 0, 4, 91], ["Git", 99, 4, 45], ["GitHub Actions", 152, 4, 124], ["Docker", 0, 5, 73], ["Linux", 81, 5, 61], ["Vercel", 150, 5, 67], ["Chrome Extensions", 0, 6, 153], ["NumPy", 161, 6, 73], ["pandas", 242, 6, 74], ["Learning ML", 0, 7, 105]];
+    const ease = (p) => { const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+    const frame = (T, t) => ({ t, chips: slots.map(([l, x, row, w], i) => {
+      const t0 = i * 0.045, p = Math.max(0, Math.min(1, (T - t0) / 0.28)), y = row * 44;
+      const landed = T >= t0;
+      return { l, x: (x * 0.6).toFixed(1), y: ((landed ? y - 90 * (1 - ease(p)) : y - 200) * 0.6 + 6).toFixed(1), w: (w * 0.6).toFixed(1), r: (-8 * (1 - p)).toFixed(1), o: landed ? 1 : 0, bg: l === 'Learning ML' ? '#E8693F' : '#1F1612', fg: l === 'Learning ML' ? '#1F1612' : '#F3F0EA' };
+    }) });
+    const geo = (deg) => { const k = Math.tan(deg * Math.PI / 180), x0 = (208 + 202 * k).toFixed(1), x1 = (208 + 454 * k).toFixed(1); return { rot: -deg, clipA: 'polygon(0 0, ' + x0 + 'px 0, ' + x1 + 'px 100%, 0 100%)', clipB: 'polygon(' + x0 + 'px 0, 100% 0, 100% 100%, ' + x1 + 'px 100%)' }; };
+    const tiles = (n) => String(n).split('');
+    return {
+      geoRows: [{"v": "1440x900", "res": "ok at 96px  A=28.0°  needs 21.0°  max 28.6°  reach 530 ≥ 382 px"}, {"v": "1280x800", "res": "ok at 96px  A=27.7°  needs 23.8°  max 27.7°  reach 456 ≥ 382 px"}, {"v": "1024x768", "res": "ok at 84px  A=22.6°  needs 21.7°  max 22.6°  reach 353 ≥ 337 px"}, {"v": "820x1180", "res": "ok at 64px  A=11.0°  needs 9.0°  max 11.0°  reach 324 ≥ 263 px"}, {"v": "430x932", "res": "ok at 34px  A=6.7°  needs 6.4°  max 6.7°  reach 158 ≥ 151 px"}, {"v": "390x780", "res": "ok at 30px  A=7.0°  needs 6.9°  max 7.0°  reach 138 ≥ 136 px"}, {"v": "360x740", "res": "FALLBACK: no size fits; use the static composition"}, {"v": "320x568", "res": "FALLBACK: no size fits; use the static composition"}],
+      ctrl: [
+        Object.assign(geo(-4), { icon: '❚❚', label: 'Pause swing', ring: 'none', t: 'Playing.', note: 'Swing and question swaps run; the pill offers Pause.' }),
+        Object.assign(geo(28), { icon: '▶', label: 'Play swing', ring: '2px solid #1F1612', t: 'Paused (keyboard focus shown).', note: 'Tag held at the right extreme; "Ask…" fully readable; no swaps.' }),
+        Object.assign(geo(28), { icon: '↻', label: 'Swing again', ring: 'none', t: 'Touch, after two swings.', note: 'Same pill. Tapping the tag (76 px ring) does the same.' })
+      ],
+      dropFrames: [frame(0.3, '0.3 s: the first chips land.'), frame(0.75, '0.75 s: rows fill top to bottom.'), frame(2, '1.4 s+: at rest, rotation 0.')],
+      cards: [
+        { t: 'Darkroom', meta: '2026 · Live', d: 'Preview edits in the browser. Render once on Apply.', s: 'A photo editor that runs in the browser and does the real work on a server: non-destructive versions.', stack: 'Node.js · Express · MongoDB · Sharp · React 19 · Docker' },
+        { t: 'XCEED Learning', meta: '2026 · In use', d: 'Run lab code in the browser. Grade it against hidden tests.', s: 'The learning module of XCEED, NIT Jalandhar’s in-house platform for attendance, timetables and teaching.', stack: 'React · Node.js · Express · MongoDB · JWT · node-cron' },
+        { t: 'CineScope', meta: '2026 · Live', d: 'Two APIs, one search. TMDB and AniList share one card.', s: 'One place to explore movies, TV series and anime, with trailers and a personal watchlist.', stack: 'React 19 · Vite · Tailwind CSS v4 · TMDB · AniList GraphQL' },
+        { t: 'LitGit', meta: '2026 · From repo', d: 'Commit each accepted solution. Backfill the rest in one sync.', s: 'A Chrome extension that commits every accepted LeetCode solution to GitHub, with runtime and memory stats.', stack: 'JavaScript · Chrome Extensions (MV3) · GitHub API' }
+      ],
+      stats: [
+        { t: 'Valid saved values', counters: [{ digits: tiles(348), label: 'LeetCode solved' }, { digits: tiles(434), label: 'Contributions' }, { digits: tiles(89), label: 'PRs merged' }], sentence: '348 LeetCode problems solved, 434 GitHub contributions in the last year, 89 pull requests merged.' },
+        { t: 'A true zero', counters: [{ digits: tiles(348), label: 'LeetCode solved' }, { digits: tiles(434), label: 'Contributions' }, { digits: tiles(0), label: 'PRs merged' }], sentence: '348 LeetCode problems solved, 434 GitHub contributions in the last year, 0 pull requests merged.' },
+        { t: 'PR count missing', counters: [{ digits: tiles(348), label: 'LeetCode solved' }, { digits: tiles(434), label: 'Contributions' }], sentence: '348 LeetCode problems solved, 434 GitHub contributions in the last year.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

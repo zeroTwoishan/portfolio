@@ -1,0 +1,4 @@
+/* Hero additions (MOTION.md §0.3): the decorative text layers never take pointer hits; the tag's hit area and the
+   real controls keep theirs. */
+.hero .hero-a,
+.hero .hero-b { pointer-events: none; }

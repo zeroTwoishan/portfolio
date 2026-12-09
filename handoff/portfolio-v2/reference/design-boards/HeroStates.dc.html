@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero — reduced motion and touch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #F3F0EA; color: #1F1612; font-family: Archivo, sans-serif">
+  <p class="lab" style="margin: 0 0 12px; color: #6A5E55">Hero states</p>
+  <h1 class="disp" style="font-size: 64px; margin-bottom: 48px">Reduced motion &amp; touch</h1>
+  <div style="display: flex; gap: 48px; align-items: flex-start">
+
+    <!-- Reduced-motion desktop hero (880×550 = 1440×900 at 61%) -->
+    <div style="flex: 0 0 880px">
+      <div style="position: relative; width: 880px; height: 550px; background: #E8693F; overflow: hidden; border-radius: 6px">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 29px; font-size: 11px">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 11px"><span style="width: 15px; height: 15px; border-radius: 4px; background: #1F1612"></span><b>Ishan</b> Keshari</span>
+          <span style="display: flex; gap: 17px">About Experience Projects Skills Education</span>
+          <span style="background: #1F1612; color: #F3F0EA; border-radius: 999px; padding: 7px 11px; font-weight: 700">CV ↓</span>
+        </div>
+        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+          <p style="margin: 0; font-size: 14px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase">Need product-led growth?</p>
+          <p class="disp" style="font-size: 58px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+        </div>
+        <div aria-hidden="true" style="position: absolute; left: 756px; top: 0; width: 1.5px; height: 379px; background: #1F1612"></div>
+        <div aria-hidden="true" style="position: absolute; left: 730px; top: 373px; display: flex; flex-direction: column; align-items: center; width: 54px">
+          <span style="width: 8px; height: 8px; border: 1.5px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -2px"></span>
+          <span style="width: 54px; height: 54px; border-radius: 16px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-size: 18px; box-shadow: 0 14px 18px -6px rgba(31,22,18,0.45)">IK</span>
+        </div>
+        <span style="position: absolute; right: 29px; bottom: 29px; border: 1.5px solid #1F1612; border-radius: 999px; padding: 7px 12px; font-size: 11px; font-weight: 700">Swing it ↻</span>
+        <p style="position: absolute; left: 0; right: 0; bottom: 29px; margin: 0; text-align: center; font-size: 8px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Full-stack developer · learning ML</p>
+      </div>
+      <p style="margin: 24px 0 8px; font-size: 18px; font-weight: 800">Static hero · prefers-reduced-motion</p>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #4A3F38; max-width: 820px">
+        <li>No swing on load. The pendulum hangs straight down at 86% width, to the right of the headline, so the whole line sits on the white side of the cord.</li>
+        <li>The question layer becomes a small ink kicker above the headline, so both halves of the idea stay readable without motion.</li>
+        <li>“Swing it” (44 px tall in the real size) plays one swing only when pressed. Nothing else in the hero moves.</li>
+        <li>The real <code>&lt;h1&gt;</code> holds the final headline as text; the two visual layers are <code>aria-hidden</code>.</li>
+      </ul>
+    </div>
+
+    <!-- Touch hero, 390×780 -->
+    <div style="flex: 0 0 390px">
+      <div style="position: relative; width: 390px; height: 780px; background: #E8693F; overflow: hidden; border-radius: 28px; box-shadow: 0 0 0 8px #1F1612">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 24px; font-size: 15px">
+          <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 6px; background: #1F1612"></span><b>Ishan</b> Keshari</span>
+          <span style="display: flex; gap: 6px"><span style="background: #1F1612; color: #F3F0EA; border-radius: 999px; padding: 0 16px; height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 700">CV ↓</span><span style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #1F1612; box-sizing: border-box"></span></span>
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 20px; clip-path: polygon(0 0, 290.8px 0, 386.5px 100%, 0 100%)">
+          <p class="disp" style="font-size: 30px; color: #FFFFFF; white-space: nowrap">Ask Daniel.</p>
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 20px; clip-path: polygon(290.8px 0, 100% 0, 100% 100%, 386.5px 100%)">
+          <p class="disp" style="font-size: 30px; color: #1F1612; text-align: center">Need<br>product-<br>led<br>growth?</p>
+        </div>
+        <div aria-hidden="true" style="position: absolute; left: 194px; top: -780px; width: 2px; height: 1248px; background: #1F1612; transform-origin: 50% 0; transform: rotate(-7deg)">
+          <div style="position: absolute; top: 100%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center">
+            <span style="width: 10px; height: 10px; border: 2px solid #1F1612; border-radius: 50%; box-sizing: border-box; margin-bottom: -2px"></span>
+            <span style="width: 56px; height: 56px; border-radius: 17px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-size: 19px; box-shadow: 0 16px 22px -8px rgba(31,22,18,0.45)">IK</span>
+          </div>
+        </div>
+        <span aria-hidden="true" style="position: absolute; left: 310px; top: 446px; width: 76px; height: 76px; border-radius: 50%; border: 2px dashed #FFFFFF"></span>
+        <div style="position: absolute; left: 24px; right: 24px; bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end">
+          <p class="lab" style="margin: 0; line-height: 1.6">Full-stack developer<br>Learning ML</p>
+          <span style="height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #1F1612; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800">↻ Swing again</span>
+        </div>
+      </div>
+      <p style="margin: 24px 0 8px; font-size: 18px; font-weight: 800">Touch · 390 × 780, held after two swings</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A3F38">Swing ±7° with the pivot one screen-height above, so the cord fully hides every question while the tag and its 76 px tap ring (dashed) stay on screen (see Review fixes). Tapping the tag or "Swing again" gives one more swing. The cord and layers ignore touches, so scrolling over the hero always works.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

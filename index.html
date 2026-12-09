@@ -9,17 +9,54 @@
       content="Ishan Keshari, an engineering student at NIT Jalandhar who builds full-stack web apps and is now learning machine learning."
     />
     <meta property="og:site_name" content="Ishan Keshari" />
-    <meta name="theme-color" content="#090909" />
+    <meta name="theme-color" content="#E8693F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Motion hides content only under html.js, so no-JS visitors and crawlers see everything.
-         Safety net: if the app hasn't started within 2.5 s, drop html.js so everything rests in its final state. -->
+         Safety net: if the app hasn't hydrated within 2.5 s, drop html.js so everything rests in its final state. -->
     <script>
       document.documentElement.classList.add("js");
+      // Entrances hide content only if motion was allowed at load, when their JS registered: turning reduced motion
+      // off later must not hide what nothing will reveal (hiding rules need html.anim and the live media query).
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("anim");
       setTimeout(function () {
         var h = document.documentElement.classList;
         if (!h.contains("motion-ready")) h.remove("js");
       }, 2500);
+    </script>
+    <!-- Intro C (MOTION.md §1): on every full load when motion is allowed. html.intro paints the dark stage on the
+         first frame; the intro clock starts here; the stage is released at 3.2 s whatever the app does, and never
+         comes back after that. -->
+    <script>
+      (function () {
+        var I = (window.__intro = { t0: performance.now(), released: false });
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return (I.released = true);
+        var h = document.documentElement.classList;
+        h.add("intro");
+        // Focus window (MOTION.md §1): a hard-edged hole 8 px around whatever has visible keyboard focus. It
+        // lives here, not in React, so it works before hydration and when the bundle stalls or throws.
+        var cut = function () {
+          var el = document.getElementById("intro-stage"), f = document.activeElement;
+          if (!el) return;
+          if (I.released || !f || f === document.body || !f.matches || !f.matches(":focus-visible")) return (el.style.clipPath = "");
+          var r = f.getBoundingClientRect(), rad = parseFloat(getComputedStyle(f).borderTopLeftRadius) || 0;
+          var x = r.left - 8, y = r.top - 8, w = r.width + 16, ht = r.height + 16, k = Math.min(rad + 8, w / 2, ht / 2);
+          el.style.clipPath = 'path(evenodd, "M0 0H' + innerWidth + "V" + innerHeight + "H0Z M" + (x + k) + " " + y + "H" + (x + w - k) +
+            "A" + k + " " + k + " 0 0 1 " + (x + w) + " " + (y + k) + "V" + (y + ht - k) + "A" + k + " " + k + " 0 0 1 " + (x + w - k) + " " + (y + ht) +
+            "H" + (x + k) + "A" + k + " " + k + " 0 0 1 " + x + " " + (y + ht - k) + "V" + (y + k) + "A" + k + " " + k + " 0 0 1 " + (x + k) + " " + y + 'Z")';
+        };
+        var later = function () { setTimeout(cut); }; // after focusout, activeElement is settled on the next task
+        var on = [["focusin", cut], ["focusout", later], ["scroll", cut], ["resize", cut]];
+        on.forEach(function (e) { addEventListener(e[0], e[1], true); });
+        document.addEventListener("DOMContentLoaded", cut); // a control already focused at a hash load
+        I.release = function () {
+          if (I.released) return;
+          I.released = true;
+          on.forEach(function (e) { removeEventListener(e[0], e[1], true); });
+          h.remove("intro"); // CSS shows the stage only under html.intro
+        };
+        setTimeout(I.release, 3200);
+      })();
     </script>
     <script type="application/ld+json">
       {

@@ -1,0 +1,23 @@
+/* About portrait (SPEC.md §5 Revision 2, MOTION.md §3 and §16.4). Only transform and opacity change per frame. */
+@media (width < 360px) { .about-hang { --cord: 70px; } } /* 98 × 128/180, the physics' rest length */
+.about-hang { perspective: 900px; }
+/* The figure (ring + frame) never has a shadow; the rounded frame carries border, photo and shadow. */
+.about-hang .about-card { box-shadow: none; transform-style: preserve-3d; }
+.about-body { transform-style: preserve-3d; }
+.about-ring { transform: translateZ(1px); }
+.about-frame { background: var(--color-ink); box-shadow: 0 34px 44px -22px rgb(31 22 18 / 0.5); }
+/* The swinging shadow is a pre-sized layer 30 px inside the frame (spread −18 + 30), moved and faded per frame.
+   Inset by 30, a ±30 px offset never uncovers the layer's own box, where an outer shadow is cut away. */
+.about-shadow { display: none; box-shadow: 0 26px 30px 12px rgb(31 22 18 / 0.55); transform: translate3d(0, 0, -9px); }
+.about-armed .about-shadow { display: block; }
+.about-armed .about-frame { box-shadow: none; }
+
+/* Underlines: a pre-sized bar scaled from 0, instead of animating background-size. */
+[data-para] .about-mark { background: none; position: relative; white-space: nowrap; }
+.about-mark::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-orange); transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js.anim .about-armed .about-mark::after { transform: scaleX(0); }
+  html.js.anim .about-armed.about-marked .about-mark::after { transform: none; transition: transform 0.45s ease-in-out var(--d, 0.6s); }
+  /* The paragraph waits for the catch, where its lines rise in. */
+  html.js.anim .about-armed:not(.about-in) [data-para] { opacity: 0; }
+}

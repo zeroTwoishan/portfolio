@@ -1,60 +1,66 @@
-import { useRef } from 'react'
-import { gsap, useGSAP, MOTION } from './motion/gsap.js'
-import Nav from './components/Nav.jsx'
-import Backdrop from './components/Backdrop.jsx'
-import Cursor from './components/Cursor.jsx'
-import Footer, { SocialRail } from './components/Footer.jsx'
+import { useEffect } from 'react'
+import Intro from './components/Intro.jsx'
+import Menu from './components/Menu.jsx'
+import Edge from './components/Edge.jsx'
+import Footer from './components/Footer.jsx'
+import Rail from './components/Rail.jsx'
 import Hero from './sections/Hero.jsx'
+import { MOTION } from './motion/gsap.js'
+import { initSound } from './motion/sound.js'
 import About from './sections/About.jsx'
-import Work from './sections/Work.jsx'
-import Arsenal from './sections/Arsenal.jsx'
-import Journal from './sections/Journal.jsx'
+import Experience from './sections/Experience.jsx'
+import Projects from './sections/Projects.jsx'
+import Skills from './sections/Skills.jsx'
+import FieldNotes from './sections/FieldNotes.jsx'
+import Credentials from './sections/Credentials.jsx'
 import Contact from './sections/Contact.jsx'
-import { bio } from './data/projects.js'
+
+const O = '#E8693F', P = '#F3F0EA', I = '#1F1612'
 
 export default function App() {
-  const spine = useRef(null)
+  // The root's effect runs after every child's, once hydration has succeeded: only then is motion ready
+  // (MOTION.md §0.1). If the 2.5 s safety net in index.html fired first, html.js is gone and nothing animates.
+  useEffect(() => {
+    const html = document.documentElement.classList
+    if (html.contains('js')) html.add('motion-ready')
+    // The head script set html.anim (entrance hiding) from the preference at first paint. Every entrance sampled it
+    // again in its own mount effect, which ran just before this one: if motion is off now, none registered, so
+    // nothing may stay hidden waiting for them (a preference change between first paint and hydration).
+    if (!matchMedia(MOTION).matches) html.remove('anim')
+  }, [])
 
-  // R1: the red line draws down the gutter as you read (it is fully drawn without JS).
-  useGSAP(() => {
-    gsap.matchMedia().add(MOTION, () => {
-      gsap.fromTo('.red-line', { scaleY: 0 }, {
-        scaleY: 1, ease: 'none', transformOrigin: 'top',
-        scrollTrigger: { trigger: spine.current, start: 'top 60%', end: 'bottom bottom', scrub: true },
-      })
-    })
-  }, { scope: spine, idle: true })
+  // Sound is on for every visit (Ishan, PR #3); the first ordinary tap, click or key press unlocks it.
+  useEffect(() => initSound(), [])
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-silver focus:px-4 focus:py-2 focus:text-obsidian">
+      <a href="#main" className="sr-only-focusable fixed top-4 left-4 z-[70] rounded-full bg-ink px-4 py-2 text-paper">
         Skip to content
       </a>
-      {/* Refraction for .glass in Chromium: a slow, wide displacement reads as thick liquid glass. */}
-      <svg aria-hidden="true" className="absolute size-0">
-        <filter id="liquid" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.01" numOctaves="2" seed="7" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-      <Backdrop />
-      <Cursor />
-      <Nav />
-      <SocialRail />
-      <main id="main">
-        <Hero />
-        {/* One continuous red line in the left gutter, from Work to Contact. */}
-        <div ref={spine} className="relative">
-          <span aria-hidden="true" className="red-line absolute inset-y-0 left-2 w-px bg-safelight md:left-5 lg:left-[calc(max((100%-1384px)/2,0px)+36px)]" />
-          {/* Karan's order, with About (the numbers) before the story. */}
-          <Work />
+      <Intro />
+      {/* Under 1024: the Menu / Close button and the panel, outside the page layer that drops. */}
+      <Menu />
+      <div id="page" className="relative z-10">
+        <main id="main" className="relative z-[1]">
+          <Hero />
+          <Edge top={O} bottom={P} f={1} />
           <About />
-          <Journal />
-          <Arsenal />
+          <Edge top={P} bottom={I} f={0.85} />
+          <Experience />
+          <Edge top={I} bottom={P} f={1.1} />
+          <Projects />
+          <Skills />
+          <Edge top={P} bottom={I} f={0.95} />
+          <FieldNotes />
+          <Edge top={I} bottom={P} f={1} />
+          <Credentials />
+          <Edge top={P} bottom={I} f={0.9} />
           <Contact />
-        </div>
-      </main>
-      <Footer />
+        </main>
+        {/* The profile rail: page level, after main and before the footer, so Tab order is ordinary (MOTION.md §13). */}
+        <Rail />
+        <Footer />
+      </div>
     </>
   )
 }

@@ -1,0 +1,25 @@
+/* Activity board (SPEC.md §5, §5b, §5c; MOTION.md §15, §17.5). Sizes come from --c (cell) and --g (gap). */
+.act-cals { --p: calc(var(--c) + var(--g)); }
+.act-months { position: relative; height: 16px; font-size: 11px; font-weight: 600; color: var(--color-muted-paper); }
+.act-months span { position: absolute; top: 0; left: calc(var(--col) * var(--p)); }
+.act-cal { display: flex; gap: var(--g); }
+.act-cal .wk { display: flex; flex-direction: column; gap: var(--g); }
+.act-cal i { display: block; width: var(--c); height: var(--c); border-radius: 3px; }
+.act-cal .l0 { background: #e6e0d7; }
+.gh .l1 { background: #c8c3bd; } .gh .l2 { background: #9c958f; } .gh .l3 { background: #5e5550; } .gh .l4 { background: #1f1612; }
+.lc .l1 { background: #f1c3ae; } .lc .l2 { background: #eda283; } .lc .l3 { background: #ea8661; } .lc .l4 { background: #e8693f; }
+.act-line { position: absolute; top: 0; bottom: 0; left: var(--x0, 0px); width: 1.5px; background: var(--color-ink); opacity: 0; pointer-events: none; transition: opacity 0.2s; will-change: transform; }
+.act-line.on { opacity: 1; transition: none; }
+
+/* Phones: one horizontal scroller for both grids. rtl opens it at the latest week without script; the grids stay ltr. */
+.act-sc { direction: rtl; text-align: left; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding-bottom: 8px; scrollbar-width: thin; }
+.act-sc > div { direction: ltr; display: inline-block; position: relative; }
+
+/* Before the entrance (motion allowed, JS expected): the bar is clipped and the week groups are hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js.anim .act:not(.barred) .act-bar { clip-path: inset(0 100% 0 0); }
+  html.js.anim .act.barred .act-bar { transition: clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.js.anim .act:not(.swept) .wk:not(.on) { opacity: 0; transform: scale(0.6); }
+  html.js.anim .act .wk { transition: opacity 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  html.js.anim .act .wk.now { transition: none; }
+}

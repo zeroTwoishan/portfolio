@@ -1,5 +1,7 @@
 // One-time image pipeline: writes web-sized copies under new names. Never writes to the masters it reads.
 // Run with `npm run images` after adding or replacing a source image.
+// `npm run images -- poster` makes only the Darkroom poster, from the tracked animated WebP, so it works in a
+// fresh checkout that lacks the untracked source-media/ photo.
 import sharp from 'sharp'
 import { mkdir } from 'node:fs/promises'
 
@@ -10,6 +12,17 @@ async function variants(src, outBase, widths, input = {}) {
     await img.clone().webp({ quality: 78 }).toFile(`${outBase}-${w}.webp`)
   }
   console.log(`${outBase}: ${widths.join(', ')}`)
+}
+
+// Darkroom's poster is the LAST frame of the animated demo (the finished edit), not the first.
+async function darkroomPoster() {
+  const src = 'public/media/darkroom.webp'
+  const { pages } = await sharp(src).metadata()
+  await variants(src, 'public/media/darkroom-poster', [800, 1120], { page: pages - 1 })
+}
+if (process.argv[2] === 'poster') {
+  await darkroomPoster()
+  process.exit(0)
 }
 
 await mkdir('public/media/portrait', { recursive: true })
@@ -27,8 +40,8 @@ await variants('source-media/ishan.png', 'public/media/portrait/ishan-edit', [48
   console.log('public/media/portrait/ishan-crop: 480, 760')
 }
 
-// Project images for the Work section. darkroom.webp is animated, so its poster is the first frame.
-await variants('public/media/darkroom.webp', 'public/media/darkroom-poster', [800, 1120], { pages: 1 })
+// Project images for the Projects section.
+await darkroomPoster()
 await variants('public/media/cinescope.webp', 'public/media/cinescope', [800, 1280])
 await variants('public/media/xceed-learning.webp', 'public/media/xceed-learning', [800, 1600])
 

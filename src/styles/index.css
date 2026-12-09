@@ -1,137 +1,253 @@
 @import "tailwindcss";
 
+/* Portfolio V2 tokens (handoff/portfolio-v2/SPEC.md §2–4). One family: Archivo with the width axis. */
 @theme {
-  --color-obsidian: #090909;
-  --color-developer: #151515;
-  --color-charcoal: #242321;
-  --color-safelight: #922d30; /* light and fills only: 2.5:1, never text */
-  --color-safelight-bright: #c4474a; /* small UI indicators */
-  --color-silver: #eae5dc;
-  --color-ash: #a8a39c; /* secondary text; lightened for legibility on the tinted backgrounds */
-  --color-ash-light: #9a958f; /* secondary text on charcoal */
-  --color-line: #292929;
-  --color-rose: #b98a8e; /* the INTENSITY mark only */
+  --color-orange: #e8693f;
+  --color-ink: #1f1612;
+  --color-paper: #f3f0ea;
+  --color-muted-paper: #6a5e55;
+  --color-muted-ink: #b3a79e;
+  --color-body-ink: #e4ddd5;
+  --color-rule-ink: #3a2e27;
+  --color-field-ink: #857870; /* form-field borders on ink: 4.2:1 */
+  --color-rule-paper: #d9d2c8;
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-poster: "Big Shoulders Display Variable", Impact, sans-serif;
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --font-sans: "Archivo Variable", Archivo, ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-lg: 64rem; /* 1024 px; in rem like md, so lg: rules sort after md: and win (one rule: under 1024 is "compact") */
 }
 
-/* Page container: 1240px content, gutters 20 / 40 / 72px. */
+:root {
+  --gutter: 24px;
+  --nav-h: 68px;
+  @media (min-width: 768px) { --gutter: clamp(32px, 8vw, 120px); }
+  @media (min-width: 1024px) { --nav-h: 88px; }
+}
+
+/* 1200 px content, 24 px gutter under 768, clamp(32, 8vw, 120) from 768. */
 @utility wrap {
+  box-sizing: content-box;
+  max-width: 1200px;
   margin-inline: auto;
-  max-width: calc(1240px + 2 * var(--gutter));
   padding-inline: var(--gutter);
-  --gutter: 20px;
-  @variant md { --gutter: 40px; }
-  @variant lg { --gutter: 72px; }
 }
 
-/* Faint map grid behind the Journal (desktop only). */
-@utility tactical-grid {
-  @variant lg {
-    background-image:
-      linear-gradient(rgb(234 229 220 / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(234 229 220 / 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
+/* Section block padding: 144 / 88. */
+@utility sec {
+  padding-block: 88px;
+  @media (min-width: 1024px) { padding-block: 144px; }
+}
+
+/* Display: hero line, titles, wall name, wordmark. */
+@utility disp {
+  font-weight: 900;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+/* Section titles: one line always. Under 1024, content width ÷ 8.5 ("CREDENTIALS" is ≈ 8.4 em). */
+@utility title {
+  font-size: min(6.5rem, calc(min(100vw - 2 * var(--gutter), 1200px) / 8.5));
+  margin-bottom: 48px;
+  @media (min-width: 1024px) {
+    font-size: clamp(3rem, 7.2vw, 6.5rem);
+    margin-bottom: 80px;
   }
 }
 
-/* Poster headline: heavy condensed caps. The emphasised word (<em>) stays in the serif italic. */
-@utility poster {
-  font-family: var(--font-poster);
-  font-weight: 800;
+@utility lab {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  & em {
-    font-family: var(--font-display);
-    font-weight: 400;
-    text-transform: none;
-  }
+  @media (min-width: 1024px) { font-size: 12px; }
 }
 
-/* Mono metadata label. */
-@utility label {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em; /* Martian Mono is already wide */
-  text-transform: uppercase;
+@utility sr-only-focusable {
+  &:not(:focus) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
 }
 
 @layer base {
   html {
-    /* Fallback for the living background (before it starts, or without WebGL): the same ember tones. */
-    background:
-      radial-gradient(60% 50% at 75% 45%, #2a1012, transparent 70%),
-      radial-gradient(50% 40% at 15% 85%, #1f1424, transparent 70%),
-      var(--color-obsidian);
-    background-attachment: fixed;
-    color: var(--color-silver);
+    background: var(--color-orange);
+    color: var(--color-ink);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* fixed nav */
-    /* No visible scrollbar (scrolling still works; the nav's red line shows progress). This also stops
-       100vw-wide elements from reaching under the scrollbar, and overflow-x: clip is the safety net. */
-    scrollbar-width: none;
     overflow-x: clip;
   }
-  html::-webkit-scrollbar { display: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
   body {
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
+  a { color: inherit; text-underline-offset: 0.22em; }
+  /* Focus rings: ink on paper and orange, orange on ink. Never orange on paper (2.8:1). */
   :focus-visible {
-    outline: 2px solid var(--color-silver);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
-  ::selection { background: var(--color-safelight); color: var(--color-silver); }
+  .on-ink :focus-visible { outline-color: var(--color-orange); }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  h2[tabindex="-1"]:focus { outline: none; }
 }
 
-/* Grain over the living background, under all content (so never over photos). */
-.backdrop::after { content: ""; position: absolute; inset: 0; background: url(/grain.webp); }
+/* ---------- Intro stage (MOTION.md §1) ---------- */
+/* Painted on the first frame by the head script's html.intro; gone the moment the class is removed. */
+#intro-stage { display: none; }
+html.intro #intro-stage { display: block; }
 
-/* Liquid glass: frosted blur with a lit rim. Chromium also refracts through the SVG filter in App.jsx;
-   other browsers drop that second declaration as invalid and keep the plain blur. */
-/* The first layer is a spotlight that follows the mouse (Cursor.jsx sets --mx/--my); it sits off-surface until then. */
-.glass {
-  background:
-    radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), rgb(234 229 220 / 0.09), transparent 70%),
-    linear-gradient(180deg, rgb(234 229 220 / 0.07), rgb(234 229 220 / 0.025));
-  border: 1px solid rgb(234 229 220 / 0.12);
-  box-shadow: inset 0 1px 0 rgb(234 229 220 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.35), 0 12px 40px rgb(0 0 0 / 0.35);
-  backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: url(#liquid) blur(18px) saturate(150%);
+/* ---------- Header ---------- */
+/* No JS: the compact header shows a sideways-scrolling row of section links instead of the Menu button. */
+.nojs-links { display: none; }
+@media (max-width: 1023.98px) {
+  html:not(.js) .nojs-links { display: flex; }
+  html:not(.js) .menu-btn { display: none; }
 }
 
-/* Custom cursor (mouse + motion-OK only; Cursor.jsx adds the class). Text fields keep the text cursor. */
-header.glass { background-color: rgb(9 9 9 / 0.72); } /* readable even where the blur does not render (iOS) */
+/* Nav fades in at the catch (Hero.jsx sets --nav-o); anything in it with focus forces it visible. */
+.site-nav { opacity: var(--nav-o, 1); }
+.site-nav:focus-within { opacity: 1; }
 
-html.custom-cursor, html.custom-cursor * { cursor: none; }
-html.custom-cursor :is(input, textarea) { cursor: text; }
-.cursor-ring {
-  width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 9999px;
-  border: 1px solid rgb(234 229 220 / 0.5);
-  transition: width 0.25s, height 0.25s, margin 0.25s, background-color 0.25s, border-color 0.25s, scale 0.15s;
+/* ---------- Text roll and arrow shift (MOTION.md §12) ---------- */
+.roll { display: inline-flex; overflow: hidden; vertical-align: top; }
+.roll .lt { position: relative; display: inline-block; white-space: pre; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1); transition-delay: var(--d); }
+.roll .lt::after { content: attr(data-c); position: absolute; left: 0; top: 100%; }
+@media (hover: hover) {
+  a:hover > .roll .lt { transform: translateY(-100%); }
 }
-.cursor-ring.is-hot { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgb(196 71 74 / 0.12); border-color: rgb(196 71 74 / 0.65); }
-.cursor-ring.is-down { scale: 0.8; }
+a:focus-visible > .roll .lt { transform: translateY(-100%); }
 
-/* Odometer digit strips rest on their digit (--d set per strip in Odometer.jsx). */
-.odo-strip { transform: translateY(calc(var(--d) * -10%)); }
+.ab { position: relative; display: inline-block; width: 14px; height: 18px; overflow: hidden; vertical-align: -3px; }
+.ab i { position: absolute; left: 0; top: 0; font-style: normal; transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1); }
+.ab i + i { transform: translate(-110%, 110%); }
+@media (hover: hover) {
+  a:hover .ab i { transform: translate(110%, -110%); }
+  a:hover .ab i + i { transform: none; }
+}
+a:focus-visible .ab i { transform: translate(110%, -110%); }
+a:focus-visible .ab i + i { transform: none; }
 
+@media (prefers-reduced-motion: reduce) {
+  .roll .lt, .ab i { transition: none; }
+}
 
-/* Load-start states, only for visitors who allow motion and only while JS is expected (html.js).
-   Hero.jsx adds hero-live just before its entrance tweens. Reduced-motion and no-JS visitors never
-   match, so they get the final state. */
+/* ---------- Entrances: only for motion-OK visitors while JS is expected (html.js) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  html.js:not(.hero-live) .reveal { opacity: 0; }
-
-  .scroll-cue span span { animation: cue 2s linear infinite; }
-  .big-date { animation: rise 0.5s ease-out; }
-  @keyframes rise { from { opacity: 0; translate: 0 18%; } }
-  @keyframes cue { from { translate: -100% 0; } to { translate: 400% 0; } }
+  html.js.anim .rv-word { transform: translateY(115%) rotate(6deg); }
+  html.js.anim .rv-up { opacity: 0; transform: translateY(22px); }
+  html.js.anim .rv-rule { transform: scaleX(0); }
+  html.js.anim .chip-drop { opacity: 0; }
 }
+.rv-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.rv-word { display: inline-block; transform-origin: 0 100%; }
+.rv-rule { transform-origin: 0 50%; }
+html.js .played .rv-word, html.js .played .rv-up, html.js .played .rv-rule { transform: none; opacity: 1; }
+/* Section titles: 800 ms, 90 ms per word (MOTION.md §11). About runs its own timing (§3). */
+html.js .played .rv-word { transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--i, 0) * 90ms); }
+html.js .about-in .rv-word { transform: none; transition: transform 0.55s cubic-bezier(0.33, 1, 0.68, 1) calc(80ms + var(--i, 0) * 120ms); }
+html.js .played .rv-up { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 250ms), opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 250ms); }
+html.js .played .rv-rule { transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0ms); }
+
+/* Split-flap halves (MOTION.md §12). */
+.flap { position: relative; display: block; perspective: 220px; }
+.flap .half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: var(--color-ink); backface-visibility: hidden; }
+.flap .top { top: 0; border-radius: 6px 6px 0 0; transform-origin: 50% 100%; }
+.flap .bot { top: 50%; border-radius: 0 0 6px 6px; transform-origin: 50% 0; }
+.flap .g { position: absolute; inset-inline: 0; top: 0; height: 200%; display: grid; place-items: center; }
+.flap .bot .g { top: -100%; }
+
+/* Page-drop menu (MOTION.md §10). */
+.menu-panel { visibility: hidden; }
+html.menu-open .menu-panel, html.menu-closing .menu-panel { visibility: visible; }
+html.menu-open { overflow: hidden; }
+.menu-link { opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 14px)); }
+/* Once open, and for a focused link at any moment, every link and the email are fully shown (REVIEW-codex-2). */
+.menu-panel.settled .menu-link, .menu-link:focus-visible, .menu-link:focus-within { opacity: 1; transform: none; }
+
+/* ---------- Hero (MOTION.md §2) ---------- */
+.hero { --hs: 96px; --tag-size: 88px; --tag-r: 26px; touch-action: pan-y; }
+@media (max-width: 1023.98px), (pointer: coarse) { .hero { --hs: 30px; --tag-size: 56px; --tag-r: 17px; } }
+.hero-inner { transform: var(--hero-t, none); transform-origin: 50% 43%; }
+.hero-line { font-size: var(--hs); }
+.hero-tag-face { width: var(--tag-size); height: var(--tag-size); border-radius: var(--tag-r); font-size: calc(var(--tag-size) * 0.34); box-shadow: 0 10px 14px -5px rgb(31 22 18 / 0.45); }
+.hero-tag-static .hero-tag-face { --tag-size: 88px; }
+@media (max-width: 1023.98px) { .hero-tag-static .hero-tag-face { --tag-size: 56px; --tag-r: 17px; } }
+/* Static composition is the server-rendered state; the swing layers take over once the geometry passes. */
+.hero[data-mode="static"] .hero-layer { visibility: hidden; }
+.hero[data-mode="swing"] .hero-static { visibility: hidden; }
+.hero-a { clip-path: var(--clip-a); }
+.hero-a [data-line-a] { transform: translateY(var(--rise, 0)); }
+.hero-b { clip-path: var(--clip-b); }
+@media (max-width: 1023.98px), (pointer: coarse) { .hero-a, .hero-b { padding-top: 2%; } }
+/* The tag is a 76 px tap target on touch; the cord and the layers ignore touches. */
+/* The ring's centre (6 px down) sits on the cord's end at every angle: the offset rotates with the tag. */
+.hero-tag { transform: var(--tag) translateY(-6px); transform-origin: 50% 0; pointer-events: none; }
+/* A 76 px tap ring around tags smaller than that; clamped so a larger tag's box (88 px) doesn't shift the ring. */
+.hero-tag > span { pointer-events: auto; padding: max(0px, calc((76px - var(--tag-size)) / 2)); margin: min(0px, calc((var(--tag-size) - 76px) / 2)); }
+@media (pointer: fine) { .hero-tag > span { pointer-events: none; } }
+
+/* ---------- About (MOTION.md §3) ---------- */
+.about-hang { --cord: 80px; }
+@media (min-width: 768px) { .about-hang { --cord: 120px; } }
+@media (min-width: 1024px) { .about-hang { --cord: 152px; } }
+/* Server / no-JS / reduced motion: hanging straight on its cord. */
+.about-card { transform: translate(-50%, calc(var(--cord) - 7px)); box-shadow: 0 34px 44px -22px rgb(31 22 18 / 0.5); }
+.about-card > span:last-child { box-shadow: inherit; }
+.about-cord { display: none; }
+.about-armed .about-cord { display: block; }
+.about-armed .about-cord-static { display: none; }
+.about-mark { background: linear-gradient(var(--color-orange), var(--color-orange)) 0 100% / 100% 2px no-repeat; padding-bottom: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js.anim .about-mark { background-size: 0 2px; }
+}
+
+/* ---------- Experience timeline (MOTION.md §4) ---------- */
+/* Server / no-JS / reduced motion: line fully drawn, markers filled. */
+.tl-marker { background: var(--color-orange); }
+.tl-live .tl-tip { display: block; }
+.tl-live .tl-marker { background: transparent; border: 1.5px solid #6a5e55; transform: scale(0.8); transition: background-color 0.26s, border-color 0.26s, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tl-live .tl-marker.hit { background: var(--color-orange); border-color: var(--color-orange); transform: scale(1); }
+.tl-live .tl-marker::after { content: ""; position: absolute; inset: -1.5px; border: 1.5px solid var(--color-orange); opacity: 0; pointer-events: none; }
+.tl-live .tl-marker.hit::after { animation: tl-pulse 0.65s ease-out; }
+@keyframes tl-pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(2.8); opacity: 0; } }
+
+/* ---------- Projects (MOTION.md §5) ---------- */
+.proj-inline { display: none; }
+@media (max-width: 1023.98px), (pointer: coarse) {
+  .proj-inline { display: block; }
+  .proj-hang { display: none; }
+}
+
+/* ---------- Skills (MOTION.md §7) ---------- */
+.skills.pile { display: block; height: 230px; }
+.skills.pile li { position: absolute; left: 0; top: 0; box-shadow: 0 8px 12px -8px rgb(31 22 18 / 0.55); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Drop into place: from 60 px above its own slot, tilt −8° settling to exactly 0. */
+  html.js.anim .skills:not(.pile) .chip-drop { transform: translateY(-60px) rotate(-8deg); }
+  html.js.anim .skills.played:not(.pile) .chip-drop {
+    opacity: 1; transform: none;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 45ms), opacity 0.08s linear calc(var(--i) * 45ms);
+  }
+  /* Outranks the html.js.anim hiding rule above (0,3,1), so the settled pile is visible. */
+  html.js .skills.pile .chip-drop { opacity: 1; }
+  .skills li.hop { animation: chip-hop 0.3s ease-out; }
+}
+@keyframes chip-hop { 50% { translate: 0 -10px; } }
+
+/* ---------- Contact and footer (MOTION.md §6, §9) ---------- */
+.contact { border-radius: 0 0 var(--contact-r, 28px) var(--contact-r, 28px); box-shadow: 0 24px 40px -20px rgb(0 0 0 / 0.6); }
+@media (min-width: 768px) { .contact { border-radius: 0 0 var(--contact-r, 48px) var(--contact-r, 48px); box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6); } }
+
+/* ---------- Intro wall (MOTION.md §1): unlit face with a 14-layer solid extrusion ---------- */
+.intro-wall { text-shadow: 0.45px 1px 0 #130d0a, 0.90px 2px 0 #130d0a, 1.35px 3px 0 #130d0a, 1.80px 4px 0 #130d0a, 2.25px 5px 0 #130d0a, 2.70px 6px 0 #130d0a, 3.15px 7px 0 #130d0a, 3.60px 8px 0 #130d0a, 4.05px 9px 0 #130d0a, 4.50px 10px 0 #130d0a, 4.95px 11px 0 #130d0a, 5.40px 12px 0 #130d0a, 5.85px 13px 0 #130d0a, 6.30px 14px 0 #130d0a; }
+.intro-beam { clip-path: polygon(-69px -10px, 69px -10px, 112px 420px, -112px 420px); }
+[data-shrope] { height: 1px; }
+/* Question lines sit exactly 0.9 em apart (SPEC §3): the line box otherwise grows past line-height. */
+.hero [data-q] > span { height: 0.9em; }

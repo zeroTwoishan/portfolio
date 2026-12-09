@@ -1,0 +1,32 @@
+/* ---------- Footer: the chime wordmark (SPEC.md §5b, §5c; MOTION.md §16.6) ----------
+   Every chime length is in em of the letter size, so the whole chime scales with s = fontSize / 178.
+   Before JS (and as the server renders it) the size is fitted in CSS from the content width (cqi) and the
+   shipped font's need of 1057 px; the effect then refits from the measured advances. */
+.chime-box { container-type: inline-size; }
+.chime {
+  --cap: 58px;
+  font-size: min(var(--cap), calc(100cqi * 178 / 1057));
+  font-size: min(var(--cap), round(down, calc(100cqi * 178 / 1057), 1px));
+}
+@media (min-width: 1024px) { .chime { --cap: 200px; } }
+.ch-row {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: calc(8em / 178);
+  padding: calc(40em / 178) calc(14em / 178) 0;
+}
+.ch-row + .ch-row { margin-top: calc(30em / 178); }
+.ch-rod { position: absolute; inset-inline: 0; top: -1px; height: 2px; border-radius: 1px; background: currentColor; }
+.ch-l {
+  position: relative;
+  display: block;
+  height: 0.74em;
+  line-height: 0.74;
+  letter-spacing: 0;
+  text-wrap: nowrap;
+  transform-origin: 50% calc(-40em / 178); /* the hook on the rod */
+}
+.ch-l svg { position: absolute; left: 0; top: calc(-40em / 178); width: 100%; height: calc(50em / 178); overflow: visible; pointer-events: none; }
+.ch-l line { stroke: currentColor; stroke-width: max(1.2px, calc(1.5em / 178)); stroke-linecap: round; }
+.ch-l circle { fill: currentColor; r: max(1.6px, calc(3.2em / 178)); }

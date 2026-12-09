@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Effects round — live demos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;margin:0}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cap{margin:14px 0 0;font-size:14px;line-height:1.5;color:#B3A79E}.cap b{color:#F3F0EA}
+.roll{display:inline-flex;overflow:hidden;line-height:1.3;text-decoration:none;color:inherit}
+.lt{position:relative;display:inline-block;white-space:pre;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.lt i{position:absolute;left:0;top:100%;font-style:normal}
+.roll:hover .lt,.roll:focus-visible .lt{transform:translateY(-100%)}
+.arw{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;color:inherit;min-height:44px}
+.ab{position:relative;display:inline-block;width:14px;height:18px;overflow:hidden}
+.ab i{position:absolute;left:0;top:0;font-style:normal;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.ab i+i{transform:translate(-110%,110%)}
+.arw:hover .ab i,.arw:focus-visible .ab i{transform:translate(110%,-110%)}
+.arw:hover .ab i+i,.arw:focus-visible .ab i+i{transform:none}
+.half{position:absolute;left:0;width:40px;height:29px;overflow:hidden;background:#1F1612;color:#F3F0EA;backface-visibility:hidden}
+.top{top:0;border-radius:6px 6px 0 0}.bot{top:29px;border-radius:0 0 6px 6px}
+.g{display:block;height:58px;line-height:58px;text-align:center;font-family:Archivo,sans-serif;font-weight:900;font-size:40px}
+.bot .g{margin-top:-29px}
+@media (prefers-reduced-motion:reduce){.lt,.ab i{transition:none}}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #1F1612; color: #F3F0EA; font-family: Archivo, sans-serif">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px">
+    <div>
+      <p class="lab" style="margin-bottom: 12px; color: #B3A79E">Effects round · live demos · press Play on this board</p>
+      <h1 class="disp" style="font-size: 64px">Top 5 + small touches</h1>
+    </div>
+    <button type="button" class="btn" aria-pressed="{{reducePressed}}" onClick="{{toggleReduce}}" style="border-color: #E8693F; background: {{reduceBg}}; color: {{reduceFg}}">{{reduceLabel}}</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 48px">
+
+    <!-- 1 · Loader hands off to the pendulum -->
+    <figure style="margin: 0">
+      <div style="position: relative; width: 640px; height: 400px; background: #E8693F; color: #1F1612; overflow: hidden; border-radius: 6px">
+        <div style="position: absolute; inset: 0; transform-origin: 320px 172px; transform: translateY({{shakeY}}px) scale({{heroScale}})">
+        <div style="position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 11px; opacity: {{h1Nav}}">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #1F1612"></span><b>Ishan</b> Keshari</span>
+          <span style="display: flex; gap: 14px"><span>About</span><span>Experience</span><span>Projects</span><span>Skills</span></span>
+          <span style="background: #1F1612; color: #F3F0EA; border-radius: 999px; padding: 5px 10px; font-weight: 700">CV ↓</span>
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{h1ClipA}}">
+          <span style="display: block; overflow: hidden; padding: 4px 6px 2px 0"><span class="disp" style="display: block; font-size: 42px; color: #FFFFFF; white-space: nowrap; transform: translateY({{h1TextY}}%)">Ask Daniel.</span></span>
+        </div>
+        <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; clip-path: {{h1ClipB}}">
+          <p class="disp" style="font-size: 42px; text-align: center; white-space: pre-line">{{h1Q}}</p>
+        </div>
+        <svg aria-hidden="true" width="640" height="400" viewBox="0 0 640 400" style="position: absolute; z-index: 2; left: 0; top: 0; overflow: visible; pointer-events: none"><path d="{{h1Rope}}" fill="none" stroke="#1F1612" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <div aria-hidden="true" style="position: absolute; z-index: 2; left: 0; top: 0; width: 40px; height: 48px; transform-origin: 20px 0; transform: translate({{h1TX}}px, {{h1TY}}px) rotate({{h1Rot}}deg)">
+          <span style="position: absolute; left: 17px; top: -3px; width: 6px; height: 6px; border: 1.5px solid #1F1612; border-radius: 50%; box-sizing: border-box"></span>
+          <span style="position: absolute; left: 0; top: 2px; width: 40px; height: 40px; border-radius: 12px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 14px; box-shadow: 0 10px 14px -5px rgba(31,22,18,0.45)">IK</span>
+        </div>
+        <p class="lab" style="position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 9px; opacity: {{h1Nav}}">Full-stack developer · learning ML</p>
+        </div>
+        <sc-if value="{{introOn}}" hint-placeholder-val="{{false}}">
+          <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 5; background: #1F1612; overflow: hidden; opacity: {{introOp}}">
+            <sc-if value="{{introB}}" hint-placeholder-val="{{false}}">
+              <div style="position: absolute; inset: 0; transform-origin: 320px 172px; transform: scale({{wallScale}}) rotate({{introRot}}deg)">
+                <p class="disp" style="position: absolute; left: -200px; right: -200px; top: 50px; text-align: center; font-size: 150px; line-height: 0.86; color: #2A201B; white-space: pre-line; text-shadow: 0.45px 1px 0 #130D0A, 0.90px 2px 0 #130D0A, 1.35px 3px 0 #130D0A, 1.80px 4px 0 #130D0A, 2.25px 5px 0 #130D0A, 2.70px 6px 0 #130D0A, 3.15px 7px 0 #130D0A, 3.60px 8px 0 #130D0A, 4.05px 9px 0 #130D0A, 4.50px 10px 0 #130D0A, 4.95px 11px 0 #130D0A, 5.40px 12px 0 #130D0A, 5.85px 13px 0 #130D0A, 6.30px 14px 0 #130D0A">{{wallName}}</p>
+                <div style="position: absolute; inset: 0; clip-path: {{beamPoly}}; opacity: {{beamOn}}">
+                  <div style="position: absolute; inset: 0; background: rgba(243,240,234,0.06)"></div>
+                  <p class="disp" style="position: absolute; left: -200px; right: -200px; top: 50px; text-align: center; font-size: 150px; line-height: 0.86; color: #5E4E44; white-space: pre-line; text-shadow: {{litShadow}}">{{wallName}}</p>
+                  <span style="position: absolute; left: {{shRopeX}}px; top: 0; width: 2px; height: {{shRopeH}}px; background: rgba(19,13,10,0.7)"></span>
+                  <span style="position: absolute; left: {{shX}}px; top: {{shY}}px; width: 74px; height: 74px; border-radius: 21px; background: rgba(19,13,10,0.78); transform-origin: 37px -46px; transform: rotate({{iSway}}deg)"></span>
+                </div>
+              </div>
+            </sc-if>
+            <svg width="640" height="400" viewBox="0 0 640 400" style="position: absolute; inset: 0; opacity: {{streakOp}}"><sc-for list="{{streaks}}" as="k" hint-placeholder-count="0"><line x1="{{k.x1}}" y1="{{k.y1}}" x2="{{k.x2}}" y2="{{k.y2}}" stroke="#F3F0EA" stroke-width="{{k.w}}" stroke-linecap="round" opacity="{{k.o}}"></line></sc-for></svg>
+            <div style="position: absolute; inset: 0; transform-origin: 320px 172px; transform: scale({{introScale}}) rotate({{introRot}}deg)">
+              <span style="position: absolute; left: 319px; top: 0; width: 1.5px; height: {{iRope}}px; background: #B3A79E"></span>
+              <div style="position: absolute; left: 288px; top: {{iTagY}}px; width: 64px; height: 64px; transform-origin: 32px -40px; transform: rotate({{iSway}}deg)">
+                <span style="position: absolute; left: 28px; top: -6px; width: 8px; height: 8px; border: 1.5px solid #B3A79E; border-radius: 50%; box-sizing: border-box"></span>
+                <span style="position: absolute; left: 0; top: 0; width: 64px; height: 64px; border-radius: 18px; background: #E8693F"></span>
+                <span class="disp" style="position: absolute; left: 0; right: 0; top: 13px; text-align: center; font-size: 30px; color: #1F1612; letter-spacing: -0.04em">IK</span>
+              </div>
+              <div style="position: absolute; left: 0; right: 0; top: 214px; display: flex; justify-content: center; gap: 0; opacity: {{nameOp}}; transform-origin: 320px -42px; transform: scale({{nameScale}})">
+                <sc-for list="{{nameLetters}}" as="n" hint-placeholder-count="13"><span style="display: inline-block; overflow: hidden; height: 26px; padding-top: 3px; box-sizing: border-box"><span style="display: block; font-family: Archivo, sans-serif; font-size: 22px; font-weight: {{n.w}}; line-height: 20px; color: #F3F0EA; white-space: pre; transform: translateY({{n.y}}%)">{{n.c}}</span></span></sc-for>
+              </div>
+              <p style="position: absolute; left: 0; right: 0; top: 248px; margin: 0; text-align: center; font-family: Archivo, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B3A79E; opacity: {{subOp}}">Full-stack developer · learning ML</p>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 14px; align-items: center">
+        <button type="button" class="btn" onClick="{{h1Replay}}" style="background: #E8693F; color: #1F1612; border-color: #E8693F">Replay ▶</button>
+        <button type="button" class="btn" aria-pressed="{{varAPressed}}" onClick="{{pickA}}">{{varALabel}}</button>
+        <button type="button" class="btn" aria-pressed="{{varBPressed}}" onClick="{{pickB}}">{{varBLabel}}</button>
+        <button type="button" class="btn" aria-pressed="{{varCPressed}}" onClick="{{pickC}}">{{varCLabel}}</button>
+        <span style="font-size: 13px; color: #B3A79E">{{h1Status}}</span>
+      </div>
+      <figcaption class="cap"><b>1 · Intro, zoom, then the pendulum.</b> Every full page load, refreshes included. The orange tag lowers into a dark room where fine dust drifts (specks near the tag catch more light), the name rolls in, the tag lifts slightly (wind-up), then the camera rolls 3.5° and accelerates ×60 into the tag. The name flies past faster (closer to the lens) and the same dust specks stretch into streaks. No glows or gradients. <b>Intro B</b> adds a hard-edged spotlight from above: it snaps on first, the dust is only visible inside it, and the huge ISHAN KESHARI on the back wall is only readable where the beam hits it. The tag casts a hard shadow on the wall wherever the beam lights it. <b>Intro C</b> adds a slow follow-spot pan: an upright beam glides from the left edge to the tag (1.25 s, easing in and out, no bounce) while the hard shadows of the letters and the tag shift with the light; the tag lowers in as it arrives (+0.6 s). The wall letters are solid objects (14 px extruded depth); in the beam their faces light up and they cast a hard shadow down the wall. The wall is farther from the lens, so it zooms slower than the tag. The small name and label use the page's own type: the nav wordmark (Ishan bold, Keshari regular) and the hero's foot label, so the intro hands over to the same text you land on. Inside the orange, the zoom keeps going as the hero eases from 109% to 100%, so it reads as one camera move. Reduced motion skips it. Then: The IK tag is let go up and to the right, falls straight down while its rope hangs slack, and is caught at about 20°. The catch turns the fall into the swing on its own (real physics, no hand-made curve). The white headline rises at the catch, the page takes a tiny 3 px jolt from the weight, and the nav fades in. The question only changes while the cord is fully past it.</figcaption>
+    </figure>
+
+    <!-- 2 · Skills fall into a pile -->
+    <figure style="margin: 0">
+      <div onMouseMove="{{skMove}}" onMouseLeave="{{skLeave}}" style="position: relative; width: 640px; height: 400px; background: #F3F0EA; color: #1F1612; overflow: hidden; border-radius: 6px">
+        <h2 class="disp" style="position: absolute; left: 28px; top: 28px; font-size: 64px; color: #E4DDD5">Skills</h2>
+        <ul aria-label="Technologies" style="list-style: none; margin: 0; padding: 0; position: absolute; inset: 0">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="24">
+            <li style="position: absolute; left: 0; top: 0; width: {{c.w}}px; height: 34px; box-sizing: border-box; display: grid; place-items: center; border-radius: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; background: {{c.bg}}; color: {{c.fg}}; transform: translate({{c.x}}px, {{c.y}}px) rotate({{c.r}}deg); box-shadow: 0 6px 10px -6px rgba(31,22,18,0.5)">{{c.label}}</li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 14px; align-items: center">
+        <button type="button" class="btn" onClick="{{skReplay}}" style="background: #E8693F; color: #1F1612; border-color: #E8693F">Drop again ▶</button>
+        <span style="font-size: 13px; color: #B3A79E">Swipe through the pile with your cursor.</span>
+      </div>
+      <figcaption class="cap"><b>2 · Skills fall into a pile.</b> 24 chips drop in one after another under gravity, collide and stack. Moving the cursor through them shoves them in your direction. It is still a real <code>&lt;ul&gt;</code>; reduced motion shows the plain wrapped list.</figcaption>
+    </figure>
+
+    <!-- 3 · Section edges sag like rope -->
+    <figure style="margin: 0">
+      <div onScroll="{{s3Scroll}}" onMouseEnter="{{s3Grab}}" ref="{{s3Ref}}" style="position: relative; width: 640px; height: 420px; overflow-y: auto; border-radius: 6px; background: #F3F0EA">
+        <div style="position: relative; height: 1620px">
+          <div style="height: 300px; background: #E8693F; display: flex; align-items: center; justify-content: center"><p class="disp" style="font-size: 44px; color: #FFFFFF">Ask Daniel.</p></div>
+          <div style="height: 360px; background: #F3F0EA; padding: 72px 32px; box-sizing: border-box"><p class="disp" style="font-size: 44px; color: #1F1612">Meet<br>Ishan.</p></div>
+          <div style="height: 360px; background: #1F1612; padding: 72px 32px; box-sizing: border-box"><p class="disp" style="font-size: 44px; color: #F3F0EA">Experience</p></div>
+          <div style="height: 300px; background: #F3F0EA; padding: 72px 32px; box-sizing: border-box"><p class="disp" style="font-size: 44px; color: #1F1612">Projects</p></div>
+          <div style="height: 300px; background: #E8693F; padding: 72px 32px; box-sizing: border-box"><p class="disp" style="font-size: 44px; color: #1F1612">Education</p></div>
+          <sc-for list="{{edges}}" as="e" hint-placeholder-count="4">
+            <svg aria-hidden="true" width="640" height="120" viewBox="0 0 640 120" style="position: absolute; left: 0; top: {{e.top}}px; pointer-events: none"><path d="{{e.up}}" fill="{{e.c1}}"></path><path d="{{e.down}}" fill="{{e.c2}}"></path></svg>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 14px; align-items: center">
+        <button type="button" class="btn" onClick="{{s3Play}}" style="background: #E8693F; color: #1F1612; border-color: #E8693F">Play demo ▶</button>
+        <span style="font-size: 13px; color: #B3A79E; font-variant-numeric: tabular-nums">bend {{s3Sag}} px · scroll fast inside the panel</span>
+      </div>
+      <figcaption class="cap"><b>3 · Section edges sag like rope.</b> Each colour border bends with scroll speed (scrolling down bows it down, up bows it up), max 42 px, then wobbles flat on a loose spring. At rest every edge is perfectly straight.</figcaption>
+    </figure>
+
+    <!-- 4 · Footer revealed from underneath -->
+    <figure style="margin: 0">
+      <div onScroll="{{s4Scroll}}" ref="{{s4Ref}}" style="position: relative; width: 640px; height: 420px; overflow-y: auto; isolation: isolate; border-radius: 6px; background: #E8693F">
+        <div style="position: relative; z-index: 1">
+          <div style="height: 380px; background: #F3F0EA; color: #1F1612; padding: 56px 32px; box-sizing: border-box">
+            <p class="disp" style="font-size: 44px; margin-bottom: 28px">Credentials</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.7">Qualified JEE Advanced · Smart India Hackathon 2026<br>LeetCode 348 solved · GitHub 434 contributions</p>
+            <p class="lab" style="margin-top: 40px; color: #6A5E55">Scroll inside this panel ↓</p>
+          </div>
+          <div style="height: 400px; background: #1F1612; color: #F3F0EA; padding: 56px 32px; box-sizing: border-box; border-radius: 0 0 {{s4Rad}}px {{s4Rad}}px; box-shadow: 0 28px 40px -20px rgba(0,0,0,0.55)">
+            <p class="disp" style="font-size: 44px; margin-bottom: 28px">Let's talk.</p>
+            <p style="margin: 0 0 16px; font-size: 14px; color: #B3A79E">Jalandhar, India</p>
+            <span style="display: inline-flex; height: 44px; align-items: center; padding: 0 20px; border-radius: 999px; background: #E8693F; color: #1F1612; font-size: 14px; font-weight: 800">Send message</span>
+          </div>
+        </div>
+        <footer style="position: sticky; bottom: 0; z-index: 0; height: 300px; background: #E8693F; color: #1F1612; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+          <div style="transform: translateY({{s4Y}}px) scale({{s4S}}); transform-origin: 0 100%"><p class="disp" style="font-size: 88px">Ishan<br>Keshari</p></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; font-weight: 700"><a href="mailto:ivankaishan09092007@gmail.com" style="color: inherit">Email</a><a href="https://github.com/zeroTwoishan" style="color: inherit">GitHub</a><a href="https://www.linkedin.com/in/ishan-keshari-410266398/" style="color: inherit">LinkedIn</a><span style="margin-left: auto; font-weight: 500">© 2026</span></div>
+        </footer>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 14px; align-items: center">
+        <button type="button" class="btn" onClick="{{s4Play}}" style="background: #E8693F; color: #1F1612; border-color: #E8693F">Play demo ▶</button>
+        <button type="button" class="btn" onClick="{{s4Top}}">Back to top ↑</button>
+      </div>
+      <figcaption class="cap"><b>4 · Footer revealed from underneath.</b> The footer sits still under the page (<code>position: sticky; bottom: 0</code>, no JS needed). Contact lifts away with rounded bottom corners and a shadow; the wordmark rises 40 px into place as it is uncovered.</figcaption>
+    </figure>
+
+    <!-- 5 · Page-drop menu on mobile -->
+    <figure style="margin: 0">
+      <div style="position: relative; width: 640px; height: 640px; border: 1.5px solid #3A2E27; box-sizing: border-box; border-radius: 6px">
+        <div style="position: absolute; left: 40px; top: 18px; width: 300px; height: 600px; border-radius: 36px; overflow: hidden; background: #1F1612; box-shadow: 0 0 0 6px #3A2E27">
+          <nav aria-label="Demo menu" style="position: absolute; left: 28px; top: 64px; display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{menuLinks}}" as="m" hint-placeholder-count="6"><a href="{{m.href}}" class="disp" style="font-size: 30px; color: #F3F0EA; text-decoration: none; opacity: {{m.o}}; transform: translateY({{m.y}}px)">{{m.t}}</a></sc-for>
+            <p style="margin: 14px 0 0; font-size: 12px; color: #B3A79E; opacity: {{menuEmailO}}">ivankaishan09092007@gmail.com</p>
+          </nav>
+          <span aria-hidden="true" style="position: absolute; left: 34px; top: 0; width: 1.5px; height: {{cordL}}px; background: #B3A79E"></span>
+          <span aria-hidden="true" style="position: absolute; left: 265px; top: 0; width: 1.5px; height: {{cordR}}px; background: #B3A79E"></span>
+          <div style="position: absolute; left: 0; top: 0; width: 300px; height: 600px; background: #E8693F; color: #1F1612; border-radius: {{pgRad}}px; transform: translateY({{pgY}}px) rotate({{pgR}}deg); transform-origin: 50% 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.35)">
+            <span aria-hidden="true" style="position: absolute; left: 30px; top: 3px; width: 9px; height: 9px; border: 1.5px solid #1F1612; border-radius: 50%; box-sizing: border-box"></span>
+            <span aria-hidden="true" style="position: absolute; left: 261px; top: 3px; width: 9px; height: 9px; border: 1.5px solid #1F1612; border-radius: 50%; box-sizing: border-box"></span>
+            <div style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; font-size: 13px">
+              <span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 16px; border-radius: 5px; background: #1F1612"></span><b>Ishan</b> Keshari</span>
+            </div>
+            <p class="disp" style="position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 32px; color: #FFFFFF">Ask Daniel.</p>
+            <span aria-hidden="true" style="position: absolute; left: 230px; top: 0; width: 1.5px; height: 330px; background: #1F1612"></span>
+            <span aria-hidden="true" style="position: absolute; left: 213px; top: 328px; width: 36px; height: 36px; border-radius: 11px; background: #1F1612; color: #E8693F; display: grid; place-items: center; font-weight: 900; font-size: 12px">IK</span>
+            <p class="lab" style="position: absolute; left: 20px; bottom: 24px; font-size: 10px">Full-stack developer<br>Learning ML</p>
+          </div>
+          <button type="button" aria-expanded="{{menuExp}}" onClick="{{menuToggle}}" style="position: absolute; z-index: 5; right: 12px; top: 10px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{menuBtnBd}}; background: {{menuBtnBg}}; color: {{menuBtnFg}}; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{menuLabel}}</button>
+        </div>
+        <div style="position: absolute; left: 380px; top: 40px; right: 28px; font-size: 14px; line-height: 1.55; color: #E4DDD5">
+          <p class="lab" style="margin-bottom: 14px; color: #B3A79E">Try it</p>
+          <p style="margin: 0 0 12px">Tap <b>Menu</b> on the phone. The page drops 480 px (height − 120) on two cords and sways; the ink menu behind it slides in link by link. The Menu / Close button stays fixed at the top right, outside the page, so it never becomes inert.</p>
+          <p style="margin: 0 0 12px">Tap <b>Close</b> and the page springs back up.</p>
+          <p style="margin: 0; color: #B3A79E">Real build: links behind the page are <code>inert</code> while closed, focus moves into the menu when it opens, Esc closes it.</p>
+        </div>
+      </div>
+      <figcaption class="cap"><b>5 · Page-drop menu on mobile.</b> Spring: stiffness 170, damping ratio 0.32 (one overshoot, two small bounces, ~0.9 s). The page tilts up to ~3° on the way down and swings out. Reduced motion: the page moves without bounce or tilt.</figcaption>
+    </figure>
+
+    <!-- 6 · Small touches -->
+    <figure style="margin: 0">
+      <div style="position: relative; width: 640px; height: 640px; background: #F3F0EA; color: #1F1612; border-radius: 6px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+        <div>
+          <p class="lab" style="margin-bottom: 8px; color: #6A5E55">Text roll · hover or Tab</p>
+          <div style="height: 64px; border-radius: 6px; background: #E8693F; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 15px; font-weight: 600">
+            <nav aria-label="Demo nav" style="display: flex; gap: 20px">
+              <sc-for list="{{rollLinks}}" as="l" hint-placeholder-count="5"><a href="{{l.href}}" class="roll" aria-label="{{l.t}}"><sc-for list="{{l.letters}}" as="ch" hint-placeholder-count="6"><span aria-hidden="true" class="lt" style="transition-delay: {{ch.d}}ms">{{ch.c}}<i>{{ch.c}}</i></span></sc-for></a></sc-for>
+            </nav>
+            <a href="#cv" class="roll" aria-label="CV" style="background: #1F1612; color: #F3F0EA; border-radius: 999px; padding: 10px 16px; font-weight: 700"><span aria-hidden="true" class="lt">CV ↓<i>CV ↓</i></span></a>
+          </div>
+        </div>
+        <div>
+          <p class="lab" style="margin-bottom: 8px; color: #6A5E55">Arrow shift · hover or Tab</p>
+          <div style="display: flex; gap: 28px; font-size: 15px">
+            <a href="https://darkroom-ishan.vercel.app" class="arw">Live demo<span class="ab" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+            <a href="https://github.com/zeroTwoishan/image-processing-service" class="arw">Repository<span class="ab" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+          </div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><p class="lab" style="color: #6A5E55">Split-flap · from stats.json</p><button type="button" onClick="{{sfReplay}}" style="height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #1F1612; background: transparent; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">Replay ↻</button></div>
+          <div style="display: flex; gap: 32px">
+            <sc-for list="{{flaps}}" as="n" hint-placeholder-count="3">
+              <div aria-label="{{n.aria}}">
+                <div style="display: flex; gap: 4px">
+                  <sc-for list="{{n.digits}}" as="d" hint-placeholder-count="3">
+                    <span aria-hidden="true" style="position: relative; display: inline-block; width: 40px; height: 58px; perspective: 220px">
+                      <span class="half top"><span class="g">{{d.next}}</span></span>
+                      <span class="half bot"><span class="g">{{d.cur}}</span></span>
+                      <span class="half top" style="transform-origin: 50% 100%; transform: rotateX({{d.ft}}deg)"><span class="g">{{d.cur}}</span></span>
+                      <span class="half bot" style="transform-origin: 50% 0; transform: rotateX({{d.fb}}deg)"><span class="g">{{d.next}}</span></span>
+                      <span style="position: absolute; left: 0; right: 0; top: 28.5px; height: 1px; background: #3A2E27"></span>
+                    </span>
+                  </sc-for>
+                </div>
+                <p style="margin: 8px 0 0; font-size: 12px; color: #6A5E55">{{n.label}}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div onMouseMove="{{mgMove}}" onMouseLeave="{{mgLeave}}" style="position: relative; height: 180px; border-radius: 6px; background: #1F1612; color: #F3F0EA; overflow: hidden">
+          <p class="lab" style="position: absolute; left: 24px; top: 20px; color: #B3A79E">Magnetic button + feedback · move near it, then press</p>
+          <button type="button" onClick="{{mgSend}}" style="position: absolute; left: 40px; top: 86px; width: 180px; height: 52px; border-radius: 999px; border: 0; background: #E8693F; color: #1F1612; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; transform: translate({{mgX}}px, {{mgY}}px)"><span style="display: inline-block; transform: translate({{mgLX}}px, {{mgLY}}px)">{{mgLabel}}</span></button>
+          <div aria-hidden="true" style="position: absolute; left: 300px; top: 0; width: 40px; height: 160px; transform-origin: 50% 0; transform: rotate({{mgTag}}deg)">
+            <span style="position: absolute; left: 19px; top: 0; width: 1.5px; height: 100px; background: #B3A79E"></span>
+            <span style="position: absolute; left: 0; top: 100px; width: 40px; height: 40px; border-radius: 12px; background: #E8693F; color: #1F1612; display: grid; place-items: center; font-weight: 900; font-size: 13px">IK</span>
+          </div>
+          <p role="status" style="position: absolute; left: 380px; top: 100px; margin: 0; font-size: 13px; color: #B3A79E; max-width: 220px">{{mgStatus}}</p>
+        </div>
+      </div>
+      <figcaption class="cap"><b>Small touches.</b> Text roll: letters roll up 18 ms apart. Arrow shift: the arrow exits top-right, a copy enters bottom-left. Split-flap: each digit flips through a few values (70 ms a flip) and lands on the live number. Magnet: the button drifts up to 16 px toward the cursor inside 140 px; sending shows dots, then the tag swings.</figcaption>
+    </figure>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { now: 0, reduce: false, menuOpen: false, mg: 'idle', introVar: 'C' };
+    this.h1 = null; this.sk = []; this.skT0 = 0; this.cur = null;
+    this.s3 = { sag: 0, v: 0, vel: 0, last: 0, lastT: 0, auto: null, sc: null };
+    this.s4 = { p: 0, sc: null, auto: null };
+    this.m5 = { y: 0, vy: 0, r: 0, vr: 0 };
+    this.sf = null; this.mg = { x: 0, y: 0, tx: 0, ty: 0, t: 0, t2: 0 };
+  }
+  componentDidMount() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ reduce: true });
+    const n = performance.now();
+    this.startIntro(n + 400); this.dropSkills(n + 900); this.startFlap(n + 700);
+    let last = n;
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      this.step(dt, now);
+      this.setState({ now });
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+
+  startIntro(t0, v) {
+    const dust = []; for (let i = 0; i < 64; i++) { const a = Math.random() * Math.PI * 2; dust.push({ ux: Math.cos(a), uy: Math.sin(a), r: 24 + Math.pow(Math.random(), 0.8) * 370, d: 0.7 + Math.random() * 0.9, ph: Math.random() * 6.28, sp: 0.25 + Math.random() * 0.5, delay: Math.random() * 500 }); }
+    const V = v || this.state.introVar || 'B', B = V !== 'A', C = V === 'C', D = C ? 600 : 0;
+    this.intro = { t0, y: -150, vy: 0, dust, B, D, tagStart: C ? 850 : 0, C }; this.settleT = t0 + 1800 + D; this.startLoader(t0 + 1850 + D);
+  }
+  startLoader(t0) {
+    const PX = 320, PY = -320, L = 600, th = 20 * Math.PI / 180;
+    const x = PX + L * Math.sin(th), y = -90, n = 24;
+    const rope = []; for (let i = 0; i <= n; i++) { const q = i / n; rope.push({ x: PX + (x - PX) * q, y: PY + (y - PY) * q, px: PX + (x - PX) * q, py: PY + (y - PY) * q }); }
+    this.h1 = { t0, x, y, vx: 0, vy: 0, rope, taut: null, q: 0, inZone: true, tl: -1 };
+    for (let i = 0; i < 90; i++) this.stepRope1(1 / 60);
+  }
+  stepRope1(dt) {
+    const H = this.h1, pts = H.rope, n = pts.length - 1, seg = 600 / n, g = 2225, h = dt / 2;
+    for (let s2 = 0; s2 < 2; s2++) {
+      for (let i = 1; i < n; i++) { const p = pts[i], vx = (p.x - p.px) * 0.985, vy = (p.y - p.py) * 0.985; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + g * h * h; }
+      for (let it = 0; it < 24; it++) {
+        pts[0].x = 320; pts[0].y = -320; pts[n].x = H.x; pts[n].y = H.y;
+        for (let i = 0; i < n; i++) {
+          const A = pts[i], B = pts[i + 1], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1e-4;
+          if (d <= seg) continue;
+          const f = (d - seg) / d / 2;
+          if (i > 0) { A.x += dx * f; A.y += dy * f; }
+          if (i + 1 < n) { B.x -= dx * f; B.y -= dy * f; }
+        }
+      }
+      pts[0].x = 320; pts[0].y = -320; pts[n].x = H.x; pts[n].y = H.y;
+    }
+  }
+  dropSkills(t0) {
+    const L = ['C++', 'JavaScript', 'Python', 'C', 'Java (basics)', 'React', 'Vite', 'Tailwind CSS', 'React Router', 'Chakra UI', 'Node.js', 'Express', 'REST APIs', 'JWT', 'MongoDB', 'Git', 'GitHub Actions', 'Docker', 'Linux', 'Vercel', 'Chrome Extensions', 'NumPy', 'pandas', 'Learning ML'];
+    this.skT0 = t0;
+    this.sk = L.map((label, i) => {
+      const w = Math.round(label.length * 7.6 + 28);
+      const slot = ((i * 7) % 6) / 6; return { label, w, h: 34, x: 16 + slot * (600 - w) + Math.random() * 40, y: -50 - i * 34, vx: Math.random() * 80 - 40, vy: 0, tilt: Math.random() * 6 - 3, orange: label === 'Learning ML' };
+    });
+  }
+  startFlap(t0) {
+    const nums = [['348', 'LeetCode solved'], ['434', 'GitHub contributions'], ['89', 'PRs merged']];
+    this.sf = { t0, nums: nums.map(([v, label], k) => ({ v, label, seqs: v.split('').map((dg, i) => {
+      const n = 6 + k * 2 + i * 2; const s = [];
+      for (let j = 0; j < n - 1; j++) s.push(String(Math.floor(Math.random() * 10)));
+      s.push(dg); return s;
+    }) })) };
+  }
+
+  step(dt, now) {
+    const R = this.state.reduce;
+    // 1 loader
+    const H = this.h1;
+    if (H && now >= H.t0 && !R) {
+      const tl = (now - H.t0) / 1000, n = 8, h = dt / n, L = 600;
+      for (let i = 0; i < n; i++) {
+        let ax = 0, ay = 2225;
+        const dx = H.x - 320, dy = H.y + 320, d = Math.hypot(dx, dy);
+        if (d > L) { const ux = dx / d, uy = dy / d, vr = H.vx * ux + H.vy * uy, f = -900 * (d - L) - 15 * vr; ax += f * ux; ay += f * uy; }
+        H.vx += ax * h; H.vy += ay * h; H.x += H.vx * h; H.y += H.vy * h;
+      }
+      if (H.taut == null && Math.hypot(H.x - 320, H.y + 320) > L) H.taut = tl;
+      const phi = Math.atan2(H.x - 320, H.y + 320) * 180 / Math.PI, zone = phi > 20;
+      if (H.taut != null && zone && !H.inZone) H.q = (H.q + 1) % 2;
+      H.inZone = zone; H.phi = phi; H.tl = tl;
+      this.stepRope1(dt);
+    }
+    const I = this.intro;
+    if (I && now >= I.t0) {
+      const n = 2, h = dt / n;
+      const tt = now - I.t0;
+      if (tt >= I.tagStart) for (let i = 0; i < n; i++) { const tgt = tt > 920 + I.D && tt < 1120 + I.D ? 108 : 118; const a = 230 * (tgt - I.y) - 2 * 0.5 * 15.2 * I.vy; I.vy += a * h; I.y += I.vy * h; }
+      if (tt > 1900 + I.D) this.intro = null;
+    }
+    // 2 skills
+    if (now >= this.skT0 && !R) {
+      const n = 3, h = dt / n, F = 400 - 14 - 34;
+      for (let s = 0; s < n; s++) {
+        for (const c of this.sk) {
+          c.vy += 1900 * h; c.x += c.vx * h; c.y += c.vy * h; c.vx *= 0.995;
+          if (c.x < 10) { c.x = 10; c.vx *= -0.3; }
+          if (c.x + c.w > 630) { c.x = 630 - c.w; c.vx *= -0.3; }
+          if (c.y > F) { c.y = F; if (c.vy > 0) c.vy *= c.vy > 120 ? -0.22 : 0; c.vx *= 0.86; }
+        }
+        for (let it = 0; it < 4; it++) {
+          for (let i = 0; i < this.sk.length; i++) for (let j = i + 1; j < this.sk.length; j++) {
+            const a = this.sk[i], b = this.sk[j];
+            const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+            if (ox <= 0 || oy <= 0) continue;
+            if (oy < ox) {
+              const up = a.y < b.y ? a : b, dn = up === a ? b : a;
+              const dnFloor = dn.y >= F - 0.5;
+              up.y -= dnFloor ? oy : oy / 2; if (!dnFloor) dn.y += oy / 2;
+              if (up.vy > dn.vy) { const m = (up.vy + dn.vy) / 2; up.vy = Math.min(m, 0) * 0.2; dn.vy = m; }
+              up.vx += (dn.vx - up.vx) * 0.15;
+              if (ox < up.w * 0.5) up.vx += (up.x + up.w / 2 < dn.x + dn.w / 2 ? -1 : 1) * 40;
+            } else {
+              const l = a.x < b.x ? a : b, r = l === a ? b : a;
+              l.x -= ox / 2; r.x += ox / 2;
+              if (l.vx > r.vx) { const m = (l.vx + r.vx) / 2; l.vx = m * 0.5; r.vx = m * 0.5; }
+            }
+          }
+          for (const c of this.sk) { if (c.y > F) c.y = F; if (c.x < 10) c.x = 10; if (c.x + c.w > 630) c.x = 630 - c.w; }
+        }
+      }
+    }
+    // 3 sag
+    const S = this.s3;
+    if (S.auto && S.sc) {
+      const t = now - S.auto.start, K = S.auto.keys; let top = K[K.length - 1][1];
+      for (let i = 0; i < K.length - 1; i++) if (t >= K[i][0] && t < K[i + 1][0]) { const q = (t - K[i][0]) / (K[i + 1][0] - K[i][0]), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; top = K[i][1] + (K[i + 1][1] - K[i][1]) * e; }
+      if (t < 0) top = K[0][1];
+      S.sc.scrollTop = top; if (t > K[K.length - 1][0]) S.auto = null;
+    }
+    S.vel *= Math.pow(0.02, dt);
+    const tg = R ? 0 : Math.max(-42, Math.min(42, S.vel * 0.022));
+    const a3 = 220 * (tg - S.sag) - 2 * 0.28 * 14.8 * S.v; S.v += a3 * dt; S.sag += S.v * dt; if (R) { S.sag = 0; S.v = 0; }
+    // 4 footer auto scroll
+    const F4 = this.s4;
+    if (F4.auto && F4.sc) {
+      const q = Math.min(1, Math.max(0, (now - F4.auto.start) / F4.auto.dur)), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+      F4.sc.scrollTop = F4.auto.from + (F4.auto.to - F4.auto.from) * e; if (q >= 1) F4.auto = null;
+    }
+    // 5 menu
+    const M = this.m5, target = this.state.menuOpen ? 480 : 0;
+    if (R) { M.y = target; M.r = 0; M.vy = 0; M.vr = 0; }
+    else for (let i = 0; i < 2; i++) {
+      const h = dt / 2, ay = 170 * (target - M.y) - 2 * 0.32 * 13 * M.vy;
+      M.vy += ay * h; M.y += M.vy * h;
+      const ar = -260 * M.r - 2 * 0.25 * 16.1 * M.vr - ay * 0.0025;
+      M.vr += ar * h; M.r += M.vr * h;
+    }
+    // 6 magnet + send
+    const G = this.mg;
+    G.x += (G.tx - G.x) * 0.18; G.y += (G.ty - G.y) * 0.18;
+    if (this.state.mg === 'sending' && now - G.t > 900) { G.t2 = now; this.setState({ mg: 'sent' }); }
+  }
+
+  renderVals() {
+    const now = this.state.now || 0, R = this.state.reduce;
+    const cl = (x) => Math.max(0, Math.min(1, x)), out = (x) => 1 - Math.pow(1 - x, 3);
+    const local = (e, w) => { const r = e.currentTarget.getBoundingClientRect(), s = r.width / w; return [(e.clientX - r.left) / s, (e.clientY - r.top) / s]; };
+
+    // 1
+    const H = this.h1 || {}, tl = H.tl ?? -1;
+    const restX = 320 + 600 * Math.sin(22 * Math.PI / 180), restY = -320 + 600 * Math.cos(22 * Math.PI / 180);
+    const tx = R ? restX : H.x ?? restX, ty = R ? restY : H.y ?? -200;
+    const phi = R ? 22 : Math.atan2(tx - 320, ty + 320) * 180 / Math.PI;
+    const k = Math.tan(phi * Math.PI / 180), x0 = (320 + 320 * k).toFixed(1), x1 = (320 + 720 * k).toFixed(1);
+    const qt = R ? 1 : H.taut != null ? out(cl((tl - H.taut) / 0.5)) : 0;
+    let rope = 'M320 -320 L' + tx.toFixed(1) + ' ' + ty.toFixed(1);
+    if (!R && H.rope) { const P = H.rope; rope = 'M' + P[0].x.toFixed(1) + ' ' + P[0].y.toFixed(1); for (let i = 1; i < P.length - 1; i++) rope += ' Q' + P[i].x.toFixed(1) + ' ' + P[i].y.toFixed(1) + ' ' + ((P[i].x + P[i + 1].x) / 2).toFixed(1) + ' ' + ((P[i].y + P[i + 1].y) / 2).toFixed(1); rope += ' L' + tx.toFixed(1) + ' ' + ty.toFixed(1); }
+    let tagRot = phi;
+    if (!R && H.rope) { const P = H.rope, a = P[P.length - 2]; tagRot = Math.atan2(tx - a.x, ty - a.y) * 180 / Math.PI; }
+    const h1Status = R ? 'Reduced motion: no loader, held pose' : this.intro ? 'Intro: tag lowers, name rolls in, zoom into the tag…' : H.taut == null ? 'Dropped · rope slack…' : tl - H.taut < 1 ? 'Caught · bungee bounce' : 'Swinging · question swaps only while hidden';
+
+    const I = this.intro, it = I ? now - I.t0 : 9999;
+    const D = I ? I.D : 0;
+    const zf = (tt) => Math.pow(60, Math.pow(cl((tt - 1100 - D) / 700), 2.2));
+    const zq = cl((it - 1100 - D) / 700), zoom = zf(it), zPrev = zf(it - 45);
+    const cur = this.state.introVar || 'B';
+    const varB = I ? I.B : cur !== 'A', beamOn = cl((it - 150) / 90) * (1 - 0.6 * cl((zq - 0.6) / 0.4));
+    const ioE = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const isC = !!(I && I.C);
+    const pq = cl((it - 250) / 1250);
+    const lampX = isC ? -70 + 390 * (0.5 - 0.5 * Math.cos(Math.PI * Math.pow(pq, 0.85))) : 320;
+    const alpha = 0;
+    const ar = alpha * Math.PI / 180, ux = Math.sin(ar), uy = Math.cos(ar), nx = Math.cos(ar), ny = -Math.sin(ar), AX = 320, AY = -66.7;
+    const bp = (d, sgn) => (AX + ux * d + sgn * nx * 0.3 * d).toFixed(1) + 'px ' + (AY + uy * d + sgn * ny * 0.3 * d).toFixed(1) + 'px';
+    const hwC = (y) => 0.1 * (y + 700);
+    const beamPoly = isC ? 'polygon(' + (lampX - hwC(-10)).toFixed(1) + 'px -10px, ' + (lampX + hwC(-10)).toFixed(1) + 'px -10px, ' + (lampX + hwC(420)).toFixed(1) + 'px 420px, ' + (lampX - hwC(420)).toFixed(1) + 'px 420px)' : 'polygon(' + [bp(66.7, -1), bp(66.7, 1), bp(760, 1), bp(760, -1)].join(', ') + ')';
+    const inBeamAt = (x, y) => { if (isC) return Math.abs(x - lampX) < hwC(y); const vx = x - AX, vy = y - AY, al = vx * ux + vy * uy, pp = Math.abs(vx * nx + vy * ny); return al > 0 && pp < 0.3 * al; };
+    const streaks = I ? I.dust.map((d) => {
+      const ts = Math.max(0, it) / 1000, dx = 7 * Math.sin(ts * d.sp + d.ph), dy = 6 * Math.cos(ts * d.sp * 0.8 + d.ph) - ts * 6 * d.d;
+      const bx = d.ux * d.r + dx, by = d.uy * d.r + dy, k1 = Math.pow(zPrev, d.d * 0.6), k2 = Math.pow(zoom, d.d * 0.6);
+      const dist = Math.hypot(bx, by + 20), near = Math.max(0, 1 - dist / 220);
+      const fade = cl((it - 250 - d.delay) / 500);
+      const inBeam = inBeamAt(320 + bx, 172 + by) ? 1 : 0;
+      const o = varB ? fade * (0.05 + inBeam * beamOn * (0.4 + 0.3 * (d.d - 0.7))) : fade * (0.16 + 0.22 * (d.d - 0.7) + 0.45 * near);
+      return { x1: (320 + bx * k1).toFixed(1), y1: (172 + by * k1).toFixed(1), x2: (320 + bx * k2).toFixed(1), y2: (172 + by * k2).toFixed(1), w: (0.7 + d.d * 0.9).toFixed(2), o: o.toFixed(3) };
+    }) : [];
+    const sq = this.settleT ? cl((now - this.settleT) / 650) : 1, heroScale = 1 + 0.09 * (1 - out(sq));
+    const Hs = this.h1 || {}, ss = Hs.taut != null ? (Hs.tl ?? 0) - Hs.taut : -1;
+    const shakeY = !R && ss >= 0 && ss < 0.45 ? 3.5 * Math.exp(-ss / 0.1) * Math.sin(2 * Math.PI * ss / 0.09) : 0;
+    const nameLetters = 'Ishan Keshari'.split('').map((c, i) => ({ c, w: i < 5 ? 800 : 400, y: ((1 - out(cl((it - 350 - D - i * 35) / 420))) * 110).toFixed(1) }));
+    // 2
+    let chips;
+    if (R) {
+      let x = 28, y = 120; chips = (this.sk || []).map((c) => { if (x + c.w > 612) { x = 28; y += 42; } const o = { x, y }; x += c.w + 8; return Object.assign({}, c, o); });
+    } else chips = this.sk;
+    chips = chips.map((c) => ({ label: c.label, w: c.w, x: c.x.toFixed(1), y: c.y.toFixed(1), r: R ? 0 : Math.max(-12, Math.min(12, (c.vx || 0) * 0.03 + c.tilt)).toFixed(2), bg: c.orange ? '#E8693F' : '#1F1612', fg: c.orange ? '#1F1612' : '#F3F0EA' }));
+
+    // 3
+    const S = this.s3, cols = [['#E8693F', '#F3F0EA'], ['#F3F0EA', '#1F1612'], ['#1F1612', '#F3F0EA'], ['#F3F0EA', '#E8693F']], tops = [300, 660, 1020, 1320], f = [1, 0.85, 1.1, 0.95];
+    const edges = tops.map((t, i) => { const c = (60 + 2 * S.sag * f[i]).toFixed(1); return { top: t - 60, c1: cols[i][0], c2: cols[i][1], up: 'M0 0 L640 0 L640 60 Q320 ' + c + ' 0 60 Z', down: 'M0 120 L640 120 L640 60 Q320 ' + c + ' 0 60 Z' }; });
+
+    // 4
+    const p4 = this.s4.p;
+
+    // 5
+    const M = this.m5, y5 = M.y, sinr = Math.sin(M.r * Math.PI / 180);
+    const ML = [['About', '#about'], ['Experience', '#experience'], ['Projects', '#projects'], ['Skills', '#skills'], ['Education', '#education'], ['Contact', '#contact']];
+    const menuLinks = ML.map(([t, href], i) => { const q = cl((y5 - 40 - i * 34) / 120); return { t, href, o: q.toFixed(3), y: ((1 - q) * 14).toFixed(1) }; });
+
+    // 6 flaps
+    const SF = this.sf; let flaps = [];
+    if (SF) flaps = SF.nums.map((nm) => ({ label: nm.label, aria: nm.v + ' ' + nm.label, digits: nm.seqs.map((seq) => {
+      if (R) return { cur: seq[seq.length - 1], next: seq[seq.length - 1], ft: 0, fb: 0 };
+      const t = (now - SF.t0) / 70; const idx = Math.floor(t), fr = t - idx;
+      if (t < 0) return { cur: seq[0], next: seq[0], ft: 0, fb: 0 };
+      if (idx >= seq.length - 1) { const d = seq[seq.length - 1]; return { cur: d, next: d, ft: 0, fb: 0 }; }
+      return { cur: seq[idx], next: seq[idx + 1], ft: fr < 0.5 ? (-fr * 180).toFixed(1) : -90, fb: fr < 0.5 ? 90 : ((1 - fr) * 180).toFixed(1) };
+    }) }));
+    const rollLinks = [['About', '#about'], ['Experience', '#experience'], ['Projects', '#projects'], ['Skills', '#skills'], ['Education', '#education']].map(([t, href]) => ({ t, href, letters: t.split('').map((c, i) => ({ c, d: i * 18 })) }));
+    const G = this.mg, mgs = this.state.mg, ts = (now - G.t2) / 1000;
+    const mgTag = !R && mgs === 'sent' && ts < 4 ? 18 * Math.exp(-ts / 0.9) * Math.sin(2 * Math.PI * ts / 1.1) : 0;
+    const dots = '.'.repeat(1 + Math.floor((now / 250) % 3));
+
+    return {
+      reducePressed: R ? 'true' : 'false', reduceLabel: R ? 'Reduced motion: on' : 'Reduced motion: off', reduceBg: R ? '#E8693F' : 'transparent', reduceFg: R ? '#1F1612' : '#F3F0EA',
+      toggleReduce: () => this.setState({ reduce: !this.state.reduce }),
+      h1Nav: (R ? 1 : out(cl((tl - (H.taut ?? 99) - 0.15) / 0.5))).toFixed(3), h1TextY: ((1 - qt) * 110).toFixed(1),
+      h1ClipA: 'polygon(0 0, ' + x0 + 'px 0, ' + x1 + 'px 100%, 0 100%)', h1ClipB: 'polygon(' + x0 + 'px 0, 100% 0, 100% 100%, ' + x1 + 'px 100%)',
+      h1Q: (H.q || 0) === 0 ? 'Need\nproduct-\nled\ngrowth?' : 'Need SEO &\ncontent?',
+      h1Rope: rope, h1TX: (tx - 20).toFixed(1), h1TY: ty.toFixed(1), h1Rot: (-tagRot).toFixed(2), h1Status,
+      h1Replay: () => this.startIntro(performance.now() + 200),
+      introB: varB, beamPoly,
+      litShadow: (() => { const sx = 6 - (lampX - 320) * 0.09, list = []; for (let q = 1; q <= 14; q++) list.push((0.45 * q - (lampX - 320) * 0.004 * q).toFixed(2) + 'px ' + q + 'px 0 #2B211C'); list.push(sx.toFixed(1) + 'px 34px 0 rgba(0,0,0,0.42)'); return list.join(', '); })(),
+      shX: (283 - (lampX - 320) * 0.12).toFixed(1), shY: ((I ? I.y : 118) + 34).toFixed(1),
+      shRopeX: (319 - (lampX - 320) * 0.12).toFixed(1), shRopeH: Math.max(0, (I ? I.y : 118) + 28).toFixed(1), wallScale: Math.pow(zoom, 0.45).toFixed(3), beamOn: beamOn.toFixed(3), wallName: 'Ishan\nKeshari',
+      varALabel: cur === 'A' ? 'Intro A ✓' : 'Intro A', varBLabel: cur === 'B' ? 'Intro B ✓' : 'Intro B', varCLabel: cur === 'C' ? 'Intro C ✓' : 'Intro C', varAPressed: cur === 'A' ? 'true' : 'false', varBPressed: cur === 'B' ? 'true' : 'false', varCPressed: cur === 'C' ? 'true' : 'false',
+      pickA: () => { this.setState({ introVar: 'A' }); this.startIntro(performance.now() + 150, 'A'); },
+      pickB: () => { this.setState({ introVar: 'B' }); this.startIntro(performance.now() + 150, 'B'); },
+      pickC: () => { this.setState({ introVar: 'C' }); this.startIntro(performance.now() + 150, 'C'); },
+      introOn: !R && !!I, introScale: zoom.toFixed(3), introRot: (-3.5 * zq * zq).toFixed(2),
+      nameScale: Math.pow(zoom, 1.35).toFixed(3), streaks, streakOp: (1 - cl((zq - 0.85) / 0.15)).toFixed(3),
+      heroScale: (R ? 1 : heroScale).toFixed(4), shakeY: shakeY.toFixed(2), introOp: (1 - cl((it - 1780 - D) / 100)).toFixed(3),
+      iTagY: (I ? I.y : 118).toFixed(1), iRope: Math.max(0, (I ? I.y : 118) - 6).toFixed(1),
+      iSway: (I ? 5 * Math.exp(-Math.max(0, it - 500 - D) / 700) * Math.sin(2 * Math.PI * Math.max(0, it - 500 - D) / 1300) : 0).toFixed(2),
+      nameLetters, nameOp: (1 - cl((it - 1300 - D) / 250)).toFixed(3), subOp: (cl((it - 700 - D) / 300) * (1 - cl((it - 1080 - D) / 120))).toFixed(3),
+      skipIntro: () => { this.intro = null; this.settleT = 0; this.startLoader(performance.now() + 50); },
+      chips, skReplay: () => this.dropSkills(performance.now()),
+      skMove: (e) => {
+        if (R) return; const [mx, my] = local(e, 640), t = performance.now(), c0 = this.cur || { x: mx, y: my, t: t - 16 };
+        const d = Math.max(8, t - c0.t) / 1000, vx = (mx - c0.x) / d, vy = (my - c0.y) / d;
+        if (Math.hypot(vx, vy) > 60) for (const c of this.sk) if (mx > c.x - 4 && mx < c.x + c.w + 4 && my > c.y - 4 && my < c.y + c.h + 4) { c.vx = Math.max(-900, Math.min(900, vx * 0.7)); c.vy = Math.min(c.vy, Math.max(-900, Math.min(900, vy * 0.7)) - 160); }
+        this.cur = { x: mx, y: my, t };
+      },
+      skLeave: () => { this.cur = null; },
+      edges, s3Sag: S.sag.toFixed(1),
+      s3Ref: (el) => { if (el) S.sc = el; }, s3Grab: (e) => { S.sc = e.currentTarget; },
+      s3Scroll: (e) => { S.sc = e.currentTarget; const top = e.currentTarget.scrollTop, t = performance.now(), d = Math.max(8, t - S.lastT) / 1000; S.vel = 0.5 * S.vel + 0.5 * (top - S.last) / d; S.last = top; S.lastT = t; },
+      s3Play: () => { if (!S.sc) return; S.sc.scrollTop = 0; S.last = 0; S.auto = { start: performance.now() + 300, keys: [[0, 0], [900, 1000], [1500, 1000], [2200, 150], [2800, 150], [3300, 700]] }; },
+      s4Rad: (p4 * 28).toFixed(1), s4Y: ((1 - p4) * 40).toFixed(1), s4S: (0.94 + 0.06 * p4).toFixed(3),
+      s4Ref: (el) => { if (el) this.s4.sc = el; },
+      s4Scroll: (e) => { const el = e.currentTarget; this.s4.sc = el; const max = el.scrollHeight - el.clientHeight; this.s4.p = cl(1 - (max - el.scrollTop) / 300); },
+      s4Play: () => { const el = this.s4.sc; if (!el) return; el.scrollTop = 0; this.s4.auto = { start: performance.now() + 300, from: 0, to: el.scrollHeight - el.clientHeight, dur: 2600 }; },
+      s4Top: () => { const el = this.s4.sc; if (!el) return; this.s4.auto = { start: performance.now(), from: el.scrollTop, to: 0, dur: 900 }; },
+      menuLinks, menuEmailO: cl((y5 - 260) / 100).toFixed(3),
+      cordL: Math.max(0, y5 - 115 * sinr).toFixed(1), cordR: Math.max(0, y5 + 115 * sinr).toFixed(1),
+      pgY: y5.toFixed(1), pgR: M.r.toFixed(2), pgRad: Math.min(30, 6 + y5 * 0.1).toFixed(1),
+      menuExp: this.state.menuOpen ? 'true' : 'false', menuLabel: this.state.menuOpen ? 'Close ×' : 'Menu',
+      menuBtnBg: this.state.menuOpen ? '#F3F0EA' : 'transparent', menuBtnFg: '#1F1612', menuBtnBd: this.state.menuOpen ? '#F3F0EA' : '#1F1612',
+      menuToggle: () => { const open = !this.state.menuOpen; this.m5.vr += open ? 34 : -22; this.setState({ menuOpen: open }); },
+      flaps, sfReplay: () => this.startFlap(performance.now()), rollLinks,
+      mgX: G.x.toFixed(2), mgY: G.y.toFixed(2), mgLX: (G.x * 0.4).toFixed(2), mgLY: (G.y * 0.4).toFixed(2),
+      mgMove: (e) => { if (R) return; const [mx, my] = local(e, 576), dx = mx - 130, dy = my - 112, d = Math.hypot(dx, dy); if (d < 140) { const s = Math.min(16, d * 0.35) / (d || 1); G.tx = dx * s; G.ty = dy * s; } else { G.tx = 0; G.ty = 0; } },
+      mgLeave: () => { G.tx = 0; G.ty = 0; },
+      mgLabel: mgs === 'sending' ? 'Sending' + dots : mgs === 'sent' ? 'Sent ✓' : 'Send message',
+      mgStatus: mgs === 'sending' ? 'Sending your message…' : mgs === 'sent' ? 'Message sent. Press again to replay.' : 'Idle',
+      mgSend: () => { if (this.state.mg === 'sending') return; this.mg.t = performance.now(); this.setState({ mg: 'sending' }); },
+      mgTag: mgTag.toFixed(2)
+    };
+  }
+}
+</script>
+</body>
+</html>

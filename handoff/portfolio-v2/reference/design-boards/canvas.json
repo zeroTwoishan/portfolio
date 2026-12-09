@@ -1,0 +1,275 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T14:10:00Z"
+ },
+ "title": "Portfolio V2 — Design Study",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 8300,
+   "title": "Desktop · full page (1440)",
+   "expand": "fill"
+  },
+  "Mobile.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 9180,
+   "title": "Mobile · full page (390)"
+  },
+  "Motion.dc.html": {
+   "x": 1990,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "Motion · pendulum keyframes"
+  },
+  "MotionLive.dc.html": {
+   "x": 1990,
+   "y": 1620,
+   "w": 1440,
+   "h": 980,
+   "title": "Motion · live swing (press Play)",
+   "is_interactive": true
+  },
+  "HeroStates.dc.html": {
+   "x": 1990,
+   "y": 2720,
+   "w": 1440,
+   "h": 1210,
+   "title": "Hero · reduced motion + touch (touch geometry per Review fixes)"
+  },
+  "Spec.dc.html": {
+   "x": 1990,
+   "y": 4020,
+   "w": 1440,
+   "h": 1400,
+   "title": "Spec · tokens for Claude Code"
+  },
+  "Reference.dc.html": {
+   "x": 3510,
+   "y": 0,
+   "w": 1200,
+   "h": 2440,
+   "title": "Reference · observed vs inferred"
+  },
+  "MotionExtras.dc.html": {
+   "x": 3510,
+   "y": 2560,
+   "w": 1440,
+   "h": 1840,
+   "title": "Motion extras · live demo (round 2)",
+   "is_interactive": true
+  },
+  "TextMotion.dc.html": {
+   "x": 3510,
+   "y": 4520,
+   "w": 1440,
+   "h": 980,
+   "title": "Text motion · whole page (scroll inside)",
+   "is_interactive": true
+  },
+  "Effects.dc.html": {
+   "x": 5030,
+   "y": 0,
+   "w": 1440,
+   "h": 2500,
+   "title": "Effects · approved (Intro C is the intro)",
+   "is_interactive": true
+  },
+  "FixesAccess.dc.html": {
+   "x": 6550,
+   "y": 0,
+   "w": 1440,
+   "h": 2420,
+   "title": "Review fixes · intro focus, menu, contrast"
+  },
+  "FixesHero.dc.html": {
+   "x": 6550,
+   "y": 2540,
+   "w": 1440,
+   "h": 3520,
+   "title": "Review fixes · hero geometry, swing control, skills, projects, stats"
+  },
+  "R2Rail.dc.html": {
+   "x": 8110,
+   "y": 0,
+   "w": 1440,
+   "h": 3860,
+   "title": "Revision 2 · profile rail",
+   "is_interactive": true
+  },
+  "R2FieldNotes.dc.html": {
+   "x": 8110,
+   "y": 3980,
+   "w": 1440,
+   "h": 4830,
+   "title": "Revision 2 · Field Notes (replaces Education)",
+   "is_interactive": true
+  },
+  "R2Activity.dc.html": {
+   "x": 8110,
+   "y": 8930,
+   "w": 1440,
+   "h": 5460,
+   "title": "Revision 2 · Activity board (Credentials)",
+   "is_interactive": true
+  },
+  "R2PortraitHero.dc.html": {
+   "x": 8110,
+   "y": 14510,
+   "w": 1440,
+   "h": 3030,
+   "title": "Revision 2 · portrait silhouette + ASK ISHAN"
+  },
+  "R3Ideas.dc.html": {
+   "x": 9670,
+   "y": 0,
+   "w": 1440,
+   "h": 2330,
+   "title": "Ideas · calendar flip, skills sound, depth (demo)",
+   "is_interactive": true
+  },
+  "R4More.dc.html": {
+   "x": 9670,
+   "y": 2450,
+   "w": 1440,
+   "h": 4090,
+   "title": "More ideas · peeking corner, tear-off send, wind-chime footer, swinging tags (demo)",
+   "is_interactive": true
+  },
+  "R5FieldNotesPhone.dc.html": {
+   "x": 11230,
+   "y": 0,
+   "w": 1880,
+   "h": 2440,
+   "title": "Mobile pass · Field notes on a phone (compact calendar, live)",
+   "is_interactive": true
+  },
+  "R5Phone390.dc.html": {
+   "x": 11230,
+   "y": 2560,
+   "w": 1800,
+   "h": 5420,
+   "title": "Mobile pass · the whole page at 390",
+   "is_interactive": true
+  },
+  "R5Phone320.dc.html": {
+   "x": 13060,
+   "y": 2560,
+   "w": 2140,
+   "h": 3200,
+   "title": "Mobile pass · the tightest layouts at 320"
+  },
+  "R5Activity.dc.html": {
+   "x": 13060,
+   "y": 6080,
+   "w": 2000,
+   "h": 3760,
+   "title": "Mobile pass · Activity that fits its container (1440 → 320)",
+   "is_interactive": true
+  },
+  "R5Walkthrough.dc.html": {
+   "x": 11230,
+   "y": 8100,
+   "w": 1580,
+   "h": 2240,
+   "title": "Mobile pass · a thumb’s walk, ASK ISHAN to the footer"
+  },
+  "R5Fixes.dc.html": {
+   "x": 12930,
+   "y": 0,
+   "w": 1820,
+   "h": 1530,
+   "title": "Codex rev3 resolutions · focus, navigation and paint (desktop)"
+  },
+  "R6FooterFit.dc.html": {
+   "x": 15180,
+   "y": 0,
+   "w": 1560,
+   "h": 1540,
+   "title": "Mobile correction · the chime wordmark, measured (320 / 360 / 390)",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Mobile.dc.html",
+  "Motion.dc.html",
+  "MotionLive.dc.html",
+  "HeroStates.dc.html",
+  "Spec.dc.html",
+  "Reference.dc.html",
+  "MotionExtras.dc.html",
+  "TextMotion.dc.html",
+  "Effects.dc.html",
+  "FixesAccess.dc.html",
+  "FixesHero.dc.html",
+  "R2Rail.dc.html",
+  "R2FieldNotes.dc.html",
+  "R2Activity.dc.html",
+  "R2PortraitHero.dc.html",
+  "R3Ideas.dc.html",
+  "R4More.dc.html",
+  "R5FieldNotesPhone.dc.html",
+  "R5Phone390.dc.html",
+  "R5Phone320.dc.html",
+  "R5Activity.dc.html",
+  "R5Walkthrough.dc.html",
+  "R5Fixes.dc.html",
+  "R6FooterFit.dc.html"
+ ],
+ "notes": {
+  "tempcopy": {
+   "x": 0,
+   "y": -260,
+   "w": 560,
+   "text": "Hero copy \"ASK DANIEL.\" / \"NEED PRODUCT-LED GROWTH?\" / \"NEED SEO & CONTENT?\" is the reference's sample wording, kept on these boards only to demonstrate the wipe. It does not ship: Claude Code writes the final headlines from Ishan's bio and projects (handoff SPEC.md §5). Everything else is Ishan's real content (src/data/projects.js, stats.json).",
+   "fill": "orange"
+  },
+  "decisions": {
+   "x": 5030,
+   "y": -340,
+   "w": 620,
+   "fill": "green",
+   "text": "Approved 8 Dec 2026: every effect on this board ships. Intro = C (follow-spot pan, solid wall name, tag shadow, zoom into the tag, then the drop). It plays on every full page load, with no skip control, and reduced motion skips it. Plus Motion extras (portrait rope + cursor hits, scroll timeline, hover preview, tag on send) and Text motion. Handoff: portfolio-kit/handoff/portfolio-v2/."
+  },
+  "review": {
+   "x": 6550,
+   "y": -340,
+   "w": 620,
+   "fill": "blue",
+   "text": "Codex review round 1 (8 Dec): every finding resolved on these two boards and in the handoff. Where a board elsewhere disagrees, these boards and handoff/portfolio-v2 win."
+  },
+  "rev2": {
+   "x": 8110,
+   "y": -340,
+   "w": 620,
+   "fill": "orange",
+   "text": "Revision 2 (9 Dec 2026): profile rail, Field Notes replaces Education, Activity board in Credentials, portrait silhouette fix, hero answer ASK ISHAN. These four boards and handoff/portfolio-v2 (README, \"Revision 2\") win over older boards."
+  },
+  "rev3": {
+   "x": 9670,
+   "y": -340,
+   "w": 620,
+   "fill": "green",
+   "text": "Revision 3 (9 Dec 2026), approved: the Field notes wall calendar (drop, page flips, one note one page), corner peek, sound (off by default, one switch), depth, tear-off send, wind-chime footer with the gust, Experience tags. These two boards and handoff/portfolio-v2 (README \"Revision 3\", MOTION §16, SPEC §5b) win over older boards."
+  },
+  "mobile": {
+   "x": 11230,
+   "y": -340,
+   "w": 680,
+   "fill": "orange",
+   "text": "Mobile pass + Codex rev3 resolutions (9 Dec 2026), for review with Codex before Claude Code: R5Phone390 (whole page), R5Phone320 (tightest), R5Walkthrough (touch moments), R5FieldNotesPhone (live compact calendar), R5Activity (sizing), R5Fixes (rail focus, Next note, paint). Handoff: README last section, SPEC §5c, MOTION §17."
+  }
+ },
+ "designSystems": []
+}

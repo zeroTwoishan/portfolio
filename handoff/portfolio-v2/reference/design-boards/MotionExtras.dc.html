@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion extras — live demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.disp{font-family:Archivo,sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.9;margin:0}
+.lab{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nl{text-decoration:none;background-image:linear-gradient(#1F1612,#1F1612);background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px;transition:background-size .25s ease-out}
+.nl:hover,.nl:focus-visible{background-size:100% 2px}
+@media (prefers-reduced-motion: reduce){.nl{transition:none}}
+.cap{margin:14px 0 0;font-size:14px;line-height:1.5;color:#B3A79E}
+.cap b{color:#F3F0EA}
+.tle{transition:opacity .45s ease-out,transform .45s ease-out}
+@media (prefers-reduced-motion: reduce){.tle{transition:none}}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px; background: #1F1612; color: #F3F0EA; font-family: Archivo, sans-serif">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px">
+    <div>
+      <p class="lab" style="margin: 0 0 12px; color: #B3A79E">Motion extras · live demo · round 2 proposal</p>
+      <h1 class="disp" style="font-size: 64px">Things that hang, swing</h1>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <button type="button" class="btn" onClick="{{replayAll}}">Replay all</button>
+      <button type="button" class="btn" aria-pressed="{{reduce}}" onClick="{{toggleReduce}}" style="background: {{reduceBg}}; color: {{reduceFg}}; border-color: #E8693F">{{reduceLabel}}</button>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 48px">
+
+    <!-- 1 · Portrait: drop, swing, rest at an angle, scroll settles to 0° -->
+    <figure style="margin: 0">
+      <div onScroll="{{onScroll}}" onMouseEnter="{{grab}}" ref="{{setScroller}}" style="position: relative; width: 640px; height: 420px; overflow-y: auto; border-radius: 6px; background: #F3F0EA; color: #1F1612">
+        <div style="height: 420px; background: #E8693F; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px">
+          <p class="disp" style="font-size: 48px; color: #FFFFFF">Ask Daniel.</p>
+          <p class="lab" style="margin: 0">Scroll inside this panel ↓</p>
+        </div>
+        <section onMouseMove="{{cardMove}}" onMouseLeave="{{cardLeave}}" style="position: relative; height: 560px; background: #F3F0EA; overflow: hidden">
+          <div style="position: absolute; left: 40px; top: 72px; width: 300px">
+            <h2 class="disp" aria-label="Meet Ishan." style="font-size: 56px">
+              <sc-for list="{{abWords}}" as="w" hint-placeholder-count="2"><span aria-hidden="true" style="display: block; overflow: hidden; padding: 4px 8px 2px 0; margin: -4px 0 -2px"><span style="display: block; transform-origin: 0 100%; transform: translateY({{w.y}}%) rotate({{w.r}}deg)">{{w.text}}</span></span></sc-for>
+            </h2>
+            <p style="margin: 20px 0 0; font-size: 14px; line-height: 1.55">
+              <span style="display: block; opacity: {{ab0.o}}; transform: translateY({{ab0.y}}px)">2nd-year Instrumentation and Control student at</span>
+              <span style="display: block; opacity: {{ab1.o}}; transform: translateY({{ab1.y}}px)"><span style="background-image: linear-gradient(#E8693F, #E8693F); background-repeat: no-repeat; background-position: 0 100%; background-size: {{hl0}}% 2px; padding-bottom: 1px">NIT Jalandhar</span>. Builds <span style="background-image: linear-gradient(#E8693F, #E8693F); background-repeat: no-repeat; background-position: 0 100%; background-size: {{hl1}}% 2px; padding-bottom: 1px">full-stack web apps</span> with</span>
+              <span style="display: block; opacity: {{ab2.o}}; transform: translateY({{ab2.y}}px)">React, Node and MongoDB.</span>
+            </p>
+            <p class="lab" style="margin: 28px 0 0; color: #6A5E55; opacity: {{ab3.o}}">{{pStatus}}</p>
+          </div>
+          <svg aria-hidden="true" width="640" height="560" viewBox="0 0 640 560" style="position: absolute; left: 0; top: 0; pointer-events: none"><path d="{{ropePath}}" fill="none" stroke="#1F1612" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div aria-hidden="true" style="position: absolute; left: 395px; top: 0; width: 180px; height: 360px; transform-origin: 90px 0; transform: rotate({{pRot}}deg)">
+            <div style="position: absolute; left: 0; top: {{ringT}}px; width: 180px; height: 232px; transform-origin: 90px 6px; transform: rotate({{hinge}}deg)">
+              <span style="position: absolute; left: 84px; top: 0; width: 12px; height: 12px; border: 2px solid #1F1612; border-radius: 50%; box-sizing: border-box; background: #F3F0EA; z-index: 1"></span>
+              <img src="/_blob/62470888d823321b4008b0a16459b988" alt="" style="position: absolute; left: 0; top: 9px; width: 180px; height: 218px; object-fit: cover; border: 3px solid #1F1612; border-radius: 42px; box-sizing: border-box; box-shadow: {{shadow}}">
+            </div>
+          </div>
+        </section>
+        <div style="height: 360px; background: #1F1612; color: #F3F0EA; padding: 64px 40px; box-sizing: border-box">
+          <p class="disp" style="font-size: 40px">Experience</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px">
+        <button type="button" class="btn" onClick="{{autoP}}" style="background: #E8693F; color: #1F1612; border-color: #E8693F">Play demo ▶</button>
+        <button type="button" class="btn" onClick="{{resetP}}">Reset ↺</button>
+        <button type="button" class="btn" aria-pressed="{{slowOn}}" onClick="{{toggleSlow}}">{{slowLabel}}</button>
+        <span style="font-size: 13px; color: #B3A79E; font-variant-numeric: tabular-nums">cord {{pDeg}}° · card {{cardDeg}}°</span>
+      </div>
+      <figcaption class="cap"><b>1 · Portrait drops, swings, rests, then straightens.</b> Simulated, not keyframed. A 14-segment rope sags and waves while the card falls, then catches it like a bungee (a few springy bounces). It swings, settles at {{restDeg}}°, and the next 140 px of scroll in either direction springs it to 0°. After that it never drops or bounces again, even when you scroll back up; only cursor hits move it. Brush the card's edge with your cursor: it swings away from the hit, harder the faster you move. Text: the title words swing up out of a mask as the card falls; the paragraph rises line by line the moment the rope catches; two key phrases get an orange underline.</figcaption>
+    </figure>
+    <!-- 2 · Timeline follows the reading position -->
+    <figure style="margin: 0">
+      <div onScroll="{{tlScroll}}" onMouseEnter="{{tlGrab}}" ref="{{tlRef}}" style="position: relative; width: 640px; height: 420px; overflow-y: auto; background: #1F1612; border: 1.5px solid #3A2E27; box-sizing: border-box; border-radius: 6px">
+        <div style="position: sticky; top: 0; z-index: 2; height: 100px; box-sizing: border-box; padding: 36px 40px 0; background: #1F1612; display: flex; justify-content: space-between; align-items: flex-start">
+          <h2 class="disp" style="font-size: 40px">Experience</h2>
+          <p style="margin: 6px 0 0; font-size: 13px; color: #B3A79E; font-variant-numeric: tabular-nums">{{tlCount}} / 03</p>
+        </div>
+        <div style="position: relative; margin-top: 40px; height: 800px">
+          <span aria-hidden="true" style="position: absolute; left: 60px; top: 0; width: 1.5px; height: 560px; background: #3A2E27"></span>
+          <span aria-hidden="true" style="position: absolute; left: 60px; top: 0; width: 1.5px; height: {{tlL}}px; background: #E4DDD5"></span>
+          <span aria-hidden="true" style="position: absolute; left: 56px; top: {{tlHead}}px; width: 9px; height: 9px; background: #E8693F; transform: rotate(45deg); opacity: {{tlHeadOp}}"></span>
+          <sc-for list="{{marks}}" as="m" hint-placeholder-count="3">
+            <div style="position: absolute; left: 0; right: 0; top: {{m.top}}px">
+              <span aria-hidden="true" style="position: absolute; left: 56px; top: 4px; width: 10px; height: 10px; box-sizing: border-box; border: 1.5px solid {{m.bd}}; transform: scale({{m.ringS}}); opacity: {{m.ringO}}"></span>
+              <span aria-hidden="true" style="position: absolute; left: 56px; top: 4px; width: 10px; height: 10px; box-sizing: border-box; border: 1.5px solid {{m.bd}}; background: {{m.bg}}; transform: scale({{m.s}})"></span>
+              <div class="tle" style="position: absolute; left: 92px; right: 40px; top: 0; display: flex; gap: 16px; opacity: {{m.op}}; transform: translateX({{m.tx}}px)">
+                <p style="flex: 0 0 124px; margin: 1px 0 0; font-size: 12px; line-height: 1.45; color: #B3A79E; white-space: pre-line">{{m.date}}</p>
+                <div style="flex: 1; min-width: 0">
+                  <p style="margin: 0; font-size: 17px; font-weight: 800">{{m.role}}</p>
+                  <p style="margin: 4px 0 10px; font-size: 13px; color: #B3A79E">{{m.org}}</p>
+                  <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #E4DDD5">{{m.desc}}</p>
+                  <sc-for list="{{m.bullets}}" as="b" hint-placeholder-count="0"><p style="margin: 8px 0 0; display: flex; gap: 10px; font-size: 13px; line-height: 1.5; color: #E4DDD5"><span style="flex: 0 0 5px; height: 5px; margin-top: 7px; background: #E8693F"></span>{{b}}</p></sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px">
+        <button type="button" class="btn" onClick="{{tlPlay}}" style="background: #E8693F; color: #1F1612; border-color: #E8693F">Play demo ▶</button>
+        <button type="button" class="btn" onClick="{{tlReset}}">Reset ↺</button>
+      </div>
+      <figcaption class="cap"><b>2 · Timeline follows your reading.</b> The title sticks while you read. The line grows to a reading line 55% down the screen, chasing it with a soft spring, with a solid orange tip leading. Reaching a marker fills it (pop + pulse ring). The entry text never fades or moves; it is always fully readable. Scroll up and it rewinds.</figcaption>
+    </figure>
+    <!-- 3 · Project preview hangs from the cursor -->
+    <figure style="margin: 0">
+      <div onMouseMove="{{move}}" onMouseLeave="{{leave}}" style="position: relative; width: 640px; height: 420px; background: #F3F0EA; color: #1F1612; border-radius: 6px; overflow: hidden">
+        <h2 class="disp" style="position: absolute; left: 40px; top: 40px; font-size: 40px">Projects</h2>
+        <ul style="position: absolute; left: 40px; right: 40px; top: 108px; margin: 0; padding: 0; list-style: none">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+            <li style="border-top: 1.5px solid #1F1612"><a href="{{r.href}}" onMouseEnter="{{r.enter}}" onFocus="{{r.enter}}" onBlur="{{leave}}" style="height: 64px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; font-size: 22px; font-weight: 800">{{r.title}}<span style="font-size: 12px; font-weight: 600; color: #6A5E55">{{r.meta}}</span></a></li>
+          </sc-for>
+        </ul>
+        <svg aria-hidden="true" width="640" height="420" viewBox="0 0 640 420" style="position: absolute; inset: 0; pointer-events: none; opacity: {{cardOp}}"><line x1="{{cx1}}" y1="{{cy1}}" x2="{{cx2}}" y2="{{cy2}}" stroke="#1F1612" stroke-width="1.5"></line></svg>
+        <div aria-hidden="true" style="position: absolute; left: {{cardL}}px; top: {{cardT}}px; width: 232px; height: 145px; pointer-events: none; transform-origin: 50% 0; transform: rotate({{cardRot}}deg) scale({{cardSc}}); opacity: {{cardOp}}">
+          <span style="position: absolute; left: 111px; top: -9px; width: 10px; height: 10px; border: 2px solid #1F1612; border-radius: 50%; box-sizing: border-box; background: #F3F0EA; z-index: 1"></span>
+          <div style="width: 232px; height: 145px; border: 3px solid #1F1612; border-radius: 14px; overflow: hidden; box-sizing: border-box; background: #F3F0EA; box-shadow: 0 22px 26px -14px rgba(31,22,18,0.55)">
+            <sc-if value="{{hasImg}}" hint-placeholder-val="{{true}}"><img src="{{img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block"></sc-if>
+            <sc-if value="{{noImg}}" hint-placeholder-val="{{false}}"><div style="width: 320px; transform: scale(0.706); transform-origin: 0 0"><div aria-hidden="true" style="position: relative; width: 320px; height: 200px; box-sizing: border-box; background: #F3F0EA; border: 0; border-radius: 0; padding: 12px; color: #1F1612; font-family: Archivo, sans-serif; box-shadow: none">
+          <p style="margin: 0 0 12px; font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase">Two ways into one repo</p>
+          <div style="display: flex; gap: 10px">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+              <div style="display: flex; align-items: center; gap: 6px"><span class="lane" style="white-space: normal; flex: 1">Accepted on LeetCode</span><span style="font-size: 13px">→</span><span class="lane" style="white-space: normal; flex: 1.3">1 commit: problem, code, runtime and memory</span><span style="font-size: 13px">→</span></div>
+              <div style="display: flex; align-items: center; gap: 6px"><span class="lane" style="white-space: normal; flex: 1; background: #E8693F">Bulk sync, past solutions</span><span style="font-size: 13px">→</span><span class="lane" style="white-space: normal; flex: 1.3">Background tab, rate-limited for GitHub</span><span style="font-size: 13px">→</span></div>
+            </div>
+            <div style="width: 66px; border-radius: 8px; background: #1F1612; color: #F3F0EA; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 800; line-height: 1.3; padding: 6px">GitHub repo</div>
+          </div>
+          <p style="margin: 12px 0 0; font-size: 9.5px; color: #4A3F38">Works on LeetCode.com and LeetCode.cn</p>
+        </div></div></sc-if>
+          </div>
+        </div>
+      </div>
+      <figcaption class="cap"><b>3 · Preview hangs from the cursor.</b> Hover or Tab to a row. The card trails the pointer (lerp 0.16 per frame) and tilts with the lag, max 14°. Pointer-events off, so links stay clickable. Desktop only; Darkroom uses its animated demo.</figcaption>
+    </figure>
+
+    <!-- 4 · Tag returns on send -->
+    <figure style="margin: 0">
+      <div style="position: relative; width: 640px; height: 420px; background: #1F1612; border: 1.5px solid #3A2E27; box-sizing: border-box; border-radius: 6px; overflow: hidden">
+        <h2 class="disp" style="position: absolute; left: 40px; top: 40px; font-size: 40px">Let's talk.</h2>
+        <div aria-hidden="true" style="position: absolute; left: 510px; top: 0; width: 60px; height: 240px; transform-origin: 50% 0; transform: rotate({{tagRot}}deg)">
+          <span style="position: absolute; left: 29px; top: 0; width: 2px; height: 170px; background: #B3A79E"></span>
+          <span style="position: absolute; left: 25px; top: 166px; width: 10px; height: 10px; border: 2px solid #B3A79E; border-radius: 50%; box-sizing: border-box"></span>
+          <span style="position: absolute; left: 2px; top: 174px; width: 56px; height: 56px; border-radius: 17px; background: #E8693F; color: #1F1612; display: grid; place-items: center; font-weight: 900; font-stretch: 112%; font-size: 19px; box-shadow: 0 16px 22px -8px rgba(0,0,0,0.6)">IK</span>
+        </div>
+        <div style="position: absolute; left: 40px; top: 120px; width: 380px; display: flex; flex-direction: column; gap: 14px">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #B3A79E">Email<input type="email" placeholder="you@example.com" style="height: 44px; border-radius: 10px; border: 1.5px solid #3A2E27; background: transparent; color: #F3F0EA; padding: 0 12px; font: inherit; font-size: 14px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #B3A79E">Message<input placeholder="What are you working on?" style="height: 44px; border-radius: 10px; border: 1.5px solid #3A2E27; background: transparent; color: #F3F0EA; padding: 0 12px; font: inherit; font-size: 14px"></label>
+          <button type="button" onClick="{{send}}" style="align-self: flex-start; height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #E8693F; color: #1F1612; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer">{{sendLabel}}</button>
+        </div>
+      </div>
+      <figcaption class="cap"><b>4 · The tag comes back.</b> The hero's IK tag hangs at the edge of Contact. A successful send gives it one swing: 16°, decaying over ~3 s. Press the button. Errors don't swing.</figcaption>
+    </figure>
+  </div>
+
+  <p class="lab" style="margin: 64px 0 20px; color: #B3A79E">5 · Smaller touches</p>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <figure style="margin: 0">
+      <div style="position: relative; height: 240px; background: #F3F0EA; color: #1F1612; border-radius: 6px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+        <h2 class="disp" style="font-size: 42px; display: flex; gap: 12px">
+          <sc-for list="{{words}}" as="w" hint-placeholder-count="2"><span style="display: block; overflow: hidden; padding-bottom: 2px"><span style="display: block; transform: translateY({{w.y}}%)">{{w.text}}</span></span></sc-for>
+        </h2>
+        <button type="button" class="btn" onClick="{{replayTitle}}" style="align-self: flex-start">Replay ↻</button>
+      </div>
+      <figcaption class="cap"><b>Title mask.</b> Words rise from behind a baseline mask, 450 ms each, 90 ms apart.</figcaption>
+    </figure>
+    <figure style="margin: 0">
+      <div style="height: 240px; background: #E8693F; color: #1F1612; border-radius: 6px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+        <nav aria-label="Demo nav" style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; font-weight: 600"><a class="nl" href="#about">About</a><a class="nl" href="#experience">Experience</a><a class="nl" href="#projects">Projects</a><a class="nl" href="#skills">Skills</a><a class="nl" href="#education">Education</a></nav>
+        <p style="margin: 0; font-size: 13px">Hover or Tab through the links.</p>
+      </div>
+      <figcaption class="cap"><b>Nav underline.</b> A 2 px rule, the cord's weight, grows left to right in 250 ms.</figcaption>
+    </figure>
+    <figure style="margin: 0">
+      <div style="height: 240px; background: #F3F0EA; color: #1F1612; border-radius: 6px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between">
+        <div style="display: flex; gap: 24px">
+          <sc-for list="{{counts}}" as="c" hint-placeholder-count="3"><div><p class="disp" style="font-size: 44px; font-variant-numeric: tabular-nums">{{c.v}}</p><p style="margin: 8px 0 0; font-size: 12px; color: #6A5E55">{{c.label}}</p></div></sc-for>
+        </div>
+        <button type="button" class="btn" onClick="{{replayCount}}" style="align-self: flex-start">Replay ↻</button>
+      </div>
+      <figcaption class="cap"><b>Count-up.</b> Numbers come from stats.json and count up once in 900 ms. The final value is in the HTML from the start.</figcaption>
+    </figure>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"restAngle":{"editor":"range","default":-5,"min":-12,"max":12,"step":1,"unit":"°","section":"Portrait"},"kick":{"editor":"range","default":14,"min":4,"max":24,"step":1,"unit":"°","section":"Portrait"},"$preview":{"width":1440,"height":1840}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { now: 0, reduce: false, scrub: null, hover: -1, sent: false };
+    this.t = {}; this.sc = null; this.sTop = 0; this.speed = 1; this.ph = { on: false }; this.tlSc = null; this.tlTop = 0; this.tlL = 0; this.tlHit = [0, 0, 0]; this.tlAuto = null; this.mx = 420; this.my = 200; this.px = 420; this.py = 200; this.a = 0; this.raf = 0;
+  }
+  componentDidMount() {
+    const n = performance.now();
+    this.t = { p: -1, tl: n + 700, tag: -1e9, title: n + 300, count: n + 500 };
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) this.setState({ reduce: true });
+    const tick = (now) => {
+      const target = this.state.hover >= 0 ? 1 : 0;
+      this.a += (target - this.a) * 0.2;
+      this.px += (this.mx - this.px) * 0.16; this.py += (this.my - this.py) * 0.16;
+      const dt = Math.min(0.05, (now - (this.last || now)) / 1000) * this.speed; this.last = now;
+      this.stepPhysics(dt);
+      if (this.tlAuto) {
+        const A = this.tlAuto, q = Math.min(1, (now - A.start) / A.dur), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+        if (this.tlSc) this.tlSc.scrollTop = A.from + (A.to - A.from) * e;
+        if (q >= 1) this.tlAuto = null;
+      }
+      const tgt = Math.max(0, Math.min(560, this.tlTop + 91));
+      this.tlL = this.state.reduce ? 560 : this.tlL + (tgt - this.tlL) * 0.14;
+      [0, 150, 280].forEach((y, i) => { if (this.tlL >= y + 5) { if (!this.tlHit[i]) this.tlHit[i] = now; } else this.tlHit[i] = 0; });
+      this.setState({ now });
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  startDrop() {
+    this.ph = { on: true, t: 0, y: -330, vy: 0, th: 0, vth: 0, hg: 0, vhg: 0, taut: false, arm: null, goal: 0 };
+    this.rope = Array.from({ length: 15 }, () => ({ x: 485, y: 0, px: 485, py: 0 }));
+  }
+  ringPos() {
+    const P = this.ph, d = 98 + P.y, a = P.th * Math.PI / 180;
+    return { x: 485 - d * Math.sin(a), y: d * Math.cos(a) };
+  }
+  stepRope(dt) {
+    const pts = this.rope; if (!pts) return;
+    const n = pts.length - 1, seg = 98 / n, g = 1500, end = this.ringPos();
+    const sub = 2, h = dt / sub;
+    for (let s2 = 0; s2 < sub; s2++) {
+      for (let i = 1; i < n; i++) {
+        const p = pts[i], vx = (p.x - p.px) * 0.982, vy = (p.y - p.py) * 0.982;
+        p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + g * h * h;
+      }
+      for (let it = 0; it < 16; it++) {
+        pts[0].x = 485; pts[0].y = 0; pts[n].x = end.x; pts[n].y = end.y;
+        for (let i = 0; i < n; i++) {
+          const A = pts[i], B = pts[i + 1], dx = B.x - A.x, dy = B.y - A.y, dist = Math.hypot(dx, dy) || 0.0001;
+          if (dist <= seg) continue;
+          const f = (dist - seg) / dist / 2;
+          if (i > 0) { A.x += dx * f; A.y += dy * f; }
+          if (i + 1 < n) { B.x -= dx * f; B.y -= dy * f; }
+        }
+      }
+      pts[0].x = 485; pts[0].y = 0; pts[n].x = end.x; pts[n].y = end.y;
+    }
+  }
+  stepPhysics(dt) {
+    const P = this.ph; if (!P.on || this.state.reduce) return;
+    const rest = Number(this.props.restAngle ?? -5), kick = Number(this.props.kick ?? 14);
+    const g = 2200, k = 1050, c = 15, w = 6.61, w2 = 16;
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      P.t += h;
+      const taut = P.y > 0;
+      const ay = g - (taut ? k * P.y + c * P.vy : 0);
+      P.vy += ay * h; P.y += P.vy * h;
+      if (!P.taut && P.y > 0 && P.vy > 200) {
+        P.taut = true; P.tautAt = P.t;
+        const dv = 0.85 * kick * w * Math.max(0.6, Math.min(1.2, P.vy / 1200));
+        P.vth += dv; P.vhg -= 0.9 * dv;
+      }
+      if (P.taut && P.arm == null && P.t > 1.3 && ((Math.abs(P.th - rest) < 1.2 && Math.abs(P.vth) < 8) || P.t > 2.8)) { P.arm = this.sTop; P.travel = 0; }
+      if (P.arm != null) P.goal = Math.max(P.goal, Math.min(1, (P.travel || 0) / 140));
+      const target = rest * (1 - P.goal);
+      const z = P.arm == null ? 0.22 : 0.45;
+      const ath = P.y > -2 ? -w * w * (P.th - target) - 2 * z * w * P.vth : -1.5 * P.vth;
+      P.vth += ath * h; P.th += P.vth * h;
+      const ahg = -w2 * w2 * P.hg - 2 * 0.22 * w2 * P.vhg - 1.0 * ath;
+      P.vhg += ahg * h; P.hg += P.vhg * h;
+    }
+    this.stepRope(dt);
+  }
+  cardHit(mx, my) {
+    const P = this.ph; if (!P.on || this.state.reduce) return false;
+    const rot = (x, y, deg) => { const a = -deg * Math.PI / 180; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; };
+    let [x, y] = rot(mx - 485, my, P.th); x += 90;
+    const d = 98 + P.y;
+    [x, y] = rot(x - 90, y - d, P.hg); x += 90; y += 6 - 9;
+    return x >= 0 && x <= 180 && y >= 0 && y <= 218;
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.auto1); clearTimeout(this.auto2); }
+  renderVals() {
+    const now = this.state.now || 0, R = this.state.reduce;
+    const el = (k) => (now - (this.t[k] ?? 0)) / 1000;
+    const cl = (x) => Math.max(0, Math.min(1, x));
+    const out = (x) => 1 - Math.pow(1 - x, 3);
+    const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const back = (x) => { const c = 1.9; return x <= 0 ? 0 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+    const replay = (k) => () => { this.t[k] = performance.now(); if (k === 'tl') this.setState({ scrub: null }); };
+
+    const rest = Number(this.props.restAngle ?? -5), kick = Number(this.props.kick ?? 14);
+    const PH = this.ph;
+    const y = R ? 0 : PH.on ? PH.y : -400, th = R || !PH.on ? 0 : PH.th, hg = R || !PH.on ? 0 : PH.hg;
+    const d = 98 + y;
+    let ropePath = 'M485 0 L485 ' + Math.max(0, d).toFixed(1);
+    if (PH.on && !R && this.rope) {
+      const pts = this.rope; ropePath = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx2 = (pts[i].x + pts[i + 1].x) / 2, my2 = (pts[i].y + pts[i + 1].y) / 2;
+        ropePath += ' Q' + pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1) + ' ' + mx2.toFixed(1) + ' ' + my2.toFixed(1);
+      }
+      const L = pts[pts.length - 1]; ropePath += ' L' + L.x.toFixed(1) + ' ' + L.y.toFixed(1);
+    }
+    const tot = th + hg;
+    const at = R ? 99 : PH.on ? PH.t : -1, tc = PH.tautAt ?? 0.55;
+    const abWords = ['Meet', 'Ishan.'].map((text, i) => { const q = at < 0 ? 0 : out(cl((at - 0.08 - i * 0.12) / 0.55)); return { text, y: ((1 - q) * 112).toFixed(1), r: ((1 - q) * 5).toFixed(2) }; });
+    const line = (i) => { const q = at < 0 ? 0 : out(cl((at - tc - 0.05 - i * 0.09) / 0.5)); return { o: q.toFixed(3), y: ((1 - q) * 14).toFixed(1) }; };
+    const hlq = (i) => (at < 0 ? 0 : 100 * io(cl((at - tc - 0.6 - i * 0.18) / 0.45))).toFixed(1);
+    const shadow = (-tot * 1.4).toFixed(1) + 'px ' + (26 + Math.max(-40, Math.min(30, y)) * 0.25).toFixed(1) + 'px 30px -18px rgba(31,22,18,' + (y < -120 ? 0.25 : 0.55) + ')';
+    const pStatus = R ? 'Reduced motion: hangs straight, no drop' : !PH.on ? 'Waiting: About not in view yet' : !PH.taut ? 'Falling…' : PH.arm == null ? 'Swinging…' : PH.goal < 0.02 ? 'Resting tilt · keep scrolling' : Math.abs(th) > 0.3 || PH.goal < 1 ? 'Straightening…' : 'Settled at 0°';
+
+    const ex = [
+      { y: 0, date: 'Dec 2026 – Jan 2027\nIncoming', role: 'Research Intern (Winter)', org: 'NLP Lab · IIT Bhubaneswar', desc: 'LLM output annotation under Dr. Abhik Jana.', bullets: [] },
+      { y: 150, date: 'Sep 2026', role: 'Smart India Hackathon 2026', org: 'NIT Jalandhar', desc: 'Team selected after the internal round.', bullets: [] },
+      { y: 280, date: 'Aug 2026 – Present', role: 'Full-Stack Developer', org: 'Team XCEED · NIT Jalandhar', desc: "Core contributor to the Learning module of XCEED, with 260+ GitHub contributions to the team's repositories in 2026.", bullets: ['Runs and auto-checks Python and C submissions against hidden test cases.', 'Server-enforced quiz timer; answer keys never reach the browser.', 'ERP roster onboarding and a 9 AM faculty reminder job.'] }
+    ];
+    let reached = 0;
+    const marks = ex.map((m, i) => {
+      const hit = R ? 1 : this.tlHit[i];
+      if (hit) reached++;
+      const u = R || !hit ? 1 : cl((now - hit) / 260), r = R || !hit ? 1 : cl((now - hit) / 650);
+      return Object.assign({}, m, {
+        top: m.y,
+        bg: hit ? '#E8693F' : 'transparent', bd: hit ? '#E8693F' : '#6A5E55',
+        s: (hit ? (R ? 1 : back(u)) : 0.8).toFixed(3),
+        ringS: (1 + 1.8 * out(r)).toFixed(3), ringO: (hit && !R ? 0.7 * (1 - r) : 0).toFixed(3),
+        op: 1, tx: 0
+      });
+    });
+    const tlL = R ? 560 : this.tlL;
+    const P = [
+      { title: 'Darkroom', meta: 'Live ↗', href: 'https://darkroom-ishan.vercel.app', img: '/_blob/e044595a08a6e26c3957e0c7a18f3938' },
+      { title: 'XCEED Learning', meta: 'Repo ↗', href: 'https://github.com/zeroTwoishan/AMS-with-TimeTable/tree/main/server/src/modules/learningModule', img: '/_blob/7d1bc11c3701ef7004cc973e21ce191a' },
+      { title: 'CineScope', meta: 'Live ↗', href: 'https://cine-scope-zeta-five.vercel.app', img: '/_blob/6c3bfb8060bea3da042684ba4f8e70ca' },
+      { title: 'LitGit', meta: 'Repo ↗', href: 'https://github.com/zeroTwoishan/LitGit', img: '' }
+    ];
+    const h = this.state.hover;
+    const rows = P.map((r, i) => Object.assign({}, r, { enter: () => {
+      if (R) { this.my = this.py = 120 + i * 64; }
+      this.setState({ hover: i });
+    } }));
+    const cur = P[h >= 0 ? h : 0];
+    const ax = R ? 470 : this.px, ay = R ? this.py : this.py;
+    const tilt = R ? 0 : Math.max(-14, Math.min(14, (this.mx - this.px) * 0.25));
+
+    const tt = el('tag');
+    const tagRot = R || tt < 0 || tt > 4 ? 0 : 16 * Math.exp(-tt / 0.9) * Math.sin(2 * Math.PI * tt / 1.1);
+
+    const words = ['Meet', 'Ishan.'].map((text, i) => ({ text, y: (R ? 0 : (1 - out(cl((el('title') - i * 0.09) / 0.45))) * 105).toFixed(1) }));
+    const qc = R ? 1 : out(cl(el('count') / 0.9));
+    const counts = [{ n: 348, label: 'LeetCode solved' }, { n: 434, label: 'GitHub contributions' }, { n: 89, label: 'PRs merged' }].map((c) => ({ v: Math.round(c.n * qc), label: c.label }));
+
+    return {
+      reduce: R ? 'true' : 'false',
+      reduceLabel: R ? 'Reduced motion: on' : 'Reduced motion: off',
+      reduceBg: R ? '#E8693F' : 'transparent', reduceFg: R ? '#1F1612' : '#F3F0EA',
+      toggleReduce: () => this.setState({ reduce: !this.state.reduce }),
+      replayAll: () => { const n = performance.now(); this.t = { p: -1, tl: n + 200, tag: n + 300, title: n, count: n + 100 }; this.ph = { on: false }; this.sTop = 0; if (this.sc) this.sc.scrollTo({ top: 0 }); this.tlAuto = null; this.tlTop = 0; this.tlL = 0; this.tlHit = [0, 0, 0]; if (this.tlSc) this.tlSc.scrollTop = 0; },
+      pRot: th.toFixed(2), hinge: hg.toFixed(2), pDeg: th.toFixed(1), cardDeg: tot.toFixed(1), pStatus, restDeg: rest, kickDeg: kick,
+      ropePath, ringT: (d - 6).toFixed(1), shadow, abWords, ab0: line(0), ab1: line(1), ab2: line(2), ab3: line(3), hl0: hlq(0), hl1: hlq(1),
+      cardMove: (e) => {
+        const r = e.currentTarget.getBoundingClientRect(), sc = r.width / 640, t = performance.now();
+        const mx = (e.clientX - r.left) / sc, my = (e.clientY - r.top) / sc;
+        const m = this.mouse || { x: mx, y: my, t: t - 16, inside: false, vx: 0, vy: 0 };
+        const dtm = Math.max(8, t - m.t) / 1000;
+        const vx = 0.5 * m.vx + 0.5 * (mx - m.x) / dtm, vy = 0.5 * m.vy + 0.5 * (my - m.y) / dtm;
+        const inside = this.cardHit(mx, my);
+        if (inside && !m.inside && this.ph.on) {
+          const imp = Math.max(-90, Math.min(90, -vx * 0.06));
+          this.ph.vth += imp; this.ph.vhg -= 0.7 * imp;
+          if (this.ph.taut) this.ph.vy += Math.max(-180, Math.min(180, vy * 0.12));
+          if (this.ph.arm != null && this.ph.t > 0) this.ph.hits = (this.ph.hits || 0) + 1;
+        }
+        this.mouse = { x: mx, y: my, t, inside, vx, vy };
+      },
+      cardLeave: () => { this.mouse = null; },
+      slowOn: this.speed < 1 ? 'true' : 'false', slowLabel: this.speed < 1 ? 'Slow-mo 0.3× · on' : 'Slow-mo 0.3×',
+      toggleSlow: () => { this.speed = this.speed < 1 ? 1 : 0.3; },
+      setScroller: (el) => { if (el) this.sc = el; },
+      grab: (e) => { this.sc = e.currentTarget; },
+      onScroll: (e) => {
+        this.sc = e.currentTarget;
+        const top = e.currentTarget.scrollTop, ds = top - this.sTop; this.sTop = top;
+        if (!this.ph.on && top >= 168) this.startDrop();
+        else if (this.ph.on) {
+          if (this.ph.arm != null) this.ph.travel = (this.ph.travel || 0) + Math.abs(ds);
+          if (this.ph.taut && this.ph.goal < 1 && ds > 0) this.ph.vy += Math.min(160, ds * 4);
+        }
+      },
+      resetP: () => { clearTimeout(this.auto1); clearTimeout(this.auto2); this.ph = { on: false }; this.sTop = 0; if (this.sc) this.sc.scrollTo({ top: 0 }); },
+      autoP: () => {
+        this.ph = { on: false }; this.sTop = 0;
+        clearTimeout(this.auto1); clearTimeout(this.auto2);
+        if (!this.sc) return;
+        this.sc.scrollTo({ top: 0 });
+        const f = 1 / this.speed;
+        this.auto1 = setTimeout(() => this.sc && this.sc.scrollTo({ top: 250, behavior: 'smooth' }), 300);
+        this.auto2 = setTimeout(() => this.sc && this.sc.scrollTo({ top: 430, behavior: 'smooth' }), 300 + 3400 * f);
+      },
+      marks, tlL: tlL.toFixed(1), tlHead: (tlL - 4.5).toFixed(1), tlHeadOp: R || tlL >= 559 ? 0 : 1, tlCount: '0' + reached,
+      tlRef: (el) => { if (el) this.tlSc = el; },
+      tlGrab: (e) => { this.tlSc = e.currentTarget; },
+      tlScroll: (e) => { this.tlSc = e.currentTarget; this.tlTop = e.currentTarget.scrollTop; },
+      tlPlay: () => { if (!this.tlSc) return; this.tlSc.scrollTop = 0; this.tlTop = 0; this.tlL = 0; this.tlHit = [0, 0, 0]; this.tlAuto = { from: 0, to: this.tlSc.scrollHeight - this.tlSc.clientHeight, start: performance.now() + 400, dur: 3200 }; },
+      tlReset: () => { this.tlAuto = null; this.tlTop = 0; this.tlL = 0; this.tlHit = [0, 0, 0]; if (this.tlSc) this.tlSc.scrollTop = 0; },
+      rows,
+      move: (e) => {
+        if (R) return;
+        const r = e.currentTarget.getBoundingClientRect(), s = r.width / 640;
+        this.mx = (e.clientX - r.left) / s; this.my = (e.clientY - r.top) / s;
+      },
+      leave: () => this.setState({ hover: -1 }),
+      cardOp: this.a.toFixed(3), cardSc: (0.7 + 0.3 * this.a).toFixed(3),
+      cardL: (ax - 116).toFixed(1), cardT: (ay + 48).toFixed(1), cardRot: tilt.toFixed(2),
+      cx1: R ? ax : this.mx, cy1: R ? ay : this.my, cx2: ax, cy2: ay + 48,
+      img: cur.img, hasImg: !!cur.img, noImg: !cur.img,
+      tagRot: tagRot.toFixed(2),
+      sendLabel: this.state.sent ? 'Sent ✓ · press to replay' : 'Send message',
+      send: () => { this.t.tag = performance.now(); this.setState({ sent: true }); },
+      words, replayTitle: replay('title'),
+      counts, replayCount: replay('count')
+    };
+  }
+}
+</script>
+</body>
+</html>

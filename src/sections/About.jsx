@@ -1,130 +1,181 @@
-import { useRef } from 'react'
-import { gsap, useGSAP, reveal, MOTION } from '../motion/gsap.js'
-import SectionHead from '../components/SectionHead.jsx'
-import Mark from '../components/Mark.jsx'
-import Odometer from '../components/Odometer.jsx'
-import { bio, contact } from '../data/projects.js'
-import stats from '../data/stats.json' with { type: 'json' }
+import { useEffect, useRef } from 'react'
+import { bio } from '../data/projects.js'
+import { Title } from '../components/ui.jsx'
+import { gsap, SplitText, MOTION } from '../motion/gsap.js'
+import { whileVisible } from '../motion/scheduler.js'
+import { handoff, requestHold } from '../motion/handoff-instance.js'
+import { createPortrait, stepPortrait, scrollPortrait, hitPortrait, tapPortrait, ringPos, cardHit, CORD, ROPE } from '../motion/physics/portrait.js'
+import { createTwist } from '../motion/physics/swing.js'
+import { createRope, stepRope, prewarm } from '../motion/physics/rope.js'
+import '../styles/about.css'
 
-const { leetcode: lc, github: gh } = stats
-// Difficulty split of solved problems. Each segment is labelled with its number too, so colour is never the only cue.
-const split = [
-  ['Easy', lc.easy, 'bg-ash-light'],
-  ['Medium', lc.medium, 'bg-safelight-bright'],
-  ['Hard', lc.hard, 'bg-rose'],
-]
+const RAD = Math.PI / 180
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x))
+const EDGES = [1, 2, 3, 4, 5, 6, 7, 8] // ink layers behind the frame at translateZ(−1 … −8 px) (MOTION.md §16.4)
+const RADIUS = 'rounded-[36px] md:max-lg:rounded-[48px] lg:rounded-[64px]'
 
-// The frame-counter board: only numbers that update themselves (stats.json), never typed by hand.
-// PR counts appear once the daily job has fetched them with its token (see scripts/fetch-stats.mjs).
-const board = [
-  ['LeetCode problems solved', lc.solved],
-  ['GitHub contributions, last year', gh.contributionsLastYear],
-  ...(gh.prsAuthored ? [['Pull requests authored', gh.prsAuthored], ['Merged into main', gh.prsMerged]] : []),
-  ['Public repos', gh.publicRepos],
-]
-
-// A year of activity, one square per day, a column per week (the GitHub layout). Levels 0–4 set the opacity.
-const SHADE = ['bg-silver/[0.07]', 'opacity-35', 'opacity-55', 'opacity-80', '']
-function Heatmap({ title, summary, heat, color }) {
-  return (
-    <figure className="min-w-0">
-      <figcaption className="flex items-baseline justify-between gap-4 text-sm">
-        <span className="label text-silver">{title}</span>
-        <span className="text-ash">{summary}</span>
-      </figcaption>
-      {/* Phones: fixed-size squares, clipped to the most recent months. Desktop: the whole year, fluid. */}
-      <div aria-hidden="true" className="mt-3 flex justify-end overflow-hidden">
-        <div className="heat grid shrink-0 auto-cols-[9px] grid-flow-col grid-rows-7 gap-[3px] lg:w-full lg:auto-cols-fr">
-          {heat.levels.split('').map((level, i) => (
-            <span
-              key={i}
-              style={i === 0 ? { gridRowStart: new Date(heat.start).getUTCDay() + 1 } : undefined}
-              className={`aspect-square rounded-[2px] ${level === '0' ? SHADE[0] : `${color} ${SHADE[level]}`}`}
-            />
-          ))}
-        </div>
-      </div>
-    </figure>
-  )
+// Underlined phrases (MOTION.md §3): drawn at the catch + 600 / 780 ms.
+const MARKS = ['NIT Jalandhar', 'full-stack web apps']
+function marked(text) {
+  const parts = text.split(new RegExp(`(${MARKS.join('|')})`))
+  return parts.map((p, i) => {
+    const k = MARKS.indexOf(p)
+    return k < 0 ? p : <span key={i} className="about-mark" style={{ '--d': `${0.6 + 0.18 * k}s` }}>{p}</span>
+  })
 }
 
+// About: the portrait hangs from the section's top edge on a cord (MOTION.md §3). The server renders it
+// hanging straight with all text shown. With motion it drops when the hero → About hand-off releases it (§17.1),
+// once per load; About being 30% in view is one of the two requests.
 export default function About() {
-  const scope = useRef(null)
+  const root = useRef(null)
 
-  useGSAP(() => {
-    gsap.matchMedia().add(MOTION, () => {
-      const $ = (s) => scope.current.querySelector(s)
-      // Whole paragraphs, not split lines: body text wraps differently once the fonts load.
-      const copy = gsap.from('.about-copy > *', { opacity: 0.15, y: 12, duration: 0.8, stagger: 0.15, ease: 'power2.out', paused: true })
-      const panel = gsap.timeline({ paused: true })
-        .from('.odo-strip', { y: 0, duration: 1.4, stagger: 0.06, ease: 'power3.out', clearProps: 'transform' }) // roll up from 0, then hand back to CSS
-        .from('.split-bar > span', { scaleX: 0, transformOrigin: 'left', duration: 0.9, stagger: 0.12, ease: 'power3.out' }, 0.1)
-        .from('.heat > span', { scale: 0, duration: 0.4, ease: 'power2.out', stagger: { amount: 1, grid: 'auto', from: 'start' } }, 0.2)
-      const stops = [reveal($('.about-copy'), () => copy.play()), reveal($('.exposure'), () => panel.play())]
-      return () => stops.forEach((stop) => stop())
-    })
-  }, { scope, idle: true })
+  useEffect(() => {
+    if (!matchMedia(MOTION).matches || !document.documentElement.classList.contains('js')) return
+    const el = root.current
+    const hang = el.querySelector('[data-hang]'), card = el.querySelector('[data-card]'), path = el.querySelector('[data-cord]')
+    const shadow = el.querySelector('[data-shadow]'), para = el.querySelector('[data-para]')
+    let off = null, split = null, dropped = false, catchDone = false, quiet = 0, lastY = scrollY
+    const ptr = { x: 0, y: 0, vx: 0, vy: 0, t: 0, inside: false }
+    const w = card.offsetWidth
+    const P = createPortrait({ s: w / 180 })
+    const tw = createTwist()
+    const ceiling = { x: 0, y: 0 }
+    const ropeOpts = { length: CORD * P.s, g: ROPE.g * P.s, damping: ROPE.damping, iterations: ROPE.iterations }
+    const rope = prewarm(createRope(ROPE.n, ceiling, ringPos(P)), ceiling, ringPos(P), ropeOpts, 0.5)
+
+    const wake = () => {
+      quiet = 0
+      if (dropped && !off) off = whileVisible(el, sub, '0px')
+    }
+    const sleep = () => (off?.(), (off = null))
+
+    const paint = () => {
+      const r = ringPos(P), a = P.th + P.hg
+      // The twist is drawn after the swing's rotate (§16.4).
+      card.style.transform = `translate(${(r.x - w / 2).toFixed(2)}px, ${(r.y - 7).toFixed(2)}px) rotate(${a.toFixed(3)}deg) rotateY(${tw.theta.toFixed(4)}rad)`
+      // §3 shadow: x = −1.4·angle, y = 26 + clamp(y, −40, 30)·0.25, alpha .25 while high (.55 otherwise).
+      shadow.style.transform = `translate3d(${clamp(-a * 1.4, -30, 30).toFixed(1)}px, ${(clamp(P.y, -40, 30) * 0.25).toFixed(1)}px, -9px)`
+      shadow.style.opacity = P.y < -120 * P.s ? 0.45 : 1
+      let d = 'M0 0'
+      for (let i = 1; i < rope.length - 1; i++) d += ` Q${rope[i].x.toFixed(1)} ${rope[i].y.toFixed(1)} ${((rope[i].x + rope[i + 1].x) / 2).toFixed(1)} ${((rope[i].y + rope[i + 1].y) / 2).toFixed(1)}`
+      path.setAttribute('d', `${d} L${r.x.toFixed(1)} ${r.y.toFixed(1)}`)
+      if (quiet > 0.5) sleep() // at rest: nothing runs until a scroll or a hit moves it
+    }
+
+    const sub = {
+      step(h) {
+        const wasTaut = P.taut, vth = P.vth
+        stepPortrait(P, h)
+        tw.step(h, ((P.vth - vth) / h) * RAD, false)
+        stepRope(rope, h, ceiling, ringPos(P), ropeOpts)
+        if (!wasTaut && P.taut && !catchDone) (catchDone = true), queueMicrotask(onCatch)
+        const still = P.arm && P.taut && Math.abs(P.vy) < 2 * P.s && Math.abs(P.vth) < 0.5 && Math.abs(P.vhg) < 0.5 && Math.abs(tw.w) < 0.005
+        quiet = still ? quiet + h : 0
+      },
+      frame: paint,
+    }
+
+    // Catch: the paragraph lines rise, then the underlines draw (CSS delays). Runs after the physics step.
+    const onCatch = () => {
+      el.classList.add('about-marked')
+      if (split) gsap.to(split.lines, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', delay: 0.05, stagger: 0.09, onComplete: () => (split?.revert(), (split = null)) })
+    }
+
+    // Released: split the paragraph into lines here (outside the loop), then drop.
+    const drop = () => {
+      if (dropped) return
+      split = SplitText.create(para, { type: 'lines' })
+      gsap.set(split.lines, { y: 14, opacity: 0 })
+      el.classList.add('about-in')
+      dropped = true
+      wake()
+    }
+
+    // Pre-drop: the card waits above the section top (clipped by the section), the title words below their masks.
+    paint()
+    el.classList.add('about-armed')
+    const offRelease = handoff.onRelease(drop)
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      requestHold('about-30')
+    }, { threshold: 0.3 })
+    io.observe(el)
+
+    const onScroll = () => {
+      const ds = scrollY - lastY
+      lastY = scrollY
+      if (!dropped || P.goal >= 1) return // once straightened, scrolling never moves it again
+      scrollPortrait(P, ds)
+      wake()
+    }
+    // Cursor hits: the pointer entering the card's rotated bounds, with smoothed velocity. Enter only.
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse' || !dropped) return
+      const b = hang.getBoundingClientRect(), t = e.timeStamp, dt = Math.max(8, t - ptr.t) / 1000
+      const x = e.clientX - b.left, y = e.clientY - b.top
+      ptr.vx = 0.5 * ptr.vx + (0.5 * (x - ptr.x)) / dt
+      ptr.vy = 0.5 * ptr.vy + (0.5 * (y - ptr.y)) / dt
+      Object.assign(ptr, { x, y, t })
+      const inside = cardHit(P, x, y)
+      if (inside && !ptr.inside) hitPortrait(P, ptr.vx, ptr.vy), wake()
+      ptr.inside = inside
+    }
+    const onTap = (e) => e.pointerType !== 'mouse' && dropped && (tapPortrait(P), wake())
+    addEventListener('scroll', onScroll, { passive: true })
+    el.addEventListener('pointermove', onMove)
+    card.addEventListener('pointerup', onTap)
+    return () => {
+      io.disconnect()
+      offRelease()
+      sleep()
+      split?.revert()
+      removeEventListener('scroll', onScroll)
+      el.removeEventListener('pointermove', onMove)
+      card.removeEventListener('pointerup', onTap)
+    }
+  }, [])
 
   return (
-    <section id="about" data-tone="rose" ref={scope} aria-labelledby="about-title" className="wrap py-24 lg:py-40">
-      <SectionHead id="about-title" frame="FR.03 · About" meta={<Mark mark="will" />}>Behind the <em>lens.</em></SectionHead>
-
-      <div className="mt-12 space-y-12">
-        <div className="about-copy space-y-10">
-          <p className="text-lg leading-relaxed text-silver/90">{bio.about}</p>
-          <blockquote className="border-l-2 border-safelight-bright pl-6 font-display text-2xl leading-snug md:text-3xl">
-            {bio.approach}
-          </blockquote>
+    <section id="about" ref={root} aria-labelledby="about-h" className="sec relative overflow-hidden bg-paper">
+      <div className="wrap flex flex-wrap items-start justify-between gap-x-4 gap-y-8 max-[360px]:gap-x-3 lg:gap-x-16">
+        <div className="max-lg:contents lg:max-w-[640px] lg:flex-[1_1_560px]">
+          <Title id="about-h" lines={['Meet', 'Ishan.']} className="!mb-0 pt-2 lg:pt-0" auto={false} />
+          <p data-para className="order-last w-full text-[17px] leading-[1.6] lg:mt-10 lg:text-[19px]">{marked(bio.about)}</p>
         </div>
-
-        <aside aria-labelledby="exposure-title" className="exposure glass rounded-3xl p-6 md:p-8">
-          <div className="flex items-baseline justify-between gap-4">
-            <h3 id="exposure-title" className="label text-silver">Exposure data</h3>
-            <p className="label text-ash">Updated {gh.updatedAt}</p>
+        {/* The cord hangs from the section's top edge: the column starts above the padding. */}
+        <div className="relative -mt-[88px] flex w-[148px] justify-center max-[360px]:w-[128px] md:max-lg:w-[220px] lg:-mt-[144px] lg:w-[300px]">
+          <div data-hang className="about-hang relative h-[272px] w-0 max-[360px]:h-[238px] md:max-lg:h-[400px] lg:h-[504px]">
+            <span aria-hidden="true" className="about-cord-static absolute left-[-0.75px] top-0 h-[var(--cord)] w-[1.5px] bg-ink" />
+            <svg aria-hidden="true" className="about-cord pointer-events-none absolute left-0 top-0 overflow-visible">
+              <path data-cord fill="none" stroke="#1F1612" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            <figure data-card className="about-card absolute left-0 top-0 m-0 origin-top">
+              <span aria-hidden="true" className="about-ring relative z-10 mx-auto -mb-1 block size-3.5 rounded-full border-[2.5px] border-ink bg-paper" />
+              <span className="about-body relative block">
+                {/* The swinging shadow and the ink edge: behind the frame, with its radius. */}
+                <span aria-hidden="true" data-shadow className="about-shadow pointer-events-none absolute inset-[30px] rounded-[6px] md:max-lg:rounded-[18px] lg:rounded-[34px]" />
+                {EDGES.map((z) => (
+                  <span key={z} aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-ink ${RADIUS}`} style={{ transform: `translateZ(-${z}px)` }} />
+                ))}
+                <span className={`about-frame block h-[180px] w-[148px] overflow-hidden border-[3px] border-ink max-[360px]:h-[156px] max-[360px]:w-[128px] md:max-lg:h-[267px] md:max-lg:w-[220px] lg:h-[340px] lg:w-[280px] lg:border-4 ${RADIUS}`}>
+                  <picture>
+                    <source type="image/avif" srcSet="/media/portrait/ishan-crop-480.avif 480w, /media/portrait/ishan-crop-760.avif 760w" sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, (min-width: 360px) 148px, 128px" />
+                    <img
+                      src="/media/portrait/ishan-crop-480.webp"
+                      srcSet="/media/portrait/ishan-crop-480.webp 480w, /media/portrait/ishan-crop-760.webp 760w"
+                      sizes="(min-width: 1024px) 280px, (min-width: 768px) 220px, (min-width: 360px) 148px, 128px"
+                      width="480" height="600" loading="lazy" decoding="async"
+                      alt="Portrait of Ishan Keshari"
+                      className="block size-full object-cover"
+                    />
+                  </picture>
+                </span>
+              </span>
+            </figure>
           </div>
-
-          <dl className="mt-6 lg:grid lg:grid-cols-2 lg:gap-x-16">
-            {board.map(([label, n]) => (
-              <div key={label} className="flex items-center justify-between gap-4 border-b border-silver/10 py-4">
-                <dt className="label max-w-[7rem] text-ash sm:max-w-[9rem]">{label}</dt>
-                <dd><Odometer value={n} /></dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-6">
-            <p className="text-sm text-ash">
-              LeetCode by difficulty, almost all in C++ ·{' '}
-              <a href={contact.leetcode} target="_blank" rel="noreferrer" className="text-silver underline-offset-4 hover:underline">
-                profile ↗<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </p>
-            <div aria-hidden="true" className="split-bar mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full">
-              {split.map(([name, n, color]) => <span key={name} className={color} style={{ flexGrow: n }} />)}
-            </div>
-            <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-              {split.map(([name, n, color]) => (
-                <div key={name} className="flex items-center gap-2">
-                  <span aria-hidden="true" className={`size-2 rounded-full ${color}`} />
-                  <dt className="text-ash">{name}</dt>
-                  <dd className="text-silver">{n}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {gh.heat && lc.heat && (
-            <div className="mt-8 grid gap-8 border-t border-silver/10 pt-6 lg:grid-cols-2 lg:gap-x-16">
-              <Heatmap title="GitHub" summary="daily contributions" heat={gh.heat} color="bg-safelight-bright" />
-              <Heatmap title="LeetCode" summary="daily submissions" heat={lc.heat} color="bg-[#ffa116]" />
-            </div>
-          )}
-
-          <p className="mt-8 border-t border-silver/10 pt-6 text-sm text-silver/90">
-            B.Tech Instrumentation and Control
-            <span className="block text-ash">NIT Jalandhar · Class of 2029</span>
-          </p>
-        </aside>
+        </div>
       </div>
     </section>
   )

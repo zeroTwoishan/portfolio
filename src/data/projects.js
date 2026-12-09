@@ -5,16 +5,19 @@
 // The one import is stats.json, which both Node and Vite read with `with { type: 'json' }`.
 
 import stats from './stats.json' with { type: 'json' }
+import { isCount } from './stats.js'
 
 // Counts come from stats.json (refreshed by scripts/fetch-stats.mjs), never typed by hand.
-const solved = stats.leetcode.solved
+// A missing or invalid count drops its clause, so the page never says "undefined".
+const solved = stats.leetcode?.solved
+const hasSolved = isCount(solved)
 
 export const bio = {
   name: 'Ishan Keshari',
   role: 'Full-Stack Developer · learning ML',
   pitch: 'Engineering student at NIT Jalandhar who builds full-stack web apps, and is now learning machine learning.',
   about:
-    `I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days (${solved} so far), and I'm learning machine learning from scratch with CampusX's 100 Days of ML.`, // draft from QUESTIONS.md 1.3
+    `I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days${hasSolved ? ` (${solved} so far)` : ''}, and I'm learning machine learning from scratch with CampusX's 100 Days of ML.`, // draft from QUESTIONS.md 1.3
   siteUrl: 'https://ishan-keshari.vercel.app', // your final portfolio URL
   photo: '/media/portrait/ishan-edit-720.webp', // generated from source-media/ishan.png by scripts/images.mjs
   openTo: 'Open to research or software internships: winter (20 Dec 2026 – 20 Jan 2027) and summer 2027', // '' hides the badge
@@ -34,6 +37,61 @@ export const story = [
   { when: 'Nov 2026', what: 'Started learning machine learning; applied for IIT research internships' },
 ]
 
+// Hero headline (SPEC.md §5): Layer A is the one-line answer, each question is 2–4 lines, broken by hand.
+// Every line stays within ~7.2 em of Archivo 900 / 112% so it swings from 360 px up. All true from the work below.
+export const headlines = {
+  answer: ['Ask Ishan'], // Revision 2: "Ask Ishan", no period (it also keeps 360 px swinging)
+  questions: [
+    ['Need code', 'graded', 'in the', 'browser?'], // XCEED: lab code runs and is checked against hidden tests
+    ['Need a', 'Sharp', 'image', 'pipeline?'], // Darkroom: the Sharp pipeline that renders on Apply
+    ['Need', 'LeetCode', 'synced to', 'GitHub?'], // LitGit
+    ['Need two', 'APIs in', 'one', 'search?'], // CineScope: TMDB + AniList
+  ],
+}
+
+// Experience (SPEC.md §5). The XCEED description is the résumé's wording; its figure is résumé copy, not a stats counter.
+export const experience = [
+  {
+    when: 'Dec 2026 – Jan 2027',
+    status: 'Incoming',
+    role: 'Research Intern (Winter)',
+    org: 'NLP Lab · IIT Bhubaneswar',
+    description: 'LLM output annotation under Dr. Abhik Jana.',
+    bullets: [],
+  },
+  {
+    when: 'Aug 2026 – Present',
+    role: 'Full-Stack Developer',
+    org: 'Team XCEED · NIT Jalandhar',
+    description:
+      "Core contributor to the Learning module of XCEED, the institute's in-house platform for attendance, timetables and teaching (web, Android and iOS), with 260+ GitHub contributions to the team's repositories in 2026.",
+    bullets: [
+      "Runs and auto-checks students' Python and C notebook submissions in the browser against hidden test cases, replacing PDF uploads.",
+      "Quiz timer enforced on the server; answer keys never reach the student's browser.",
+      "Student onboarding from the institute's ERP roster (.xlsx), with email invitations.",
+      'Timetable integration, plus a node-cron job that reminds faculty at 9 AM to set up missing classrooms.',
+    ],
+  },
+]
+
+// `confirm: true` = waiting for Ishan's confirmation (README, "For Ishan to decide"): kept in the data, not rendered.
+export const education = [
+  {
+    when: '2025 – Present',
+    degree: 'B.Tech, Instrumentation and Control Engineering',
+    school: 'Dr B R Ambedkar National Institute of Technology Jalandhar',
+    notes: [{ text: 'CGPA 8.44' }, { text: 'NITJ Data Science Club', confirm: true }],
+  },
+]
+
+export const credentials = {
+  achievements: [
+    { title: 'Qualified JEE Advanced', detail: '2025' },
+    { title: 'Smart India Hackathon 2026', detail: 'Selected after the NIT Jalandhar internal round' },
+  ],
+  languages: { items: ['English', 'Hindi'], confirm: true },
+}
+
 export const projects = [
   // Darkroom: strongest solo project, so it's the first card.
   // Talking points from the README:
@@ -48,6 +106,7 @@ export const projects = [
   {
     slug: 'darkroom',
     title: 'Darkroom',
+    decision: 'Preview edits in the browser. Render once on Apply.',
     summary:
       'A photo editor that runs in the browser and does the real work on a server: live preview, one Apply, non-destructive versions.',
     problem:
@@ -65,7 +124,7 @@ export const projects = [
     // Web sizes made by scripts/images.mjs; the animated original stays at /media/darkroom.webp.
     img: { base: '/media/darkroom-poster', widths: [800, 1120], w: 1120, h: 700 },
     preview: '/media/darkroom.webp', // animated demo, swapped in while the print is on screen (desktop)
-    alt: "Darkroom landing page: 'Edit photos in your browser', with a box to upload a photo",
+    alt: 'Darkroom editor comparing a mountain photo before and after a grayscale edit, saved as version 1',
   },
 
   // XCEED Learning: team project. Only features confirmed from Ishan's own commits are listed.
@@ -85,11 +144,12 @@ export const projects = [
   {
     slug: 'xceed-learning',
     title: 'XCEED Learning',
+    decision: 'Run lab code in the browser. Grade it against hidden tests.',
     summary:
       "The learning module of XCEED, NIT Jalandhar's in-house platform for attendance, timetables and teaching (web, Android and iOS).",
     problem:
       'Students submitted lab work as PDFs and teachers checked every one by hand. Now code runs in the browser and is marked automatically against hidden test cases.',
-    role: 'Full-stack developer in Team XCEED (Aug 2026 – present); one of 5 main contributors to the learning module, 170+ contributions to the team repos',
+    role: "Full-stack developer in Team XCEED (Aug 2026 – present); one of 5 main contributors to the learning module, with 260+ GitHub contributions to the team's repositories in 2026",
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'node-cron'],
     challenge:
       "Running students' Python and C code safely in the browser and marking it against test cases they can't see.",
@@ -109,6 +169,7 @@ export const projects = [
   {
     slug: 'cinescope',
     title: 'CineScope',
+    decision: 'Two APIs, one search. TMDB and AniList share one card.',
     summary: 'One place to explore movies, TV series and anime, with trailers and a personal watchlist.',
     problem: 'I wanted one place to look up movies, shows and anime instead of switching between different apps.',
     role: 'Solo project: design, frontend and deployment',
@@ -133,6 +194,7 @@ export const projects = [
   {
     slug: 'litgit',
     title: 'LitGit',
+    decision: 'Commit each accepted solution. Backfill the rest in one sync.',
     summary:
       'A Chrome extension that commits every accepted LeetCode solution to GitHub, with the problem statement and runtime and memory stats.',
     problem:
@@ -180,7 +242,7 @@ export const funFacts = [
   'Horror films are my comfort watch.',
   'I watch a lot of anime.',
   'I type Hindi in Roman letters all day (Hinglish).',
-  `${solved} LeetCode problems, almost all in C++.`,
+  ...(hasSolved ? [`${solved} LeetCode problems, almost all in C++.`] : []),
   'I wrote a Chrome extension so my LeetCode solutions push themselves to GitHub.',
   'I keep design-language docs from ~75 companies for UI ideas.',
   'Spare Arduino Nanos and ESP boards live in my drawer.',
