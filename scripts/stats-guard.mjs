@@ -21,8 +21,12 @@ function submissions(json) {
 
 const DAY = 86_400_000
 
-// GitHub's cells: unique, contiguous UTC days, each with a level 0–4, so later dates can't shift.
-function heat(days) {
+const iso = (t) => new Date(t).toISOString().slice(0, 10)
+
+// GitHub's cells: unique, contiguous UTC days, each with a level 0–4, so later dates can't shift. They must also
+// cover the requested window (heatStart to today); GitHub draws the year in the profile's time zone, so each end
+// may be one day off, but a missing prefix or suffix is a failed fetch, never a shorter year.
+function heat(days, { heatStart, today }) {
   if (days.length < 300) throw new Error('contribution days not found in the page')
   days.forEach(([date, level], i) => {
     if (!/^[0-4]$/.test(level)) throw new Error(`level ${level} on ${date} is not 0–4`)
@@ -30,7 +34,10 @@ function heat(days) {
     if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== date) throw new Error(`${date} is not a date`)
     if (i && t - Date.parse(days[i - 1][0]) !== DAY) throw new Error(`contribution days are not contiguous at ${date}`)
   })
-  return { start: days[0][0], levels: days.map((d) => d[1]).join('') }
+  const first = days[0][0], last = days.at(-1)[0]
+  if (Date.parse(first) > Date.parse(heatStart) + DAY) throw new Error(`calendar starts ${first}, after the requested ${heatStart}`)
+  if (Date.parse(last) < Date.parse(today) - DAY) throw new Error(`calendar ends ${last}, before ${iso(Date.parse(today) - DAY)}`)
+  return { start: first, levels: days.map((d) => d[1]).join('') }
 }
 
 // `data` is the LeetCode GraphQL response's `data`.
@@ -38,11 +45,14 @@ export function withLeetcode(stats, data, { username, today, heatStart }) {
   const user = data?.matchedUser
   if (!user) throw new Error('no user in response')
   const n = Object.fromEntries((user.submitStatsGlobal?.acSubmissionNum ?? []).map((d) => [d.difficulty?.toLowerCase(), d.count]))
+  const [solved, easy, medium, hard] = ['all', 'easy', 'medium', 'hard'].map((k) => count(n[k], k))
+  // The total and the breakdown are saved together, so they must agree (All 0 with 348 by difficulty is not a zero).
+  if (solved !== easy + medium + hard) throw new Error(`solved ${solved} is not easy + medium + hard (${easy + medium + hard})`)
   return {
     ...stats,
     leetcode: {
       username,
-      solved: count(n.all, 'solved'), easy: count(n.easy, 'easy'), medium: count(n.medium, 'medium'), hard: count(n.hard, 'hard'),
+      solved, easy, medium, hard,
       ranking: count(user.profile?.ranking, 'ranking'),
       heat: { start: heatStart, levels: calendarLevels(submissions(user.userCalendar?.submissionCalendar), heatStart, today) },
       updatedAt: today,
@@ -51,12 +61,14 @@ export function withLeetcode(stats, data, { username, today, heatStart }) {
 }
 
 // `user` is the GitHub REST user; `html` is the public contributions page.
-export function withGithub(stats, user, html, { username, today }) {
+export function withGithub(stats, user, html, { username, today, heatStart }) {
   html = html.replace(/\s+/g, ' ')
   // shortcut: the contributions count is read from GitHub's public profile HTML, which can change;
   // switch to the GraphQL API (needs a token) if this starts failing.
-  const match = html.match(/(\d{1,3}(?:,\d{3})+|\d+) contributions? in the last year/)
+  // The whole token before "contributions", so "-1", "12.5" or "1,23" fail instead of saving their tail.
+  const match = html.match(/([^\s>]+) contributions? in the last year/)
   if (!match) throw new Error('contributions count not found in the page')
+  if (!/^(\d{1,3}(,\d{3})+|\d+)$/.test(match[1])) throw new Error(`contributions count ${JSON.stringify(match[1])} is not a number`)
   // One cell per day in the same HTML: its date and its level (validated in heat()).
   const days = [...html.matchAll(/data-date="([^"]*)"[^>]*data-level="([^"]*)"/g)].map((m) => [m[1], m[2]]).sort()
   return {
@@ -66,7 +78,7 @@ export function withGithub(stats, user, html, { username, today }) {
       username,
       publicRepos: count(user?.public_repos, 'public_repos'),
       contributionsLastYear: count(Number(match[1].replace(/,/g, '')), 'contributions'),
-      heat: heat(days),
+      heat: heat(days, { heatStart, today }),
       updatedAt: today,
     },
   }

@@ -40,7 +40,7 @@ try {
 try {
   const user = await (await get(`https://api.github.com/users/${GITHUB_USER}`)).json()
   const html = await (await get(`https://github.com/users/${GITHUB_USER}/contributions`)).text()
-  stats = withGithub(stats, user, html, { username: GITHUB_USER, today })
+  stats = withGithub(stats, user, html, { username: GITHUB_USER, today, heatStart })
   console.log(`GitHub: ${stats.github.publicRepos} repos, ${stats.github.contributionsLastYear} contributions`)
 } catch (err) {
   console.warn(`GitHub fetch failed (${err.message}); keeping the saved numbers`)

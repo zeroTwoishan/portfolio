@@ -101,3 +101,31 @@ test('a PR payload with a non-numeric or missing count, errors, or a drop keeps 
   keepsSaved((s) => withPrs(s, prs(97, 0))) // Codex: would erase 91 observed merges
   keepsSaved((s) => withPrs(s, prs(97, 90))) // merged dropped below the saved 91
 })
+
+// Codex review on PR #3: contradictory totals, malformed count tokens, and calendars that miss part of the year.
+test('LeetCode totals that contradict the breakdown keep the saved entry; a consistent zero is accepted', () => {
+  keepsSaved((s) => withLeetcode(s, leetcode([{ difficulty: 'All', count: 0 }, ...counts.slice(1)]), ctx)) // All 0, 164/174/12
+  keepsSaved((s) => withLeetcode(s, leetcode([{ difficulty: 'All', count: 351 }, ...counts.slice(1)]), ctx))
+  const zero = ['All', 'Easy', 'Medium', 'Hard'].map((difficulty) => ({ difficulty, count: 0 }))
+  const next = withLeetcode(saved(), leetcode(zero), ctx).leetcode
+  assert.deepEqual([next.solved, next.easy, next.medium, next.hard], [0, 0, 0, 0])
+})
+
+test('a malformed contributions token keeps the saved entry, even when its tail looks like a count', () => {
+  for (const token of ['-1', '12.5', '1,23', '1,2345', ',441', '441,'])
+    keepsSaved((s) => withGithub(s, { public_repos: 15 }, page(`${token} contributions in the last year`), ctx))
+  const tagged = `<h2 class="f4">1,234 contributions in the last year</h2><table>${days}</table>`
+  assert.equal(withGithub(saved(), { public_repos: 15 }, tagged, ctx).github.contributionsLastYear, 1234)
+})
+
+const year = { username: 'u', today: '2026-12-08', heatStart: '2025-12-07' } // the snapshot's 367-day window
+const span = (from, n) => Array.from({ length: n }, (_, i) => `<td data-date="${new Date(Date.parse(from) + i * 86_400_000).toISOString().slice(0, 10)}" data-level="${i % 5}"></td>`).join('')
+const yearPage = (cells) => `<h2>441 contributions in the last year</h2><table>${cells}</table>`
+
+test('a contribution calendar that misses the start or the end of the requested year keeps the saved entry', () => {
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, yearPage(span('2025-12-07', 300)), year)) // Codex: first 300 of 367 days
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, yearPage(span('2026-02-01', 311)), year)) // missing prefix
+  assert.equal(withGithub(saved(), { public_repos: 15 }, yearPage(span('2025-12-07', 367)), year).github.heat.levels.length, 367)
+  // GitHub draws the year in the profile's time zone: either end may be one day off.
+  assert.equal(withGithub(saved(), { public_repos: 15 }, yearPage(span('2025-12-08', 365)), year).github.heat.start, '2025-12-08')
+})
