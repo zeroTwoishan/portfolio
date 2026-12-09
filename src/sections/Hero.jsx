@@ -4,6 +4,7 @@ import Header from '../components/Header.jsx'
 import { whileVisible, reducedMotion, isCompact } from '../motion/scheduler.js'
 import { introClock } from '../motion/intro-clock.js'
 import { handoff, requestHold } from '../motion/handoff-instance.js'
+import { heroPhase } from '../motion/hero-phase.js'
 import { measureFit, headlineSizes, pendulumParams } from '../motion/physics/geometry.js'
 import { createPendulum, stepPendulum, angleDeg, angularVel, placeAt, startAngleFor } from '../motion/physics/pendulum.js'
 import { clipPaths, createSwapper } from '../motion/physics/wipe.js'
@@ -110,18 +111,15 @@ export default function Hero() {
       const { g, vw, H, compact, tag } = f
       const p = pendulumParams({ vw, H, pivotY: g.pivotY, L: g.L })
       const s = createPendulum({ ...p, startDeg: startAngleFor(g.A, p) })
-      // Under reduced motion the hero is still: the static composition, with "Swing it" where a swing fits.
-      let phase = reduce ? 'held' : !prev ? 'wait' : prev.phase === 'glide' ? prev.glideTo : prev.phase
-      // 'held' is only reduced motion's still: when full motion returns mid-visit, the visitor's own choice decides
-      // (their Pause is kept apart from the preference's hold), and a swing resumes with Ask Ishan shown.
+      // Reduced motion holds the hero still; when full motion returns, the visitor's own Pause decides, even mid
+      // "Swing it" (hero-phase.js). A resumed swing marks the catch as past, so Ask Ishan shows.
+      const { phase, fromReduced } = heroPhase({ reduce, prev })
       const userPaused = prev?.userPaused ?? false
-      const fromHeld = !reduce && phase === 'held'
-      if (fromHeld) phase = userPaused ? 'paused' : 'swing'
       const S = {
-        f, p, s, compact, phase, userPaused,
+        f, p, s, compact, phase, userPaused, reduced: reduce,
         swapper: createSwapper(g.swapDeg),
         glideTo: null, glideT: 0, onGlide: null,
-        t: 0, catchT: fromHeld ? -10 : prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: Infinity,
+        t: 0, catchT: fromReduced ? -10 : prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: Infinity,
         rope: null, ang: { x: 0, v: 0 },
       }
       // A re-layout after the drop resumes from the right extreme; a pause or hold stays put.
