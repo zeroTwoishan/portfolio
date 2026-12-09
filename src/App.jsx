@@ -6,6 +6,7 @@ import Footer from './components/Footer.jsx'
 import Rail from './components/Rail.jsx'
 import Hero from './sections/Hero.jsx'
 import { MOTION } from './motion/gsap.js'
+import { initSound } from './motion/sound.js'
 import About from './sections/About.jsx'
 import Experience from './sections/Experience.jsx'
 import Projects from './sections/Projects.jsx'
@@ -27,6 +28,9 @@ export default function App() {
     // nothing may stay hidden waiting for them (a preference change between first paint and hydration).
     if (!matchMedia(MOTION).matches) html.remove('anim')
   }, [])
+
+  // Sound is on for every visit (Ishan, PR #3); the first ordinary tap, click or key press unlocks it.
+  useEffect(() => initSound(), [])
 
   return (
     <>

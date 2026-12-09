@@ -1,13 +1,15 @@
-// Site sound (MOTION.md §16.0): Web Audio synthesis only, off by default, one switch, one master gain.
-// Nothing here touches a browser global at import time (SSR). Recipes: §16.1–16.6, §17.4.
+// Site sound (MOTION.md §16.0, as changed by Ishan on PR #3): Web Audio synthesis only, on for every visit, with no
+// switch and nothing saved. Browsers start audio suspended until the visitor interacts, so the first ordinary tap,
+// click or key press unlocks it; cues before that are dropped, not queued, and later cues play at their normal
+// time. A hidden tab and reduced motion silence it. Nothing here touches a browser global at import time (SSR).
+// Recipes: §16.1–16.6, §17.4.
 
-const KEY = 'ik-sound'
 const REDUCED = '(prefers-reduced-motion: reduce)'
-let on = false
+// The events browsers accept as user activation for audio (touch counts on touchend / click, not pointerdown).
+const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']
 let ac = null
 let master = null
 let inited = false
-const subs = new Set()
 const pending = new Set() // cancel functions: timers for delayed parts, and caller hooks (the gust's kicks)
 const live = new Set() // sources started and not yet ended
 const last = new Map() // throttle key → ac.currentTime of the last sound (s)
@@ -15,54 +17,39 @@ const last = new Map() // throttle key → ac.currentTime of the last sound (s)
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia(REDUCED).matches
 const hidden = () => typeof document !== 'undefined' && document.hidden
 
-export const getSound = () => on
+// True once a gesture has unlocked audio, while the tab is visible and motion is allowed: callers can skip work
+// that only feeds a sound (the pile's collision bookkeeping).
+export const soundReady = () => !!ac && ac.state === 'running' && !hidden() && !reduced()
 
-export function onSoundChange(fn) {
-  subs.add(fn)
-  return () => subs.delete(fn)
-}
-
-// Call from the switch's click: that gesture is what may create and resume the context.
-export function setSound(v) {
-  on = !!v
-  try { on ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY) } catch {}
-  if (on) unlock()
-  sync()
-  for (const fn of subs) fn(on)
-}
-
-// After mount. A saved "on" shows on, but audio can't unlock on a reload: wait for the first gesture.
+// Once, after mount (App). Listens for the first gesture that unlocks audio, and for a hidden tab or a live
+// reduced-motion change, which silence it.
 export function initSound() {
   if (inited || typeof document === 'undefined') return () => {}
   inited = true
-  try { on = sessionStorage.getItem(KEY) === '1' } catch {}
-  if (on) for (const fn of subs) fn(on)
   const gesture = () => {
-    document.removeEventListener('pointerdown', gesture, true)
-    document.removeEventListener('keydown', gesture, true)
-    if (on) unlock()
-    sync()
+    unlock()
+    if (ac?.state === 'running') stopListening()
   }
-  document.addEventListener('pointerdown', gesture, true)
-  document.addEventListener('keydown', gesture, true)
+  const stopListening = () => GESTURES.forEach((e) => document.removeEventListener(e, gesture, true))
+  GESTURES.forEach((e) => document.addEventListener(e, gesture, true))
   document.addEventListener('visibilitychange', sync)
   const mq = typeof matchMedia !== 'undefined' ? matchMedia(REDUCED) : null
   mq?.addEventListener('change', sync)
   return () => {
     inited = false
-    document.removeEventListener('pointerdown', gesture, true)
-    document.removeEventListener('keydown', gesture, true)
+    stopListening()
     document.removeEventListener('visibilitychange', sync)
     mq?.removeEventListener('change', sync)
   }
 }
 
-// Register a cancel for something pending that must die on mute (e.g. the gust's kicks). Returns an unregister.
+// Register a cancel for something pending that must die when sound stops (e.g. the gust's kicks). Returns an unregister.
 export function addPending(cancel) {
   pending.add(cancel)
   return () => pending.delete(cancel)
 }
 
+// Inside a gesture: create the one context, or resume it. It is reused, never closed.
 function unlock() {
   if (!ac) {
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext
@@ -71,15 +58,15 @@ function unlock() {
     master = ac.createGain()
     master.gain.value = 0
     master.connect(ac.destination)
+    ac.onstatechange = sync
   }
-  if (ac.state === 'suspended') ac.resume()?.catch?.(() => {})
+  if (ac.state === 'suspended') ac.resume()?.then?.(sync, () => {})
+  sync()
 }
 
-const audible = () => on && ac && !hidden() && !reduced()
-
-// Mute, hidden tab or reduced motion: ramp master to 0 over 30 ms and drop everything pending. Never close.
+// Hidden tab or reduced motion: ramp master to 0 over 30 ms and drop everything pending. Back to 1 when audible.
 function sync() {
-  const up = audible()
+  const up = soundReady()
   if (!up) {
     for (const cancel of pending) cancel()
     pending.clear()
@@ -100,7 +87,7 @@ function later(fn, ms) {
 
 // Returns the context's time if `key` may sound now, else null.
 function gate(key, ms) {
-  if (!audible()) return null
+  if (!soundReady()) return null
   const t = ac.currentTime, prev = last.get(key)
   if (prev !== undefined && (t - prev) * 1000 < ms) return null
   last.set(key, t)
@@ -170,9 +157,9 @@ export function paper({ dir = 1, duration = 0.68, compact = false } = {}) {
   }
   play(crinkle, t, [bp, g])
   if (compact) return
-  // The flap thump is a tracked timer, not a future start(), so muting can drop it.
+  // The flap thump is a tracked timer, not a future start(), so a hidden tab or reduced motion can drop it.
   later(() => {
-    if (!audible()) return
+    if (!soundReady()) return
     play(noise(0.05, (i, n) => (Math.random() * 2 - 1) * (1 - i / n)), ac.currentTime, [filter('lowpass', 520), gain(0.22)])
   }, duration * (fwd ? 0.74 : 0.91) * 1000)
 }

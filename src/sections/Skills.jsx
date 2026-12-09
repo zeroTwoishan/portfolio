@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { skills } from '../data/projects.js'
 import { Title } from '../components/ui.jsx'
-import SoundSwitch from '../components/SoundSwitch.jsx'
 import { MOTION } from '../motion/gsap.js'
 import { subscribe } from '../motion/scheduler.js'
-import { clack, getSound } from '../motion/sound.js'
+import { clack, soundReady } from '../motion/sound.js'
 import { createPile, stepPile, asleep, shove, hop, resizePile, visualRotation } from '../motion/physics/pile.js'
 import '../styles/skills.css'
 
@@ -59,7 +58,7 @@ export default function Skills() {
       const sub = {
         step(h) {
           if (asleep(p)) return
-          const before = getSound() && p.chips.map((c) => [c.vx, c.vy])
+          const before = soundReady() && p.chips.map((c) => [c.vx, c.vy])
           stepPile(p, h)
           if (!before) return
           // §16.3 triggers, read from the velocity change of this step (pile.js doesn't report contacts): floor hit
@@ -149,10 +148,7 @@ export default function Skills() {
   return (
     <section id="skills" ref={root} aria-labelledby="skills-h" className="bg-paper pt-11 pb-[88px] lg:pt-[72px] lg:pb-36">
       <div className="wrap">
-        <div className="mb-8 flex items-center justify-between gap-4 lg:mb-14">
-          <Title id="skills-h" lines={['Skills']} className="!mb-0" />
-          <SoundSwitch className="!min-h-9 h-9 shrink-0" />
-        </div>
+        <Title id="skills-h" lines={['Skills']} className="!mb-8 lg:!mb-14" />
         <ul aria-label="Technologies" className="skills relative flex flex-wrap gap-2.5 text-[13px] font-semibold lg:text-[15px]">
           {chips.map((c, i) => (
             <li

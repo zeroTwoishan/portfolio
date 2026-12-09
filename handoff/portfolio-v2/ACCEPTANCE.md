@@ -141,9 +141,9 @@ Boards `R2Rail`, `R2FieldNotes`, `R2Activity`, `R2PortraitHero`; SPEC.md §5; MO
 Boards `R3Ideas`, `R4More`; SPEC.md §5b; MOTION.md §16. Every Revision 2 box and every earlier box stays true.
 
 ### Sound
-- [ ] Nothing plays until the visitor turns sound on. The switch is in the header (≥ 1024), the menu (under 1024) and the Skills header, with one shared state, `aria-pressed`, and the visible labels "Sound off" / "Sound on".
-- [ ] The setting lasts for the visit (`sessionStorage`), not across visits. No audio files and no new dependency. The `AudioContext` is created on the first switch-on.
-- [ ] No switch and no sound under reduced motion or without JS.
+- [ ] **Superseded by Ishan's sound decision on PR #3:** ~~Nothing plays until the visitor turns sound on. The switch is in the header (≥ 1024), the menu (under 1024) and the Skills header, with one shared state, `aria-pressed`, and the visible labels "Sound off" / "Sound on".~~ Interaction sounds are on for every visit; there is no Sound switch in the header, the menu or the Skills header. Nothing plays before the first ordinary tap, click or key press, which unlocks audio; cues before it are dropped, later ones play at their normal time.
+- [ ] **Superseded by Ishan's sound decision on PR #3:** ~~The setting lasts for the visit (`sessionStorage`), not across visits. No audio files and no new dependency. The `AudioContext` is created on the first switch-on.~~ Nothing is saved (no `sessionStorage` or `localStorage`). No audio files and no new dependency. The `AudioContext` is created in the first gesture.
+- [ ] **Superseded by Ishan's sound decision on PR #3:** ~~No switch and no sound under reduced motion or without JS.~~ No sound under reduced motion or without JS.
 
 ### Field notes calendar (desktop)
 - [ ] The calendar drops in once per page load when the notes reach the top 10% of the viewport. It bounces on its cords and comes to rest, and loading past the trigger shows it already hanging.
@@ -160,7 +160,7 @@ Boards `R3Ideas`, `R4More`; SPEC.md §5b; MOTION.md §16. Every Revision 2 box a
 - [ ] No peek on the last page, on touch, under reduced motion or without JS.
 
 ### Skills sound
-- [ ] With sound on, hits clack, louder for harder hits and lower for wider chips. Never more than one clack per 24 ms.
+- [ ] **Superseded by Ishan's sound decision on PR #3:** ~~With sound on, hits clack, louder for harder hits and lower for wider chips. Never more than one clack per 24 ms.~~ Hits clack, louder for harder hits and lower for wider chips, once audio is unlocked. Never more than one clack per 24 ms.
 
 ### Depth
 - [ ] The portrait and Contact's IK tag show an ink edge when they turn, and twist a little as they swing; the hero tag stays flat.
@@ -219,7 +219,7 @@ Boards `R5Phone390`, `R5Phone320`, `R5Walkthrough`, `R5FieldNotesPhone`, `R5Acti
 - [ ] **Activity:** flaps, bar, then the sweep across the visible weeks; the scroller opens at the latest week and holds all 53 weeks. Focus it and press ArrowLeft: it pans into earlier weeks (Home reaches the first week). A horizontal swipe pans it; a vertical drag that starts on it scrolls the page. Panning during the entrance shows newly visible weeks at once.
 - [ ] **The tear on a phone** (success) and the **error** with the typed message kept, focus in the form.
 - [ ] **The footer:** reveal, the gust at half revealed, the links reachable in 44 px rows.
-- [ ] **The menu:** sections, then Sound, CV, Email; the focus order is sections → Sound → CV → Email → Close.
+- [ ] **Superseded by Ishan's sound decision on PR #3:** ~~**The menu:** sections, then Sound, CV, Email; the focus order is sections → Sound → CV → Email → Close.~~ The menu lists the sections, then CV and Email; the focus order is sections → CV → Email → Close.
 
 ### Tests (`node --test`)
 - [ ] Compact calendar: the same queue helper as desktop (shared module); the dock is layout only (no test needed); entry sets the sheet without turns.
@@ -228,4 +228,4 @@ Boards `R5Phone390`, `R5Phone320`, `R5Walkthrough`, `R5FieldNotesPhone`, `R5Acti
 - [ ] Hero → About hand-off (pure): the helper returns `release-now` for off-screen, static, paused, holding, absent and reduced-motion heroes; for a moving visible hero it returns `settle` with a deadline 0.6 s after the request; either trigger (About 30% or hero 40%) issues the request, and a second trigger is ignored.
 - [ ] Live reduced-motion change (pure queue helper, shared by desktop and phone): `cancelAll()` clears the running turn and the queue and returns `shown = target =` the active index.
 - [ ] Activity sizing: the rule picks left/16 at W 1210, above/16 at 1075, above/13 at 860, above/10 at 689 and scroll/12 at 342 and 272.
-- [ ] Sound: a saved “on” doesn't create a running context before a gesture; muting cancels a pending flap thump and pending gust kicks.
+- [ ] **Superseded by Ishan's sound decision on PR #3:** ~~Sound: a saved “on” doesn't create a running context before a gesture; muting cancels a pending flap thump and pending gust kicks.~~ Sound: no context exists before a gesture, and a click, key press or tap unlocks it; a hidden tab or reduced motion cancels a pending flap thump and pending gust kicks.

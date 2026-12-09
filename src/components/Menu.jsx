@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { contact } from '../data/projects.js'
 import { SECTIONS } from './Header.jsx'
-import SoundSwitch from './SoundSwitch.jsx'
 import { subscribe, reducedMotion } from '../motion/scheduler.js'
 import { stepMenu, kickMenu, menuDrop } from '../motion/physics/spring.js'
 
-// The seven sections; then Sound, CV and Email in a row (SPEC.md §5c, MOTION.md §17.7).
+// The seven sections; then CV and Email in a row (SPEC.md §5c; Sound removed by Ishan's decision on PR #3).
 const LINKS = [...SECTIONS, ['Credentials', '#credentials'], ['Contact', '#contact']]
 const WIDE = '(min-width: 1024px)'
 
@@ -191,7 +190,6 @@ export default function Menu() {
             </a>
           ))}
           <div className="menu-link mt-3 flex flex-wrap items-center gap-2.5">
-            <SoundSwitch className="text-paper" />
             <a href="/resume.pdf" className="inline-flex min-h-11 items-center rounded-full bg-orange px-4 text-[13px] font-extrabold text-ink no-underline">CV ↓</a>
             <a href={`mailto:${contact.email}`} aria-label={`Email ${contact.email}`} className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-paper px-4 text-[13px] font-extrabold text-paper no-underline">Email ↗</a>
           </div>
