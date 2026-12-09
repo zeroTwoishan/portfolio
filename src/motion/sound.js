@@ -1,0 +1,241 @@
+// Site sound (MOTION.md §16.0): Web Audio synthesis only, off by default, one switch, one master gain.
+// Nothing here touches a browser global at import time (SSR). Recipes: §16.1–16.6, §17.4.
+
+const KEY = 'ik-sound'
+const REDUCED = '(prefers-reduced-motion: reduce)'
+let on = false
+let ac = null
+let master = null
+let inited = false
+const subs = new Set()
+const pending = new Set() // cancel functions: timers for delayed parts, and caller hooks (the gust's kicks)
+const live = new Set() // sources started and not yet ended
+const last = new Map() // throttle key → ac.currentTime of the last sound (s)
+
+const reduced = () => typeof matchMedia !== 'undefined' && matchMedia(REDUCED).matches
+const hidden = () => typeof document !== 'undefined' && document.hidden
+
+export const getSound = () => on
+
+export function onSoundChange(fn) {
+  subs.add(fn)
+  return () => subs.delete(fn)
+}
+
+// Call from the switch's click: that gesture is what may create and resume the context.
+export function setSound(v) {
+  on = !!v
+  try { on ? sessionStorage.setItem(KEY, '1') : sessionStorage.removeItem(KEY) } catch {}
+  if (on) unlock()
+  sync()
+  for (const fn of subs) fn(on)
+}
+
+// After mount. A saved "on" shows on, but audio can't unlock on a reload: wait for the first gesture.
+export function initSound() {
+  if (inited || typeof document === 'undefined') return () => {}
+  inited = true
+  try { on = sessionStorage.getItem(KEY) === '1' } catch {}
+  if (on) for (const fn of subs) fn(on)
+  const gesture = () => {
+    document.removeEventListener('pointerdown', gesture, true)
+    document.removeEventListener('keydown', gesture, true)
+    if (on) unlock()
+    sync()
+  }
+  document.addEventListener('pointerdown', gesture, true)
+  document.addEventListener('keydown', gesture, true)
+  document.addEventListener('visibilitychange', sync)
+  const mq = typeof matchMedia !== 'undefined' ? matchMedia(REDUCED) : null
+  mq?.addEventListener('change', sync)
+  return () => {
+    inited = false
+    document.removeEventListener('pointerdown', gesture, true)
+    document.removeEventListener('keydown', gesture, true)
+    document.removeEventListener('visibilitychange', sync)
+    mq?.removeEventListener('change', sync)
+  }
+}
+
+// Register a cancel for something pending that must die on mute (e.g. the gust's kicks). Returns an unregister.
+export function addPending(cancel) {
+  pending.add(cancel)
+  return () => pending.delete(cancel)
+}
+
+function unlock() {
+  if (!ac) {
+    const AC = globalThis.AudioContext || globalThis.webkitAudioContext
+    if (!AC) return
+    ac = new AC()
+    master = ac.createGain()
+    master.gain.value = 0
+    master.connect(ac.destination)
+  }
+  if (ac.state === 'suspended') ac.resume()?.catch?.(() => {})
+}
+
+const audible = () => on && ac && !hidden() && !reduced()
+
+// Mute, hidden tab or reduced motion: ramp master to 0 over 30 ms and drop everything pending. Never close.
+function sync() {
+  const up = audible()
+  if (!up) {
+    for (const cancel of pending) cancel()
+    pending.clear()
+  }
+  if (!ac) return
+  const t = ac.currentTime, g = master.gain
+  g.cancelScheduledValues(t)
+  g.setValueAtTime(g.value, t)
+  g.linearRampToValueAtTime(up ? 1 : 0, t + 0.03)
+  if (!up) for (const s of live) try { s.stop(t + 0.03) } catch {}
+}
+
+function later(fn, ms) {
+  const id = setTimeout(() => (pending.delete(cancel), fn()), ms)
+  const cancel = () => clearTimeout(id)
+  pending.add(cancel)
+}
+
+// Returns the context's time if `key` may sound now, else null.
+function gate(key, ms) {
+  if (!audible()) return null
+  const t = ac.currentTime, prev = last.get(key)
+  if (prev !== undefined && (t - prev) * 1000 < ms) return null
+  last.set(key, t)
+  return t
+}
+
+// Short-lived source: tracked until it ends, then the whole chain is disconnected.
+function play(src, at, chain) {
+  let node = src
+  for (const n of chain) node = node.connect(n)
+  node.connect(master)
+  live.add(src)
+  src.onended = () => {
+    live.delete(src)
+    src.disconnect()
+    for (const n of chain) n.disconnect()
+  }
+  src.start(at)
+  return src
+}
+
+function noise(sec, fill) {
+  const sr = ac.sampleRate, n = Math.floor(sr * sec), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0)
+  for (let i = 0; i < n; i++) d[i] = fill(i, n, sr)
+  const s = ac.createBufferSource()
+  s.buffer = b
+  return s
+}
+
+function filter(type, freq, Q) {
+  const f = ac.createBiquadFilter()
+  f.type = type
+  f.frequency.value = freq
+  if (Q) f.Q.value = Q
+  return f
+}
+
+function gain(v) {
+  const g = ac.createGain()
+  g.gain.value = v
+  return g
+}
+
+// Exponential envelope through [time, value] points starting at t.
+function env(param, t, points) {
+  param.setValueAtTime(points[0][1], t + points[0][0])
+  for (const [dt, v] of points.slice(1)) param.exponentialRampToValueAtTime(v, t + dt)
+}
+
+// §16.1 page flip; compact is §17.4 (0.22 s, gain 0.1, no flap). duration in seconds, dir 1 forward / −1 back.
+export function paper({ dir = 1, duration = 0.68, compact = false } = {}) {
+  const t = gate('paper', 100)
+  if (t === null) return
+  const fwd = dir >= 0
+  let amp = 1
+  const crinkle = noise(compact ? 0.22 : 0.32, (i, n, sr) => {
+    if (i % Math.floor(sr * 0.003) === 0) amp = 0.45 + Math.random() * 0.55
+    return (Math.random() * 2 - 1) * amp
+  })
+  const bp = filter('bandpass', 0, 0.7), g = gain(0)
+  if (compact) {
+    env(bp.frequency, t, [[0, fwd ? 900 : 2600], [0.18, fwd ? 3200 : 1000]])
+    env(g.gain, t, [[0, 0.0001], [0.05, 0.1], [0.21, 0.0001]])
+  } else {
+    env(bp.frequency, t, [[0, fwd ? 700 : 2600], [0.24, fwd ? 3200 : 900]])
+    env(g.gain, t, [[0, 0.0001], [0.07, 0.16], [0.2, 0.05], [0.3, 0.0001]])
+  }
+  play(crinkle, t, [bp, g])
+  if (compact) return
+  // The flap thump is a tracked timer, not a future start(), so muting can drop it.
+  later(() => {
+    if (!audible()) return
+    play(noise(0.05, (i, n) => (Math.random() * 2 - 1) * (1 - i / n)), ac.currentTime, [filter('lowpass', 520), gain(0.22)])
+  }, duration * (fwd ? 0.74 : 0.91) * 1000)
+}
+
+// §16.2 corner lift, once per pointer arrival.
+export function lift() {
+  const t = gate('lift', 120)
+  if (t === null) return
+  const s = noise(0.12, (i, n) => (Math.random() * 2 - 1) * (Math.random() < 0.25 ? 1 : 0.2) * (1 - i / n))
+  play(s, t, [filter('bandpass', 2400, 0.9), gain(0.07)])
+}
+
+// §16.3 woody clack; at most one per 24 ms across the pile, none below gain 0.01.
+export function clack({ width = 100, impact = 600 } = {}) {
+  const vol = Math.min(1, impact / 1100) ** 1.2 * 0.32
+  if (!(vol >= 0.01)) return
+  const t = gate('clack', 24)
+  if (t === null) return
+  const f = 1500 - Math.min(160, width) * 4.2
+  const o = ac.createOscillator(), g = gain(0)
+  o.type = 'triangle'
+  env(o.frequency, t, [[0, f], [0.05, f * 0.62]])
+  env(g.gain, t, [[0, 0.0001], [0.002, vol], [0.075, 0.0001]])
+  play(o, t, [g]).stop(t + 0.09)
+  play(noise(0.025, (i, n) => (Math.random() * 2 - 1) * (1 - i / n)), t, [filter('bandpass', 2600, 1.1), gain(vol * 0.7)])
+}
+
+// §16.5 rip, with its snap at 0.33 s (scheduled in the same breath, so it isn't a timer).
+export function rip() {
+  const t = gate('rip', 360)
+  if (t === null) return
+  const s = noise(0.36, (i, n) => (Math.random() * 2 - 1) * (Math.random() < 0.08 + 0.5 * (i / n) ? 1 : 0.12))
+  const bp = filter('bandpass', 0, 0.9), g = gain(0)
+  env(bp.frequency, t, [[0, 1300], [0.32, 3800]])
+  env(g.gain, t, [[0, 0.0001], [0.03, 0.2], [0.28, 0.2], [0.36, 0.0001]])
+  play(s, t, [bp, g])
+  play(noise(0.03, (i, n) => (Math.random() * 2 - 1) * (1 - i / n)), t + 0.33, [filter('highpass', 2500), gain(0.25)])
+}
+
+const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32]
+
+// §16.6 chime bell for letter noteIndex (reading order), at most once per letter every 60 ms.
+export function bell(noteIndex, vol) {
+  const f = NOTES[noteIndex]
+  if (!f || !(vol >= 0.004)) return
+  const t = gate('bell' + noteIndex, 60)
+  if (t === null) return
+  const out = gain(0)
+  env(out.gain, t, [[0, 0.0001], [0.003, vol], [1.3, 0.0001]])
+  for (const [m, a] of [[1, 1], [2.76, 0.35], [5.4, 0.12]]) {
+    const o = ac.createOscillator()
+    o.type = 'sine'
+    o.frequency.value = f * m
+    play(o, t, [gain(a), out]).stop(t + 1.35)
+  }
+}
+
+// §16.6 the gust's whoosh; the gust itself is at most one per 1.5 s.
+export function whoosh() {
+  const t = gate('whoosh', 1500)
+  if (t === null) return
+  const bp = filter('bandpass', 0, 0.6), g = gain(0)
+  env(bp.frequency, t, [[0, 300], [0.5, 1100], [1.2, 400]])
+  env(g.gain, t, [[0, 0.0001], [0.35, 0.07], [1.25, 0.0001]])
+  play(noise(1.3, () => Math.random() * 2 - 1), t, [bp, g])
+}
