@@ -122,10 +122,31 @@ test('activeNote follows the 55% line in both directions', () => {
   assert.equal(activeNote(tops, 800, 1000, 1), 1) // a custom line
 })
 
-// The live, daily-refreshed stats.json: valid calendars that lay out a full year, whatever the date.
-test('the live stats.json calendars are valid and cover a year', () => {
-  assert.equal(validHeat(live.github.heat), true)
-  assert.equal(validHeat(live.leetcode.heat), true)
-  const cal = calendarWeeks(live.github.heat, live.leetcode.heat)
-  assert.ok(cal.weeks >= 52 && cal.weeks <= 54, String(cal.weeks))
+// The live, daily-refreshed stats.json: each saved provider's own calendar is valid and spans a year, whatever the
+// date. Providers refresh independently (a failed fetch keeps its saved calendar), so never assert their overlap.
+test('each live calendar is valid and covers its own year', () => {
+  const heats = [live.github?.heat, live.leetcode?.heat].filter(Boolean)
+  assert.ok(heats.length > 0)
+  for (const heat of heats) {
+    assert.equal(validHeat(heat), true)
+    const weeks = calendarWeeks(heat).weeks
+    assert.ok(weeks >= 52 && weeks <= 54, String(weeks))
+  }
+})
+
+const shift = (heat, days) => ({ ...heat, start: new Date(Date.parse(heat.start) + days * 86_400_000).toISOString().slice(0, 10) })
+
+test('calendarWeeks with a stale or a missing provider (frozen fixture)', () => {
+  // LeetCode kept through a 21-day outage while GitHub refreshed: only the 346 shared days, both providers kept.
+  const fresh = shift(stats.github.heat, 21)
+  const cal = calendarWeeks(fresh, stats.leetcode.heat)
+  assert.equal(cal.start, fresh.start)
+  assert.equal(cal.end, '2026-12-08') // the stale LeetCode end
+  assert.equal(cal.weeks, 50)
+  assert.ok(cal.providers.every(Boolean))
+  // A missing provider: the other one alone, over its full year.
+  const solo = calendarWeeks(stats.github.heat, null)
+  assert.equal(solo.weeks, 53)
+  assert.equal(solo.providers[0].active, 70)
+  assert.equal(solo.providers[1], null)
 })
