@@ -27,7 +27,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-        <SoundSwitch className="site-nav hidden lg:inline-flex" />
+        <span className="site-nav hidden lg:block"><SoundSwitch /></span>
         <a
           href="/resume.pdf"
           aria-label="CV (PDF)"
