@@ -3,11 +3,13 @@ import { contact, headlines } from '../data/projects.js'
 import Header from '../components/Header.jsx'
 import { whileVisible, reducedMotion, isCompact } from '../motion/scheduler.js'
 import { introClock } from '../motion/intro-clock.js'
+import { handoff, requestHold } from '../motion/handoff-instance.js'
 import { measureFit, headlineSizes, pendulumParams } from '../motion/physics/geometry.js'
 import { createPendulum, stepPendulum, angleDeg, angularVel, placeAt, startAngleFor } from '../motion/physics/pendulum.js'
 import { clipPaths, createSwapper } from '../motion/physics/wipe.js'
 import { createRope, stepRope, prewarm } from '../motion/physics/rope.js'
 import { stepCritical, criticalK, settled } from '../motion/physics/spring.js'
+import '../styles/hero.css'
 
 const answer = headlines.answer[0]
 const questions = headlines.questions
@@ -23,6 +25,13 @@ const LABELS = {
   swingit: ['↻', 'Swing it'],
 }
 
+// Phases: wait (for the intro's drop), swing and glide (to S.glideTo) run on the scheduler. held (the touch
+// auto-hold, or the reduced-motion still), paused (the visitor's Pause) and handoff (the §17.1 hold) are at rest
+// and unsubscribed.
+const running = (S) => S.phase === 'wait' || S.phase === 'swing' || S.phase === 'glide'
+const resting = (S, ...phases) => phases.includes(S.phase) || (S.phase === 'glide' && phases.includes(S.glideTo))
+const ctlFor = (S) => (S.phase === 'paused' ? 'play' : S.phase === 'held' ? 'again' : S.compact ? 'pauseTouch' : 'pause')
+
 // Hero (SPEC.md §5, MOTION.md §2). The server renders the static composition (also the reduced-motion and
 // "nothing fits" hero). With motion, the measured union box decides the headline size; then the loader drop
 // and the pendulum wipe run on the shared scheduler. Both visual layers are aria-hidden; the h1 is real text.
@@ -32,14 +41,20 @@ export default function Hero() {
   const [qi, setQi] = useState(0)
   const [ctl, setCtl] = useState(null) // a LABELS key, or null for no control
   const sim = useRef(null)
+  const kept = useRef(null) // the last simulation, kept through widths where nothing fits (the visitor's Pause survives)
+  const wake = useRef(null)
 
   useEffect(() => {
     const el = root.current
-    const reduce = reducedMotion()
+    let reduce = reducedMotion()
     const intro = introClock()
     const introPlayed = !intro.released && intro.now() < DROP_AT
     let off = null
     let timer = 0
+
+    const run = () => { if (!off) off = whileVisible(el, { step, frame }) }
+    const stop = () => (off?.(), (off = null))
+    wake.current = run
 
     // Measure the union of Layer A and every question at the current --hs, relative to the hero.
     const union = () => {
@@ -73,12 +88,21 @@ export default function Hero() {
       }
     }
 
+    // A fresh rope from the pivot to the tag where it is now (the board pre-warms 90 steps of 1/60 s).
+    const hang = (S) => {
+      const { p } = S, ring = ringOf(S), pivot = { x: p.px, y: p.py }
+      S.rope = createRope(24, pivot, ring)
+      prewarm(S.rope, pivot, ring, ropeOpts(S), 1.5)
+    }
+
     const setup = () => {
-      const prev = sim.current
+      const prev = sim.current ?? kept.current
       const f = fit()
       if (!f) {
-        // Static composition: no swing, no swaps, no button.
-        off?.(), (off = null), (sim.current = null)
+        // Static composition: no swing, no swaps, no button. Keep the state for a width where it fits again.
+        stop()
+        if (sim.current) kept.current = sim.current
+        sim.current = null
         setMode('static'), setCtl(null)
         el.style.setProperty('--nav-o', 1)
         return
@@ -86,26 +110,24 @@ export default function Hero() {
       const { g, vw, H, compact, tag } = f
       const p = pendulumParams({ vw, H, pivotY: g.pivotY, L: g.L })
       const s = createPendulum({ ...p, startDeg: startAngleFor(g.A, p) })
+      // Under reduced motion the hero is still: the static composition, with "Swing it" where a swing fits.
+      const phase = reduce ? 'held' : !prev ? 'wait' : prev.phase === 'glide' ? prev.glideTo : prev.phase
       const S = {
-        f, p, s, compact,
+        f, p, s, compact, phase,
         swapper: createSwapper(g.swapDeg),
-        phase: prev ? prev.phase : reduce ? 'held' : 'wait',
-        t: 0, catchT: prev?.catchT ?? null, peaks: 0, prevW: 0, holdAt: compact ? 2 : Infinity,
+        glideTo: null, glideT: 0, onGlide: null,
+        t: 0, catchT: prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: compact ? 2 : Infinity,
         rope: null, ang: { x: 0, v: 0 },
       }
-      // A re-layout after the drop resumes from the right extreme; a pause or hold stays paused.
+      // A re-layout after the drop resumes from the right extreme; a pause or hold stays put.
       if (S.phase !== 'wait') placeAt(s, g.A, p)
-      if (S.phase === 'glide') S.phase = 'paused'
-      const ring = ringOf(S)
-      S.rope = createRope(24, { x: p.px, y: p.py }, ring)
-      prewarm(S.rope, { x: p.px, y: p.py }, ring, ropeOpts(S), 1.5) // the board pre-warms 90 steps of 1/60 s
+      hang(S)
       sim.current = S
+      kept.current = null
       setMode(reduce ? 'static' : 'swing')
-      if (reduce) setCtl('swingit')
-      else if (S.catchT != null) setCtl(S.phase === 'paused' ? 'play' : S.phase === 'held' ? 'again' : compact ? 'pauseTouch' : 'pause')
-      off?.()
-      off = whileVisible(el, { step, frame })
-      frame()
+      setCtl(reduce ? 'swingit' : S.catchT != null ? ctlFor(S) : null)
+      stop(), run()
+      frame() // paints, and unsubscribes again at once when at rest
     }
 
     const step = (h) => {
@@ -116,13 +138,22 @@ export default function Hero() {
         if (!(intro.released || intro.now() >= DROP_AT)) return
         S.phase = 'swing'
       }
-      if (S.phase === 'held' || S.phase === 'paused') return
+      if (!running(S)) return
       S.t += h
       if (S.phase === 'glide') {
-        // Pause: a critically damped spring on the angle glides the tag to the right extreme in ~0.6 s.
+        // Pause and the hand-off hold: a critically damped spring on the angle glides the tag to the right extreme
+        // (Layer A fully shown) in ~0.6 s.
         stepCritical(S.ang, f.g.A, criticalK(0.6), h)
         placeAt(s, S.ang.x, p)
-        if (settled(S.ang, f.g.A)) (S.phase = S.compact ? 'held' : 'paused'), placeAt(s, f.g.A, p)
+        S.glideT += h
+        // The hand-off's glide reports done by 0.55 s (within ~1% of the extreme), inside the helper's 0.6 s deadline.
+        if (settled(S.ang, f.g.A) || (S.glideTo === 'handoff' && S.glideT >= 0.55)) {
+          S.phase = S.glideTo
+          placeAt(s, f.g.A, p)
+          const done = S.onGlide
+          S.onGlide = null
+          if (done) queueMicrotask(done) // after this frame, so About's drop starts outside the loop
+        }
       } else {
         const wasCaught = s.caught
         stepPendulum(s, h, p)
@@ -136,6 +167,7 @@ export default function Hero() {
           placeAt(s, angleDeg(s, p), p)
           S.phase = 'held'
           setCtl(reduce ? 'swingit' : 'again')
+          if (reduce) setMode('static') // "Swing it" played its one swing: back to the still composition
         }
         S.prevW = w
       }
@@ -159,34 +191,93 @@ export default function Hero() {
       for (let i = 1; i < R.length - 1; i++) d += ` Q${R[i].x.toFixed(1)} ${R[i].y.toFixed(1)} ${((R[i].x + R[i + 1].x) / 2).toFixed(1)} ${((R[i].y + R[i + 1].y) / 2).toFixed(1)}`
       el.querySelector('[data-rope]').setAttribute('d', `${d} L${ring.x.toFixed(1)} ${ring.y.toFixed(1)}`)
       // At the catch: Layer A rises, nav and foot fade in, the hero takes a small jolt.
+      const live = running(S)
       const since = S.catchT == null ? -1 : S.t - S.catchT
-      const shown = reduce || S.phase === 'held' || S.phase === 'paused' ? 1 : since < 0 ? 0 : out(since / 0.5)
+      const shown = reduce || !live ? 1 : since < 0 ? 0 : out(since / 0.5)
       el.style.setProperty('--rise', `${(1 - shown) * 110}%`)
-      el.style.setProperty('--nav-o', reduce || !introPlayed ? 1 : since < 0 ? 0 : out((since - 0.15) / 0.5))
+      el.style.setProperty('--nav-o', reduce || !introPlayed || !live ? 1 : since < 0 ? 0 : out((since - 0.15) / 0.5))
       const jolt = !reduce && since >= 0 && since < 0.45 ? 3.5 * Math.exp(-since / 0.1) * Math.sin((2 * Math.PI * since) / 0.09) : 0
       // Hand-off from the intro: the hero settles from 1.09 to 1 between 2400 and 3050 ms on the intro clock.
-      const q = introPlayed ? out((intro.now() - 2400) / 650) : 1
+      const q = introPlayed && !reduce ? out((intro.now() - 2400) / 650) : 1
       el.style.setProperty('--hero-t', `translateY(${jolt.toFixed(2)}px) scale(${1 + 0.09 * (1 - q)})`)
+      if (!live && q >= 1) stop() // at rest: nothing runs until a control, the hand-off, a resize or a return wakes it
     }
+
+    // §17.1, the hero's side of the hand-off. settle() is the hold: the swaps stop and the tag glides to Layer A
+    // like Pause, without touching the Pause button.
+    const settle = (done) => {
+      const S = sim.current
+      if (S.phase === 'wait') {
+        // Scrolled away before the intro's drop: hang at Layer A at once.
+        placeAt(S.s, S.f.g.A, S.p)
+        Object.assign(S, { phase: 'handoff', catchT: S.t - 10 })
+        done() // release first: the rope's pre-warm below takes a few tens of ms
+        hang(S), frame()
+        return
+      }
+      Object.assign(S, { ang: { x: angleDeg(S.s, S.p), v: angularVel(S.s, S.p) }, phase: 'glide', glideTo: 'handoff', glideT: 0, onGlide: done })
+      run()
+    }
+    const unregister = handoff.register({
+      visible: () => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight },
+      get static() { return !sim.current },
+      get paused() { return !!sim.current && resting(sim.current, 'paused') },
+      get holding() { return !!sim.current && resting(sim.current, 'held', 'handoff') },
+      get reduced() { return reduce },
+      settle,
+    })
+    // The deadline came first (the glide lost its frames, or the tab was hidden): commit the hold.
+    const offRelease = handoff.onRelease(() => {
+      const S = sim.current
+      if (!S || S.phase !== 'glide' || S.glideTo !== 'handoff') return
+      placeAt(S.s, S.f.g.A, S.p) // the glide was already close: the rope follows on the next frames
+      Object.assign(S, { phase: 'handoff', onGlide: null })
+      frame()
+    })
+    // Scrolled back up: resume from Layer A, only if the hold interrupted a swing.
+    const resume = () => {
+      const S = sim.current
+      if (!S || S.phase !== 'handoff' || !handoff.released) return
+      placeAt(S.s, S.f.g.A, S.p)
+      Object.assign(S, { phase: 'swing', prevW: 0 })
+      setCtl(ctlFor(S))
+      run()
+    }
+    // Real viewport visibility (no margin), as a share of the height the hero can show: under 40% requests the
+    // hold; back over 90% counts as scrolled back up.
+    const io = new IntersectionObserver(([e]) => {
+      const seen = e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, e.rootBounds?.height ?? innerHeight))
+      if (seen < 0.4) requestHold('hero-40')
+      else if (seen >= 0.9) resume()
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) })
+    io.observe(el)
 
     const start = () => {
       try {
         setup()
       } catch (err) {
         console.error('Hero motion failed; showing the static hero.', err)
+        stop()
         setMode('static')
       }
     }
     const onResize = () => (clearTimeout(timer), (timer = setTimeout(start, 200)))
+    const mq = matchMedia('(prefers-reduced-motion: reduce)')
+    const onReduce = () => ((reduce = mq.matches), start())
     // Measure with Archivo, never the fallback face (SPEC.md §3); again if the face loads late.
     document.fonts.ready.then(start)
     document.fonts.addEventListener?.('loadingdone', onResize)
+    mq.addEventListener('change', onReduce)
     const ro = new ResizeObserver(onResize)
     ro.observe(el)
     return () => {
-      off?.()
+      stop()
+      io.disconnect()
+      unregister()
+      offRelease()
       ro.disconnect()
       clearTimeout(timer)
+      mq.removeEventListener('change', onReduce)
       document.fonts.removeEventListener?.('loadingdone', onResize)
     }
   }, [])
@@ -196,14 +287,13 @@ export default function Hero() {
     if (!S) return
     const { s, p, f } = S
     if (ctl === 'swingit') {
-      // Reduced motion: exactly one swing on request, from the right extreme, then hold there.
+      // Reduced motion: exactly one swing on request, from the right extreme, then back to the still composition.
       setMode('swing')
       placeAt(s, f.g.A, p)
       Object.assign(S, { phase: 'swing', holdAt: S.peaks + 1, prevW: 0, catchT: S.catchT ?? -10 })
-      setCtl('swingit')
     } else if (ctl === 'pause' || ctl === 'pauseTouch') {
-      S.ang = { x: angleDeg(s, p), v: angularVel(s, p) }
-      S.phase = 'glide'
+      // Also from the hand-off hold, which still shows Pause: the visitor's Pause then takes over.
+      Object.assign(S, { ang: { x: angleDeg(s, p), v: angularVel(s, p) }, phase: 'glide', glideTo: S.compact ? 'held' : 'paused', glideT: 0 })
       setCtl(S.compact ? 'again' : 'play')
     } else if (ctl === 'play' || ctl === 'again') {
       // Released from the extreme at rest, so the natural swing resumes. "Again" is one swing, then hold.
@@ -211,7 +301,9 @@ export default function Hero() {
       Object.assign(S, { phase: 'swing', prevW: 0, holdAt: S.compact ? S.peaks + 1 : Infinity })
       setCtl(S.compact ? 'pauseTouch' : 'pause')
     }
+    wake.current?.()
   }
+
 
   const [icon, label] = ctl ? LABELS[ctl] : []
   return (
