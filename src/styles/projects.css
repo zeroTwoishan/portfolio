@@ -1,0 +1,25 @@
+/* Project card depth (MOTION.md §16.4), ≥ 1024 with a fine pointer and motion allowed. Projects.jsx turns the
+   [data-tilt] layer; its content sits at depth only while it turns, on a paper face with a hard offset shadow. */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .proj-persp { perspective: 900px; }
+  .proj-tilt { position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.45, 1); }
+  .proj-tilt::before {
+    content: ""; position: absolute; inset: -14px -16px -2px; border-radius: 6px; pointer-events: none;
+    background: #f3f0ea; box-shadow: 14px 16px 0 -2px rgb(31 22 18 / 0.18);
+    opacity: 0; transform: translateZ(-1px); transition: opacity 0.3s;
+  }
+  .proj-tilt.on::before { opacity: 1; }
+  .proj-z22, .proj-z16, .proj-z8 { transition: transform 0.3s ease-out; }
+  .proj-tilt.on .proj-z22 { transform: translateZ(22px); }
+  .proj-tilt.on .proj-z16 { transform: translateZ(16px); }
+  .proj-tilt.on .proj-z8 { transform: translateZ(8px); }
+}
+
+/* Inline previews (under 1024 or touch, SPEC.md §5c, MOTION.md §17.3): a hard 6 px shadow; pointerdown moves the
+   preview 4 px onto it (the shadow below stays put, so it shrinks to 2 px). Transform only. */
+.proj-press { position: relative; }
+.proj-press::before { content: ""; position: absolute; inset: 0; border-radius: 12px; background: rgb(31 22 18 / 0.16); transform: translateY(6px); }
+@media (prefers-reduced-motion: no-preference) {
+  .proj-face { transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .proj-press.down .proj-face { transform: translateY(4px); transition-duration: 90ms; transition-timing-function: ease-out; }
+}

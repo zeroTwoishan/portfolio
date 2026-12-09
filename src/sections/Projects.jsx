@@ -3,6 +3,7 @@ import { projects } from '../data/projects.js'
 import { Title, Arrow } from '../components/ui.jsx'
 import { entrance, MOTION } from '../motion/gsap.js'
 import { whileVisible } from '../motion/scheduler.js'
+import '../styles/projects.css'
 
 const label = (p) => (p.slug === 'litgit' ? '2026 · From repo' : p.live ? `${p.year} · Live` : `${p.year} · In use`)
 const stackLine = (p) => p.stack.slice(0, 6).join(' · ')
@@ -41,10 +42,11 @@ export function LitGitDiagram({ className = '' }) {
   )
 }
 
-// Projects (SPEC.md §5, MOTION.md §5, §11).
+// Projects (SPEC.md §5, §5b, §5c; MOTION.md §5, §11, §16.4, §17.3).
 export default function Projects() {
   const grid = useRef(null)
   useEffect(() => entrance(grid.current, () => grid.current.classList.add('played')), [])
+  useEffect(() => onFine(() => tilt(grid.current)), [])
   return (
     <section id="projects" aria-labelledby="projects-h" className="bg-paper pt-[88px] pb-11 lg:pt-36 lg:pb-[72px]">
       <div className="wrap">
@@ -53,19 +55,20 @@ export default function Projects() {
           {projects.map((p, i) => (
             <article key={p.slug} data-project={p.slug} className="relative pt-6" style={{ '--delay': `${(i % 2) * 120}ms` }}>
               <span aria-hidden="true" className="rv-rule absolute inset-x-0 top-0 h-[1.5px] bg-ink" />
-              <div className="rv-up" style={{ '--delay': `${150 + (i % 2) * 120}ms` }}>
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-[20px] font-extrabold lg:text-[24px]">{p.title}</h3>
-                  <span className="lab shrink-0 text-muted-paper">{label(p)}</span>
+              <div className="rv-up proj-persp" style={{ '--delay': `${150 + (i % 2) * 120}ms` }}>
+                {/* ≥ 1024 with a fine pointer this layer tilts toward the pointer; the article and its links never move. */}
+                <div data-tilt className="proj-tilt">
+                  <div className="proj-z22 flex items-baseline justify-between gap-4">
+                    <h3 className="text-[20px] font-extrabold lg:text-[24px]">{p.title}</h3>
+                    <span className="lab shrink-0 text-muted-paper">{label(p)}</span>
+                  </div>
+                  <p className="proj-z16 mt-3 mb-2 max-w-[44ch] text-[16px] leading-[1.35] font-extrabold lg:text-[17px]">{p.decision}</p>
+                  {/* Under 1024 (or touch) every card shows its preview inline. */}
+                  <InlinePreview p={p} />
+                  <p className="proj-z8 mb-4 text-[15px] leading-[1.55] lg:text-[16px]">{p.summary}</p>
+                  <p className="proj-z8 mb-4 text-[13px] text-muted-paper">{stackLine(p)}</p>
                 </div>
-                <p className="mt-3 mb-2 max-w-[44ch] text-[16px] leading-[1.35] font-extrabold lg:text-[17px]">{p.decision}</p>
-                {/* Under 1024 (or touch) every card shows its preview inline. */}
-                <div className="proj-inline mt-3 mb-4 aspect-[16/10] overflow-hidden rounded-[14px] border-[3px] border-ink">
-                  {p.img ? <Shot p={p} className="size-full object-cover object-top" /> : <LitGitDiagram className="size-full" />}
-                </div>
-                <p className="mb-4 text-[15px] leading-[1.55] lg:text-[16px]">{p.summary}</p>
-                <p className="mb-4 text-[13px] text-muted-paper">{stackLine(p)}</p>
-                <p className="flex flex-wrap gap-x-5 text-[14px]">
+                <p className="relative flex flex-wrap gap-x-5 text-[14px]">
                   {p.live && <Arrow href={p.live}>Live demo</Arrow>}
                   <Arrow href={p.repo}>Repository</Arrow>
                 </p>
@@ -79,7 +82,112 @@ export default function Projects() {
   )
 }
 
+// Inline preview (under 1024 or touch): a hard shadow, and a 4 px press onto it on pointerdown (transform only,
+// scrolling untouched). Darkroom shows its poster with a real Play clip button that swaps in the animated WebP;
+// it stops off-screen and when the tab is hidden. No button without JS or under reduced motion.
+function InlinePreview({ p }) {
+  const box = useRef(null)
+  const [canPlay, setCanPlay] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [down, setDown] = useState(false)
+
+  useEffect(() => {
+    if (!p.preview) return
+    const mq = matchMedia(MOTION)
+    const sync = () => (setCanPlay(mq.matches), mq.matches || setPlaying(false))
+    const stop = () => setPlaying(false)
+    const onHidden = () => document.hidden && stop()
+    const io = new IntersectionObserver(([e]) => e.isIntersecting || stop())
+    sync()
+    mq.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', onHidden)
+    io.observe(box.current)
+    return () => (mq.removeEventListener('change', sync), document.removeEventListener('visibilitychange', onHidden), io.disconnect())
+  }, [p.preview])
+
+  const up = () => setDown(false)
+  return (
+    <div
+      ref={box}
+      onPointerDown={() => setDown(true)}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onPointerLeave={up}
+      className={`proj-inline proj-press mt-3 mb-4${down ? ' down' : ''}`}
+    >
+      <div className="proj-face relative aspect-[16/10] overflow-hidden rounded-[12px] border-[3px] border-ink">
+        {p.img
+          ? playing ? <img src={p.preview} alt={p.alt} className="size-full object-cover object-top" /> : <Shot p={p} className="size-full object-cover object-top" />
+          : <LitGitDiagram className="size-full" />}
+        {canPlay && (
+          <button
+            type="button"
+            onClick={() => setPlaying(!playing)}
+            className="absolute bottom-2.5 left-2.5 inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-[13px] font-extrabold text-paper"
+          >
+            <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+            {playing ? 'Pause' : 'Play clip'}
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 const FINE = '(min-width: 1024px) and (pointer: fine)'
+
+// Run `start` while the window is ≥ 1024 with a fine pointer; its cleanup runs when it stops matching. Both
+// directions, so widening a compact window sets the desktop behaviour up (and narrowing tears it down).
+function onFine(start) {
+  const mq = matchMedia(FINE)
+  let stop = null
+  const sync = () => {
+    if (mq.matches && !stop) stop = start() || (() => {})
+    else if (!mq.matches && stop) (stop(), (stop = null))
+  }
+  sync()
+  mq.addEventListener('change', sync)
+  return () => (mq.removeEventListener('change', sync), stop?.())
+}
+
+// Card tilt (MOTION.md §16.4): rotateX(−py·14°) rotateY(px·16°) toward the pointer, 120 ms ease-out while moving,
+// a 600 ms spring back on leave (CSS). Only the inner [data-tilt] layer turns. Keyboard focus resets it.
+function tilt(grid) {
+  if (!matchMedia(MOTION).matches) return
+  let cur = null, layer = null, box = null
+  const reset = () => {
+    if (!layer) return
+    layer.style.transition = ''
+    layer.style.transform = ''
+    layer.classList.remove('on')
+    cur = layer = box = null
+  }
+  const onMove = (e) => {
+    if (e.pointerType !== 'mouse') return
+    const a = e.target.closest?.('[data-project]')
+    if (a !== cur) (reset(), a && ((cur = a), (layer = a.querySelector('[data-tilt]'))))
+    if (!a) return
+    box ||= a.getBoundingClientRect() // measured once per hover, dropped on scroll
+    const px = Math.max(-0.5, Math.min(0.5, (e.clientX - box.left) / box.width - 0.5))
+    const py = Math.max(-0.5, Math.min(0.5, (e.clientY - box.top) / box.height - 0.5))
+    layer.style.transition = 'transform 120ms ease-out'
+    layer.style.transform = `rotateX(${(-py * 14).toFixed(2)}deg) rotateY(${(px * 16).toFixed(2)}deg)`
+    layer.classList.add('on')
+  }
+  const onScroll = () => (box = null)
+  const onFocus = (e) => e.target.matches(':focus-visible') && reset()
+  addEventListener('pointermove', onMove, { passive: true })
+  addEventListener('scroll', onScroll, { passive: true })
+  document.documentElement.addEventListener('pointerleave', reset)
+  grid.addEventListener('focusin', onFocus)
+  return () => {
+    reset()
+    removeEventListener('pointermove', onMove)
+    removeEventListener('scroll', onScroll)
+    document.documentElement.removeEventListener('pointerleave', reset)
+    grid.removeEventListener('focusin', onFocus)
+  }
+}
 
 // Desktop with a fine pointer: the preview hangs 48 px below the cursor on a cord, trails and tilts.
 // Keyboard: a still card beside the focused project, only where it covers neither the focused link nor the
@@ -89,9 +197,7 @@ function HangingPreview() {
   const [slug, setSlug] = useState(null)
   const [still, setStill] = useState(true)
 
-  useEffect(() => {
-    const mq = matchMedia(FINE)
-    if (!mq.matches) return
+  useEffect(() => onFine(() => {
     const motion = matchMedia(MOTION).matches
     const el = box.current
     const S = { x: 0, y: 0, tx: 0, ty: 0, s: 0.7, o: 0, show: 0, mode: null, dismissed: null, first: true }
@@ -163,8 +269,9 @@ function HangingPreview() {
       removeEventListener('focusout', onBlur)
       removeEventListener('keydown', onKey)
       removeEventListener('scroll', onScroll)
+      el.style.opacity = 0
     }
-  }, [])
+  }), [])
 
   const p = projects.find((x) => x.slug === slug)
   return (

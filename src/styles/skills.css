@@ -1,0 +1,7 @@
+/* Skills (MOTION.md §7). Under 1024 the wrapped list uses the approved slot widths as a floor (Skills.jsx --slot-w),
+   so it wraps like reference/data/skills-slots-mobile-342.json and -272.json. The pile measures real widths. */
+@media (max-width: 1023.98px) {
+  .skills:not(.pile) li { min-width: var(--slot-w); }
+}
+/* Leaving the pile across 1024 lands in the list's final state at once, without replaying the drop. */
+.skills.settled li { transition: none !important; }

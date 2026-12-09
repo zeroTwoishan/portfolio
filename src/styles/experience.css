@@ -1,0 +1,13 @@
+/* Experience tags (SPEC.md §5b, §5c; MOTION.md §16.7): a tag hangs from each marker (the nail), centred on the
+   1.5 px line. Phone 44 × 24 on a 14 px cord; ≥ 1024 58 × 28 on 18 px. Only `transform` changes while it swings. */
+.tl-tag { --w: 44px; --cord: 14px; --h: 24px; position: absolute; z-index: 1; top: 11px; left: calc(0.75px - var(--w) / 2); width: var(--w); height: calc(var(--cord) - 2px + var(--h)); transform-origin: 50% 0; }
+.tl-cord { position: absolute; top: 0; left: calc(50% - 0.75px); width: 1.5px; height: var(--cord); background: #b3a79e; }
+.tl-face { position: absolute; left: 0; top: calc(var(--cord) - 2px); width: var(--w); height: var(--h); display: grid; place-items: center; border-radius: 7px; background: #e8693f; color: #1f1612; font-size: 10px; font-weight: 900; letter-spacing: 0.06em; box-shadow: 0 5px 8px -3px rgb(0 0 0 / 0.55); }
+.tl-hole { position: absolute; top: 2px; left: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid #1f1612; box-sizing: border-box; }
+.tl-label { margin-top: 7px; line-height: 1; }
+@media (min-width: 1024px) {
+  .tl-tag { --w: 58px; --cord: 18px; --h: 28px; }
+  .tl-face { border-radius: 8px; font-size: 12px; letter-spacing: 0.08em; box-shadow: 0 6px 10px -4px rgb(0 0 0 / 0.55); }
+  .tl-hole { top: 3px; }
+  .tl-label { margin-top: 6px; }
+}
