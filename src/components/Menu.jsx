@@ -74,10 +74,10 @@ export default function Menu() {
   useEffect(() => {
     const M = m.current
     if (!open && !M.active) return
-    const target = open ? M.D : 0
     const reduce = reducedMotion()
     const off = subscribe({
       step(h) {
+        const target = open ? M.D : 0 // read live: a rotation while open changes the drop
         if (reduce) M.y += Math.sign(target - M.y) * Math.min(Math.abs(target - M.y), (M.D / 0.2) * h) // plain 200 ms slide
         else stepMenu(M, target, h)
       },
@@ -137,9 +137,19 @@ export default function Menu() {
       unpin()
       if (hadFocus) (document.querySelector(`nav[aria-label="Main"] a[href="${href}"]`) ?? document.querySelector('a[href="#top"]'))?.focus()
     }
+    // A rotation or height change while open: a new drop and scroll strip, so the last links stay reachable.
+    // The page keeps its original pin (M.sy).
+    const onResize = () => {
+      const M = m.current
+      if (mq.matches || !M.active) return
+      M.D = menuDrop(innerHeight)
+      scroller.current.style.height = `${M.D}px`
+      paint()
+    }
     addEventListener('keydown', onKey)
+    addEventListener('resize', onResize)
     mq.addEventListener('change', onWide)
-    return () => (removeEventListener('keydown', onKey), mq.removeEventListener('change', onWide))
+    return () => (removeEventListener('keydown', onKey), removeEventListener('resize', onResize), mq.removeEventListener('change', onWide))
   }, [open])
 
   // Choosing a section: close, unlock, then jump there and focus its heading.
