@@ -5,16 +5,19 @@
 // The one import is stats.json, which both Node and Vite read with `with { type: 'json' }`.
 
 import stats from './stats.json' with { type: 'json' }
+import { isCount } from './stats.js'
 
 // Counts come from stats.json (refreshed by scripts/fetch-stats.mjs), never typed by hand.
-const solved = stats.leetcode.solved
+// A missing or invalid count drops its clause, so the page never says "undefined".
+const solved = stats.leetcode?.solved
+const hasSolved = isCount(solved)
 
 export const bio = {
   name: 'Ishan Keshari',
   role: 'Full-Stack Developer · learning ML',
   pitch: 'Engineering student at NIT Jalandhar who builds full-stack web apps, and is now learning machine learning.',
   about:
-    `I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days (${solved} so far), and I'm learning machine learning from scratch with CampusX's 100 Days of ML.`, // draft from QUESTIONS.md 1.3
+    `I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days${hasSolved ? ` (${solved} so far)` : ''}, and I'm learning machine learning from scratch with CampusX's 100 Days of ML.`, // draft from QUESTIONS.md 1.3
   siteUrl: 'https://ishan-keshari.vercel.app', // your final portfolio URL
   photo: '/media/portrait/ishan-edit-720.webp', // generated from source-media/ishan.png by scripts/images.mjs
   openTo: 'Open to research or software internships: winter (20 Dec 2026 – 20 Jan 2027) and summer 2027', // '' hides the badge
@@ -37,7 +40,7 @@ export const story = [
 // Hero headline (SPEC.md §5): Layer A is the one-line answer, each question is 2–4 lines, broken by hand.
 // Every line stays within ~7.2 em of Archivo 900 / 112% so it swings from 360 px up. All true from the work below.
 export const headlines = {
-  answer: ['Hire Ishan'], // no period: at 7.19 em it was the one line that kept 360 px from swinging
+  answer: ['Ask Ishan'], // Revision 2: "Ask Ishan", no period (it also keeps 360 px swinging)
   questions: [
     ['Need code', 'graded', 'in the', 'browser?'], // XCEED: lab code runs and is checked against hidden tests
     ['Need a', 'Sharp', 'image', 'pipeline?'], // Darkroom: the Sharp pipeline that renders on Apply
@@ -239,7 +242,7 @@ export const funFacts = [
   'Horror films are my comfort watch.',
   'I watch a lot of anime.',
   'I type Hindi in Roman letters all day (Hinglish).',
-  `${solved} LeetCode problems, almost all in C++.`,
+  ...(hasSolved ? [`${solved} LeetCode problems, almost all in C++.`] : []),
   'I wrote a Chrome extension so my LeetCode solutions push themselves to GitHub.',
   'I keep design-language docs from ~75 companies for UI ideas.',
   'Spare Arduino Nanos and ESP boards live in my drawer.',
