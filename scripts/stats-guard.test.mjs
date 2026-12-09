@@ -41,6 +41,18 @@ test('an incomplete LeetCode payload (HTTP 200, empty counts) keeps the saved en
   keepsSaved((s) => withLeetcode(s, undefined, ctx))
 })
 
+const withCalendar = (submissionCalendar) => ({ matchedUser: { ...leetcode(counts).matchedUser, userCalendar: { submissionCalendar } } })
+
+test('a malformed LeetCode calendar keeps the saved entry; a genuinely empty one is accepted', () => {
+  keepsSaved((s) => withLeetcode(s, withCalendar('1'), ctx)) // Codex: produced nine zero days
+  keepsSaved((s) => withLeetcode(s, withCalendar('[]'), ctx))
+  keepsSaved((s) => withLeetcode(s, withCalendar('null'), ctx))
+  keepsSaved((s) => withLeetcode(s, withCalendar(JSON.stringify({ yesterday: 3 })), ctx))
+  keepsSaved((s) => withLeetcode(s, withCalendar(JSON.stringify({ 1764633600: -2 })), ctx))
+  keepsSaved((s) => withLeetcode(s, withCalendar('{'), ctx))
+  assert.equal(withLeetcode(saved(), withCalendar('{}'), ctx).leetcode.heat.levels, '000000000')
+})
+
 const days = Array.from({ length: 371 }, (_, i) => `<td data-date="${new Date(Date.parse('2025-12-07') + i * 86_400_000).toISOString().slice(0, 10)}" data-level="${i % 5}"></td>`).join('\n')
 const page = (heading) => `<h2>\n  ${heading}\n</h2>\n<table>${days}</table>`
 
@@ -61,6 +73,15 @@ test('a GitHub payload missing the count, repos or heat keeps the saved entry', 
   keepsSaved((s) => withGithub(s, { public_repos: 15 }, '<h2>434 contributions in the last year</h2>', ctx))
 })
 
+test('a malformed GitHub count or calendar keeps the saved entry', () => {
+  const same = Array.from({ length: 300 }, () => '<td data-date="2026-01-01" data-level="9"></td>').join('')
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, `<h2>, contributions in the last year</h2>${same}`, ctx)) // Codex: 0 contributions, 300 nines
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, `<h2>, contributions in the last year</h2>${days}`, ctx))
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, page('434 contributions in the last year').replace('data-level="4"', 'data-level="5"'), ctx))
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, page('434 contributions in the last year').replace('2026-03-01', '2026-02-30'), ctx))
+  keepsSaved((s) => withGithub(s, { public_repos: 15 }, page('434 contributions in the last year').replace(/<td data-date="2026-03-01"[^>]*><\/td>/, ''), ctx)) // a gap
+})
+
 const prs = (authored, merged) => ({ data: { user: { authored: { totalCount: authored }, merged: { totalCount: merged } } } })
 
 test('valid PR counts replace the saved ones, and a true zero is kept', () => {
@@ -76,4 +97,7 @@ test('a PR payload with a non-numeric or missing count, errors, or a drop keeps 
   keepsSaved((s) => withPrs(s, { data: { user: { authored: { totalCount: 97 } } } }))
   keepsSaved((s) => withPrs(s, { errors: [{ message: 'Bad credentials' }] }))
   keepsSaved((s) => withPrs(s, prs(90, 85))) // fewer than the saved 96: the token lost access
+  keepsSaved((s) => withPrs(s, prs(97, 123))) // Codex: more merged than authored is impossible
+  keepsSaved((s) => withPrs(s, prs(97, 0))) // Codex: would erase 91 observed merges
+  keepsSaved((s) => withPrs(s, prs(97, 90))) // merged dropped below the saved 91
 })

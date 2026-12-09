@@ -7,6 +7,32 @@ function count(n, name) {
   return n
 }
 
+// LeetCode's calendar is a JSON object of { unixSeconds: submissions }. An empty object is a real "no activity";
+// anything else ("1", an array, a bad key or count) is a failed fetch, never a year of zeros.
+function submissions(json) {
+  const cal = JSON.parse(json)
+  if (!cal || typeof cal !== 'object' || Array.isArray(cal)) throw new Error('submission calendar is not an object')
+  for (const [ts, n] of Object.entries(cal)) {
+    if (!/^\d{9,11}$/.test(ts)) throw new Error(`calendar key ${JSON.stringify(ts)} is not a timestamp`)
+    count(n, 'submissions')
+  }
+  return cal
+}
+
+const DAY = 86_400_000
+
+// GitHub's cells: unique, contiguous UTC days, each with a level 0–4, so later dates can't shift.
+function heat(days) {
+  if (days.length < 300) throw new Error('contribution days not found in the page')
+  days.forEach(([date, level], i) => {
+    if (!/^[0-4]$/.test(level)) throw new Error(`level ${level} on ${date} is not 0–4`)
+    const t = Date.parse(date)
+    if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== date) throw new Error(`${date} is not a date`)
+    if (i && t - Date.parse(days[i - 1][0]) !== DAY) throw new Error(`contribution days are not contiguous at ${date}`)
+  })
+  return { start: days[0][0], levels: days.map((d) => d[1]).join('') }
+}
+
 // `data` is the LeetCode GraphQL response's `data`.
 export function withLeetcode(stats, data, { username, today, heatStart }) {
   const user = data?.matchedUser
@@ -18,7 +44,7 @@ export function withLeetcode(stats, data, { username, today, heatStart }) {
       username,
       solved: count(n.all, 'solved'), easy: count(n.easy, 'easy'), medium: count(n.medium, 'medium'), hard: count(n.hard, 'hard'),
       ranking: count(user.profile?.ranking, 'ranking'),
-      heat: { start: heatStart, levels: calendarLevels(JSON.parse(user.userCalendar.submissionCalendar), heatStart, today) },
+      heat: { start: heatStart, levels: calendarLevels(submissions(user.userCalendar?.submissionCalendar), heatStart, today) },
       updatedAt: today,
     },
   }
@@ -29,11 +55,10 @@ export function withGithub(stats, user, html, { username, today }) {
   html = html.replace(/\s+/g, ' ')
   // shortcut: the contributions count is read from GitHub's public profile HTML, which can change;
   // switch to the GraphQL API (needs a token) if this starts failing.
-  const match = html.match(/([\d,]+) contributions? in the last year/)
+  const match = html.match(/(\d{1,3}(?:,\d{3})+|\d+) contributions? in the last year/)
   if (!match) throw new Error('contributions count not found in the page')
-  // One cell per day in the same HTML: its date and a 0–4 level.
-  const days = [...html.matchAll(/data-date="(\d{4}-\d\d-\d\d)"[^>]*data-level="(\d)"/g)].map((m) => [m[1], m[2]]).sort()
-  if (days.length < 300) throw new Error('contribution days not found in the page')
+  // One cell per day in the same HTML: its date and its level (validated in heat()).
+  const days = [...html.matchAll(/data-date="([^"]*)"[^>]*data-level="([^"]*)"/g)].map((m) => [m[1], m[2]]).sort()
   return {
     ...stats,
     github: {
@@ -41,7 +66,7 @@ export function withGithub(stats, user, html, { username, today }) {
       username,
       publicRepos: count(user?.public_repos, 'public_repos'),
       contributionsLastYear: count(Number(match[1].replace(/,/g, '')), 'contributions'),
-      heat: { start: days[0][0], levels: days.map((d) => d[1]).join('') },
+      heat: heat(days),
       updatedAt: today,
     },
   }
@@ -52,7 +77,10 @@ export function withPrs(stats, { data, errors } = {}) {
   if (errors?.length || !data?.user) throw new Error(errors?.[0]?.message ?? 'no user in response')
   const authored = count(data.user.authored?.totalCount, 'authored')
   const merged = count(data.user.merged?.totalCount, 'merged')
-  // An all-time count never drops; a lower number means the token can no longer see some repos (e.g. the org).
-  if (authored < (stats.github?.prsAuthored ?? 0)) throw new Error(`token sees only ${authored} PRs, fewer than the saved ${stats.github.prsAuthored}; check its access`)
+  if (merged > authored) throw new Error(`${merged} merged is more than ${authored} authored`)
+  // All-time counts never drop; a lower number means the token can no longer see some repos (e.g. the org).
+  // The pair is kept or replaced together.
+  for (const [n, key] of [[authored, 'prsAuthored'], [merged, 'prsMerged']])
+    if (n < (stats.github?.[key] ?? 0)) throw new Error(`token sees ${n} for ${key}, fewer than the saved ${stats.github[key]}; check its access`)
   return { ...stats, github: { ...stats.github, prsAuthored: authored, prsMerged: merged } }
 }
