@@ -21,11 +21,9 @@ function submissions(json) {
 
 const DAY = 86_400_000
 
-const iso = (t) => new Date(t).toISOString().slice(0, 10)
-
 // GitHub's cells: unique, contiguous UTC days, each with a level 0–4, so later dates can't shift. They must also
-// cover the requested window (heatStart to today); GitHub draws the year in the profile's time zone, so each end
-// may be one day off, but a missing prefix or suffix is a failed fetch, never a shorter year.
+// match the requested window (heatStart to today); GitHub draws the year in the profile's time zone, so each end
+// may be one day off, but a missing or extra prefix or suffix is a failed fetch.
 function heat(days, { heatStart, today }) {
   if (days.length < 300) throw new Error('contribution days not found in the page')
   days.forEach(([date, level], i) => {
@@ -35,8 +33,11 @@ function heat(days, { heatStart, today }) {
     if (i && t - Date.parse(days[i - 1][0]) !== DAY) throw new Error(`contribution days are not contiguous at ${date}`)
   })
   const first = days[0][0], last = days.at(-1)[0]
-  if (Date.parse(first) > Date.parse(heatStart) + DAY) throw new Error(`calendar starts ${first}, after the requested ${heatStart}`)
-  if (Date.parse(last) < Date.parse(today) - DAY) throw new Error(`calendar ends ${last}, before ${iso(Date.parse(today) - DAY)}`)
+  // Both ends within one day of the window: fewer days lose recent activity, more days save dates the year
+  // doesn't cover (future days, or a longer past that would stretch the Activity axis).
+  const near = (date, want) => Math.abs(Date.parse(date) - Date.parse(want)) <= DAY
+  if (!near(first, heatStart)) throw new Error(`calendar starts ${first}, not within a day of ${heatStart}`)
+  if (!near(last, today)) throw new Error(`calendar ends ${last}, not within a day of ${today}`)
   return { start: first, levels: days.map((d) => d[1]).join('') }
 }
 
