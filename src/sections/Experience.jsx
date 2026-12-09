@@ -104,7 +104,7 @@ export default function Experience() {
     <section id="experience" ref={root} aria-labelledby="experience-h" className="sec on-ink bg-ink text-paper">
       <div className="wrap">
         {/* ≥ 1024: the title sticks while the section scrolls, with the entry counter at the right. */}
-        <div className="z-10 flex items-baseline justify-between gap-6 lg:sticky lg:top-0 lg:-mt-4 lg:bg-ink lg:pt-4">
+        <div className="exp-head z-10 flex items-baseline justify-between gap-6 lg:sticky lg:top-0 lg:-mt-4 lg:bg-ink lg:pt-4">
           <Title id="experience-h" lines={['Experience']} />
           <span data-count aria-hidden="true" className="lab hidden shrink-0 text-muted-ink tabular-nums lg:inline">{count}</span>
         </div>

@@ -11,3 +11,8 @@
   .tl-hole { top: 3px; }
   .tl-label { margin-top: 6px; }
 }
+/* ≥ 1024 the sticky title's ink reaches the screen edges (sideways only), so a tag sliding under it, centred on
+   the line and half in the gutter, is hidden whole like the text, never cut in half at the column's edge. */
+@media (min-width: 1024px) {
+  .exp-head { box-shadow: 0 0 0 100vmax var(--color-ink); clip-path: inset(0 -100vmax); }
+}
