@@ -19,7 +19,7 @@ export const bio = {
   about:
     `I'm Ishan, a 2nd-year Instrumentation and Control student at NIT Jalandhar. I build full-stack web apps with React, Node and MongoDB. Right now that's mostly XCEED, the learning platform our college actually uses, plus side projects like Darkroom, a photo editor that does the real work on a server. I solve problems in C++ on LeetCode most days${hasSolved ? ` (${solved} so far)` : ''}, and I'm learning machine learning from scratch with CampusX's 100 Days of ML.`, // draft from QUESTIONS.md 1.3
   siteUrl: 'https://ishan-keshari.vercel.app', // your final portfolio URL
-  photo: '/media/portrait/ishan-edit-720.webp', // generated from source-media/ishan.png by scripts/images.mjs
+  photo: '/media/portrait/ishan-edit-720.webp', // generated from source-media/ishan-campus.jpg by scripts/images.mjs
   openTo: 'Open to research or software internships: winter (20 Dec 2026 – 20 Jan 2027) and summer 2027', // '' hides the badge
   // Draft written from these notes on 2026-11-07 at Ishan's request; Ishan will edit it.
   approach:
