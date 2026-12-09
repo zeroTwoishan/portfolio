@@ -62,7 +62,8 @@ html.js .fn-note + .fn-note { margin-top: 0; }
 .fn-sring-r { left: auto; right: 44px; }
 .fn-yr { position: absolute; left: 6px; top: 7px; width: 150px; height: 20px; overflow: hidden; }
 .fn-yr > span { position: absolute; left: 0; top: 0; font-size: 20px; color: #1f1612; }
-.fn-ct { position: absolute; right: 6px; top: 11px; color: #1f1612; font-variant-numeric: tabular-nums; }
+/* Right 40 px: the fixed Menu button (48 px wide, 16 px from the edge) covers the strip's last 40 px. */
+.fn-ct { position: absolute; right: 40px; top: 11px; color: #1f1612; font-variant-numeric: tabular-nums; }
 .fn-spad { position: relative; height: 58px; perspective: 600px; }
 .fn-sheet, .fn-sface { position: absolute; inset: 0; background: #f3f0ea; border-radius: 4px; overflow: hidden; }
 .fn-sheet > span, .fn-sface > [data-lc] { position: absolute; left: 14px; top: 13px; font-size: 32px; color: #1f1612; }

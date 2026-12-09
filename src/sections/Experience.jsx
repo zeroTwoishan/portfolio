@@ -109,7 +109,8 @@ export default function Experience() {
           <span data-count aria-hidden="true" className="lab hidden shrink-0 text-muted-ink tabular-nums lg:inline">{count}</span>
         </div>
         {/* Under 1024 the title stays in the flow and this bar sticks instead (SPEC.md §5c). */}
-        <div aria-hidden="true" className="sticky top-3 z-10 -mt-5 mb-[22px] flex h-[34px] items-center justify-between rounded-full bg-rule-ink px-3.5 lg:hidden">
+        {/* pr-14: the counter ends clear of the fixed Menu button, which covers the bar's right end. */}
+        <div aria-hidden="true" className="sticky top-3 z-10 -mt-5 mb-[22px] flex h-[34px] items-center justify-between rounded-full bg-rule-ink pr-14 pl-3.5 lg:hidden">
           <span className="lab text-paper">Experience</span>
           <span data-count className="lab text-orange tabular-nums">{count}</span>
         </div>
