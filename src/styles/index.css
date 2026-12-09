@@ -13,7 +13,7 @@
   --color-rule-paper: #d9d2c8;
 
   --font-sans: "Archivo Variable", Archivo, ui-sans-serif, system-ui, sans-serif;
-  --breakpoint-lg: 1024px; /* one rule: under 1024 is "compact" */
+  --breakpoint-lg: 64rem; /* 1024 px; in rem like md, so lg: rules sort after md: and win (one rule: under 1024 is "compact") */
 }
 
 :root {
