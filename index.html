@@ -16,6 +16,9 @@
          Safety net: if the app hasn't hydrated within 2.5 s, drop html.js so everything rests in its final state. -->
     <script>
       document.documentElement.classList.add("js");
+      // Entrances hide content only if motion was allowed at load, when their JS registered: turning reduced motion
+      // off later must not hide what nothing will reveal (hiding rules need html.anim and the live media query).
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("anim");
       setTimeout(function () {
         var h = document.documentElement.classList;
         if (!h.contains("motion-ready")) h.remove("js");

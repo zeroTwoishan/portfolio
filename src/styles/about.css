@@ -16,8 +16,8 @@
 [data-para] .about-mark { background: none; position: relative; white-space: nowrap; }
 .about-mark::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--color-orange); transform-origin: 0 50%; }
 @media (prefers-reduced-motion: no-preference) {
-  html.js .about-armed .about-mark::after { transform: scaleX(0); }
-  html.js .about-armed.about-marked .about-mark::after { transform: none; transition: transform 0.45s ease-in-out var(--d, 0.6s); }
+  html.js.anim .about-armed .about-mark::after { transform: scaleX(0); }
+  html.js.anim .about-armed.about-marked .about-mark::after { transform: none; transition: transform 0.45s ease-in-out var(--d, 0.6s); }
   /* The paragraph waits for the catch, where its lines rise in. */
-  html.js .about-armed:not(.about-in) [data-para] { opacity: 0; }
+  html.js.anim .about-armed:not(.about-in) [data-para] { opacity: 0; }
 }
