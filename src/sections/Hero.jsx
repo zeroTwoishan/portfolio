@@ -111,12 +111,17 @@ export default function Hero() {
       const p = pendulumParams({ vw, H, pivotY: g.pivotY, L: g.L })
       const s = createPendulum({ ...p, startDeg: startAngleFor(g.A, p) })
       // Under reduced motion the hero is still: the static composition, with "Swing it" where a swing fits.
-      const phase = reduce ? 'held' : !prev ? 'wait' : prev.phase === 'glide' ? prev.glideTo : prev.phase
+      let phase = reduce ? 'held' : !prev ? 'wait' : prev.phase === 'glide' ? prev.glideTo : prev.phase
+      // 'held' is only reduced motion's still: when full motion returns mid-visit, the visitor's own choice decides
+      // (their Pause is kept apart from the preference's hold), and a swing resumes with Ask Ishan shown.
+      const userPaused = prev?.userPaused ?? false
+      const fromHeld = !reduce && phase === 'held'
+      if (fromHeld) phase = userPaused ? 'paused' : 'swing'
       const S = {
-        f, p, s, compact, phase,
+        f, p, s, compact, phase, userPaused,
         swapper: createSwapper(g.swapDeg),
         glideTo: null, glideT: 0, onGlide: null,
-        t: 0, catchT: prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: Infinity,
+        t: 0, catchT: fromHeld ? -10 : prev?.catchT ?? null, peaks: prev?.peaks ?? 0, prevW: 0, holdAt: Infinity,
         rope: null, ang: { x: 0, v: 0 },
       }
       // A re-layout after the drop resumes from the right extreme; a pause or hold stays put.
@@ -293,12 +298,12 @@ export default function Hero() {
       Object.assign(S, { phase: 'swing', holdAt: S.peaks + 1, prevW: 0, catchT: S.catchT ?? -10 })
     } else if (ctl === 'pause' || ctl === 'pauseTouch') {
       // Also from the hand-off hold, which still shows Pause: the visitor's Pause then takes over.
-      Object.assign(S, { ang: { x: angleDeg(s, p), v: angularVel(s, p) }, phase: 'glide', glideTo: 'paused', glideT: 0 })
+      Object.assign(S, { ang: { x: angleDeg(s, p), v: angularVel(s, p) }, phase: 'glide', glideTo: 'paused', glideT: 0, userPaused: true })
       setCtl(S.compact ? 'playTouch' : 'play')
     } else if (ctl === 'play' || ctl === 'playTouch') {
       // Released from the extreme at rest, so the natural swing resumes, until the visitor pauses again.
       placeAt(s, f.g.A, p)
-      Object.assign(S, { phase: 'swing', prevW: 0, holdAt: Infinity })
+      Object.assign(S, { phase: 'swing', prevW: 0, holdAt: Infinity, userPaused: false })
       setCtl(S.compact ? 'pauseTouch' : 'pause')
     }
     wake.current?.()
