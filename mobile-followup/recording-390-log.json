@@ -1,0 +1,116 @@
+{
+ "marks": [
+  {
+   "t": 0,
+   "label": "load (intro)"
+  },
+  {
+   "t": 3617,
+   "label": "swinging"
+  },
+  {
+   "t": 19611,
+   "label": "after 4 complete swings: Pause"
+  },
+  {
+   "t": 23065,
+   "label": "Play"
+  },
+  {
+   "t": 30042,
+   "label": "Pause, then scroll to About"
+  },
+  {
+   "t": 36553,
+   "label": "About: the portrait drops, clear of the bio"
+  },
+  {
+   "t": 40075,
+   "label": "scroll back to the hero"
+  },
+  {
+   "t": 43115,
+   "label": "Play"
+  },
+  {
+   "t": 50061,
+   "label": "end"
+  }
+ ],
+ "log": {
+  "continuous": {
+   "rightExtremes": 5,
+   "completeSwings": 4,
+   "extremesAtMs": [
+    5903,
+    9308,
+    12724,
+    16156,
+    19528
+   ],
+   "periodS": 3.41,
+   "tagXRange": [
+    13,
+    321
+   ]
+  },
+  "buttonWhileSwinging": "❚❚ Pause",
+  "paused": {
+   "button": "▶ Play",
+   "still": {
+    "rightExtremes": 0,
+    "completeSwings": 0,
+    "extremesAtMs": [],
+    "periodS": null,
+    "tagXRange": [
+     321,
+     321
+    ]
+   }
+  },
+  "resumed": {
+   "rightExtremes": 2,
+   "completeSwings": 1,
+   "extremesAtMs": [
+    26600,
+    29938
+   ],
+   "periodS": 3.34,
+   "tagXRange": [
+    13,
+    321
+   ]
+  },
+  "buttonAfterPlay": "❚❚ Pause",
+  "portrait": {
+   "clearOfBioPx": 42.2,
+   "cordToRingPx": 0.1
+  },
+  "pauseAfterScrollBack": {
+   "button": "▶ Play",
+   "still": {
+    "rightExtremes": 0,
+    "completeSwings": 0,
+    "extremesAtMs": [],
+    "periodS": null,
+    "tagXRange": [
+     321,
+     321
+    ]
+   }
+  },
+  "playAfterScrollBack": {
+   "rightExtremes": 2,
+   "completeSwings": 1,
+   "extremesAtMs": [
+    46588,
+    49970
+   ],
+   "periodS": 3.38,
+   "tagXRange": [
+    13,
+    321
+   ]
+  }
+ }
+}

@@ -1,0 +1,5170 @@
+{
+ "440-fling": {
+  "worstOverlapPx": -34.2,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 32.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 358,
+    "overlapPx": -325.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 34.7,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 358,
+    "overlapPx": -323.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -148.7
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -148.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 41.7,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 358,
+    "overlapPx": -316.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -141.7
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -141.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 166.6,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 358,
+    "overlapPx": -191.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -16.6
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -16.4
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 275.6,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 358,
+    "overlapPx": -82.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 92.5
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 92.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 265.2,
+    "frameLeft": 230,
+    "frameRight": 407.5,
+    "paraFirstLineTop": 344.2,
+    "overlapPx": -79,
+    "overlapsText": false,
+    "ring": {
+     "x": 335.9,
+     "y": 72.5
+    },
+    "cordEnd": {
+     "x": 335.9,
+     "y": 72.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 309.8,
+    "frameLeft": 273.8,
+    "frameRight": 432.6,
+    "paraFirstLineTop": 344,
+    "overlapPx": -34.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 345.2,
+     "y": 123.8
+    },
+    "cordEnd": {
+     "x": 345.3,
+     "y": 123.9
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 308.8,
+    "frameLeft": 271.3,
+    "frameRight": 424.2,
+    "paraFirstLineTop": 348,
+    "overlapPx": -39.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 345.4,
+     "y": 122.2
+    },
+    "cordEnd": {
+     "x": 345.3,
+     "y": 122.2
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 309.5,
+    "frameLeft": 276.9,
+    "frameRight": 439.5,
+    "paraFirstLineTop": 348,
+    "overlapPx": -38.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 349.1,
+     "y": 121.9
+    },
+    "cordEnd": {
+     "x": 349.2,
+     "y": 122
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 306,
+    "frameLeft": 272.7,
+    "frameRight": 424.8,
+    "paraFirstLineTop": 348,
+    "overlapPx": -42,
+    "overlapsText": false,
+    "ring": {
+     "x": 345.5,
+     "y": 122.2
+    },
+    "cordEnd": {
+     "x": 345.6,
+     "y": 122.2
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 307.5,
+    "frameLeft": 273.9,
+    "frameRight": 430.4,
+    "paraFirstLineTop": 348,
+    "overlapPx": -40.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 346.4,
+     "y": 122.1
+    },
+    "cordEnd": {
+     "x": 346.5,
+     "y": 122.2
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 309.4,
+    "frameLeft": 276.2,
+    "frameRight": 438.3,
+    "paraFirstLineTop": 348,
+    "overlapPx": -38.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 348.5,
+     "y": 122
+    },
+    "cordEnd": {
+     "x": 348.6,
+     "y": 122
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 313.3,
+    "frameLeft": 281.2,
+    "frameRight": 455.7,
+    "paraFirstLineTop": 348,
+    "overlapPx": -34.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 353.5,
+     "y": 121.4
+    },
+    "cordEnd": {
+     "x": 353.5,
+     "y": 121.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 313.1,
+    "frameLeft": 279.1,
+    "frameRight": 448.5,
+    "paraFirstLineTop": 348,
+    "overlapPx": -34.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 352.3,
+     "y": 121.6
+    },
+    "cordEnd": {
+     "x": 352.3,
+     "y": 121.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 312.4,
+    "frameLeft": 276.4,
+    "frameRight": 438.4,
+    "paraFirstLineTop": 348,
+    "overlapPx": -35.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 350,
+     "y": 121.9
+    },
+    "cordEnd": {
+     "x": 349.9,
+     "y": 121.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   }
+  ]
+ },
+ "440-slow": {
+  "worstOverlapPx": -31.5,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.3",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 948.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1264,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 764.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 765.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 918.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1234,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 734.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 735.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 888.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1204,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 704.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 705.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 858.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1174,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 674.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 675.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 828.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1144,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 644.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 645.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 798.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1114,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 614.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 615.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 767.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1083,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 583.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 584.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 708.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 1024,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 524.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 525.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 633.8,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 945,
+    "overlapPx": -311.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 450.5
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 450.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 812.3,
+    "frameLeft": 249.1,
+    "frameRight": 407.4,
+    "paraFirstLineTop": 849.9,
+    "overlapPx": -37.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 334.1,
+     "y": 625.8
+    },
+    "cordEnd": {
+     "x": 334,
+     "y": 625.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 683.5,
+    "frameLeft": 291.2,
+    "frameRight": 478,
+    "paraFirstLineTop": 715,
+    "overlapPx": -31.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 358.9,
+     "y": 490.8
+    },
+    "cordEnd": {
+     "x": 359.1,
+     "y": 490.8
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 415.1,
+    "frameLeft": 273.9,
+    "frameRight": 433.4,
+    "paraFirstLineTop": 454,
+    "overlapPx": -38.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 347.8,
+     "y": 226.9
+    },
+    "cordEnd": {
+     "x": 347.7,
+     "y": 226.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 21.7,
+    "frameLeft": 267.8,
+    "frameRight": 415.8,
+    "paraFirstLineTop": 64,
+    "overlapPx": -42.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -161.8
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -161.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 21.5,
+    "frameLeft": 267.9,
+    "frameRight": 415.9,
+    "paraFirstLineTop": 64,
+    "overlapPx": -42.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -161.8
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -161.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 21.3,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 64,
+    "overlapPx": -42.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -161.8
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -161.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 21.5,
+    "frameLeft": 268.2,
+    "frameRight": 416.1,
+    "paraFirstLineTop": 64,
+    "overlapPx": -42.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -161.8
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -161.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 21.7,
+    "frameLeft": 268.3,
+    "frameRight": 416.2,
+    "paraFirstLineTop": 64,
+    "overlapPx": -42.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -161.8
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -161.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 21.8,
+    "frameLeft": 268.3,
+    "frameRight": 416.2,
+    "paraFirstLineTop": 64,
+    "overlapPx": -42.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": -161.8
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": -161.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "440-through": {
+  "worstOverlapPx": -30.7,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 292.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 608,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 108.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 109.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 274.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 590,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 90.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 91.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 250.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 566,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 66.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 67.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 238.2,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 554,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 54.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 55.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 220.4,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 545,
+    "overlapPx": -324.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 37
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 37.4
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 238,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 510,
+    "overlapPx": -272,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 54.7
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 55
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 344.3,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 492,
+    "overlapPx": -147.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 161.2
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 161.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 386,
+    "frameLeft": 232.6,
+    "frameRight": 406.8,
+    "paraFirstLineTop": 445.4,
+    "overlapPx": -59.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 334.8,
+     "y": 194.3
+    },
+    "cordEnd": {
+     "x": 334.7,
+     "y": 194.4
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 354.2,
+    "frameLeft": 242,
+    "frameRight": 410.2,
+    "paraFirstLineTop": 388,
+    "overlapPx": -33.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 336.8,
+     "y": 163.2
+    },
+    "cordEnd": {
+     "x": 336.9,
+     "y": 163.3
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 286.3,
+    "frameLeft": 283,
+    "frameRight": 457,
+    "paraFirstLineTop": 317,
+    "overlapPx": -30.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 354.6,
+     "y": 95.3
+    },
+    "cordEnd": {
+     "x": 354.7,
+     "y": 95.3
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 194.2,
+    "frameLeft": 278.6,
+    "frameRight": 447.3,
+    "paraFirstLineTop": 229,
+    "overlapPx": -34.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 351.9,
+     "y": 2.2
+    },
+    "cordEnd": {
+     "x": 351.8,
+     "y": 2.3
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 25.4,
+    "frameLeft": 269.2,
+    "frameRight": 418,
+    "paraFirstLineTop": 68,
+    "overlapPx": -42.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 342.6,
+     "y": -157.9
+    },
+    "cordEnd": {
+     "x": 342.6,
+     "y": -157.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 25.9,
+    "frameLeft": 269.2,
+    "frameRight": 419.3,
+    "paraFirstLineTop": 68,
+    "overlapPx": -42.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 343,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 343,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.3,
+    "frameLeft": 269.1,
+    "frameRight": 419.5,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 343.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 343.1,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.6,
+    "frameLeft": 269,
+    "frameRight": 419.4,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 343.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 343.1,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.7,
+    "frameLeft": 268.9,
+    "frameRight": 419,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 343.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 343.1,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.8,
+    "frameLeft": 268.8,
+    "frameRight": 418.8,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 343.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 343,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.8,
+    "frameLeft": 268.8,
+    "frameRight": 418.8,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 343.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 343,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "440-reduced": {
+  "worstOverlapPx": -45,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.1",
+  "frames": [
+   {
+    "armed": false,
+    "dropped": false,
+    "frameBottom": 303,
+    "frameLeft": 268,
+    "frameRight": 416,
+    "paraFirstLineTop": 348,
+    "overlapPx": -45,
+    "overlapsText": false,
+    "ring": {
+     "x": 342,
+     "y": 119.9
+    },
+    "cordEnd": {
+     "x": 342,
+     "y": 120
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "390-fling": {
+  "worstOverlapPx": -23.7,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 32.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 348,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -151.1
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -150.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 34,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 358,
+    "overlapPx": -324,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -149.4
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -149
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 86,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 358,
+    "overlapPx": -272,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -97.3
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -97
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 210.3,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 358,
+    "overlapPx": -147.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 27.2
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 27.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 281,
+    "frameLeft": 183.1,
+    "frameRight": 357.6,
+    "paraFirstLineTop": 347.4,
+    "overlapPx": -66.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 285.6,
+     "y": 89.1
+    },
+    "cordEnd": {
+     "x": 285.5,
+     "y": 89.2
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 320.3,
+    "frameLeft": 155.5,
+    "frameRight": 342.6,
+    "paraFirstLineTop": 344,
+    "overlapPx": -23.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 271.9,
+     "y": 125.5
+    },
+    "cordEnd": {
+     "x": 271.9,
+     "y": 125.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 312.2,
+    "frameLeft": 238.1,
+    "frameRight": 414.7,
+    "paraFirstLineTop": 344,
+    "overlapPx": -31.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 306.9,
+     "y": 121.5
+    },
+    "cordEnd": {
+     "x": 307.1,
+     "y": 121.5
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 312.3,
+    "frameLeft": 225.6,
+    "frameRight": 386.9,
+    "paraFirstLineTop": 348,
+    "overlapPx": -35.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 299.2,
+     "y": 121.9
+    },
+    "cordEnd": {
+     "x": 299.1,
+     "y": 122
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 309.4,
+    "frameLeft": 226.9,
+    "frameRight": 389.3,
+    "paraFirstLineTop": 348,
+    "overlapPx": -38.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 299.1,
+     "y": 121.9
+    },
+    "cordEnd": {
+     "x": 299.2,
+     "y": 122
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 306.5,
+    "frameLeft": 222.1,
+    "frameRight": 374.6,
+    "paraFirstLineTop": 348,
+    "overlapPx": -41.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 295.5,
+     "y": 122.2
+    },
+    "cordEnd": {
+     "x": 295.5,
+     "y": 122.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 308.5,
+    "frameLeft": 223.7,
+    "frameRight": 382,
+    "paraFirstLineTop": 348,
+    "overlapPx": -39.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 296.8,
+     "y": 122.1
+    },
+    "cordEnd": {
+     "x": 296.9,
+     "y": 122.2
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 310,
+    "frameLeft": 226,
+    "frameRight": 389,
+    "paraFirstLineTop": 348,
+    "overlapPx": -38,
+    "overlapsText": false,
+    "ring": {
+     "x": 298.8,
+     "y": 122
+    },
+    "cordEnd": {
+     "x": 298.9,
+     "y": 122
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 313.7,
+    "frameLeft": 231,
+    "frameRight": 405.6,
+    "paraFirstLineTop": 348,
+    "overlapPx": -34.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 303.5,
+     "y": 121.4
+    },
+    "cordEnd": {
+     "x": 303.5,
+     "y": 121.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 313.3,
+    "frameLeft": 229,
+    "frameRight": 397.9,
+    "paraFirstLineTop": 348,
+    "overlapPx": -34.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 302.3,
+     "y": 121.6
+    },
+    "cordEnd": {
+     "x": 302.2,
+     "y": 121.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 312.4,
+    "frameLeft": 226.4,
+    "frameRight": 388.1,
+    "paraFirstLineTop": 348,
+    "overlapPx": -35.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 300,
+     "y": 121.9
+    },
+    "cordEnd": {
+     "x": 299.8,
+     "y": 121.9
+    },
+    "cordOffset": {
+     "dx": -0.2,
+     "dy": 0
+    }
+   }
+  ]
+ },
+ "390-slow": {
+  "worstOverlapPx": -30.9,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 836.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 1152,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 652.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 653.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 806.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 1122,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 622.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 623.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 776.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 1092,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 592.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 593.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 746.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 1062,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 562.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 563.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 716.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 1032,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 532.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 533.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 686.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 1002,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 502.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 503.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 656.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 972,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 472.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 473.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 596.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 912,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 412.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 413.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 540.7,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 857,
+    "overlapPx": -316.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 357.3
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 357.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 711.5,
+    "frameLeft": 203.4,
+    "frameRight": 358.1,
+    "paraFirstLineTop": 742.4,
+    "overlapPx": -30.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 284.6,
+     "y": 526.3
+    },
+    "cordEnd": {
+     "x": 284.6,
+     "y": 526.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 576.3,
+    "frameLeft": 239.8,
+    "frameRight": 425.2,
+    "paraFirstLineTop": 608,
+    "overlapPx": -31.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 307.9,
+     "y": 383.7
+    },
+    "cordEnd": {
+     "x": 308.1,
+     "y": 383.7
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 304.2,
+    "frameLeft": 224,
+    "frameRight": 383.5,
+    "paraFirstLineTop": 342,
+    "overlapPx": -37.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 297.9,
+     "y": 115.9
+    },
+    "cordEnd": {
+     "x": 297.8,
+     "y": 115.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -90.1,
+    "frameLeft": 217.8,
+    "frameRight": 365.5,
+    "paraFirstLineTop": -48,
+    "overlapPx": -42.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 292.1,
+     "y": -273.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -273.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -90.2,
+    "frameLeft": 217.8,
+    "frameRight": 365.7,
+    "paraFirstLineTop": -48,
+    "overlapPx": -42.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -273.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -273.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -90.5,
+    "frameLeft": 217.9,
+    "frameRight": 365.9,
+    "paraFirstLineTop": -48,
+    "overlapPx": -42.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -273.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -273.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -90.7,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": -48,
+    "overlapPx": -42.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -273.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -273.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -90.4,
+    "frameLeft": 218.2,
+    "frameRight": 366.1,
+    "paraFirstLineTop": -48,
+    "overlapPx": -42.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -273.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -273.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -90.3,
+    "frameLeft": 218.3,
+    "frameRight": 366.2,
+    "paraFirstLineTop": -48,
+    "overlapPx": -42.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -273.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -273.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "390-through": {
+  "worstOverlapPx": -30.3,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 292.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 608,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 108.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 109.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 274.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 590,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 90.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 91.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 250.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 566,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 66.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 67.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 226.2,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 542,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 42.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 43.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 205,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 529,
+    "overlapPx": -324,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 21.6
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 22
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 241.7,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 510,
+    "overlapPx": -268.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 58.4
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 58.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 345.1,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 486,
+    "overlapPx": -140.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 161.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 162.1
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 369.5,
+    "frameLeft": 183.2,
+    "frameRight": 357.4,
+    "paraFirstLineTop": 433.3,
+    "overlapPx": -63.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 285.4,
+     "y": 177.7
+    },
+    "cordEnd": {
+     "x": 285.3,
+     "y": 177.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 347.6,
+    "frameLeft": 180,
+    "frameRight": 356,
+    "paraFirstLineTop": 382,
+    "overlapPx": -34.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 283.4,
+     "y": 154.5
+    },
+    "cordEnd": {
+     "x": 283.4,
+     "y": 154.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 285.7,
+    "frameLeft": 236.2,
+    "frameRight": 414.7,
+    "paraFirstLineTop": 316,
+    "overlapPx": -30.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 306.4,
+     "y": 94
+    },
+    "cordEnd": {
+     "x": 306.5,
+     "y": 94
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 179.9,
+    "frameLeft": 227.6,
+    "frameRight": 393.6,
+    "paraFirstLineTop": 214,
+    "overlapPx": -34.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 301,
+     "y": -11.6
+    },
+    "cordEnd": {
+     "x": 300.9,
+     "y": -11.6
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.6,
+    "frameLeft": 218.1,
+    "frameRight": 366,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 291.6,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 291.7,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 25.7,
+    "frameLeft": 218.4,
+    "frameRight": 366.4,
+    "paraFirstLineTop": 68,
+    "overlapPx": -42.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 292.1,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 25.3,
+    "frameLeft": 218.1,
+    "frameRight": 366.3,
+    "paraFirstLineTop": 68,
+    "overlapPx": -42.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 292.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 292.1,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 25.6,
+    "frameLeft": 217.9,
+    "frameRight": 365.9,
+    "paraFirstLineTop": 68,
+    "overlapPx": -42.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 25.9,
+    "frameLeft": 217.7,
+    "frameRight": 365.5,
+    "paraFirstLineTop": 68,
+    "overlapPx": -42.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.1,
+    "frameLeft": 217.7,
+    "frameRight": 365.3,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 292.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 26.2,
+    "frameLeft": 217.7,
+    "frameRight": 365.2,
+    "paraFirstLineTop": 68,
+    "overlapPx": -41.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 292.1,
+     "y": -157.8
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": -157.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "390-reduced": {
+  "worstOverlapPx": -45,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.1",
+  "frames": [
+   {
+    "armed": false,
+    "dropped": false,
+    "frameBottom": 303,
+    "frameLeft": 218,
+    "frameRight": 366,
+    "paraFirstLineTop": 348,
+    "overlapPx": -45,
+    "overlapsText": false,
+    "ring": {
+     "x": 292,
+     "y": 119.9
+    },
+    "cordEnd": {
+     "x": 292,
+     "y": 120
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "360-fling": {
+  "worstOverlapPx": -23.7,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 138.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -45.1
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -44.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 138.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -45.1
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -44.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 138.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -45.1
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -44.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 138.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -45.1
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -44.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 140,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 464.1,
+    "overlapPx": -324,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -43.3
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -42.9
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 192,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 464.1,
+    "overlapPx": -272,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 8.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 9.1
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 309.8,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 464.1,
+    "overlapPx": -154.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 126.6
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 126.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 387.1,
+    "frameLeft": -10.9,
+    "frameRight": 163.6,
+    "paraFirstLineTop": 453.4,
+    "overlapPx": -66.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 91.6,
+     "y": 195.2
+    },
+    "cordEnd": {
+     "x": 91.5,
+     "y": 195.3
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 426.4,
+    "frameLeft": -38.5,
+    "frameRight": 148.6,
+    "paraFirstLineTop": 450.1,
+    "overlapPx": -23.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 77.9,
+     "y": 231.6
+    },
+    "cordEnd": {
+     "x": 77.9,
+     "y": 231.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 418.4,
+    "frameLeft": 44.3,
+    "frameRight": 221.7,
+    "paraFirstLineTop": 450.1,
+    "overlapPx": -31.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 113.1,
+     "y": 227.5
+    },
+    "cordEnd": {
+     "x": 113.3,
+     "y": 227.6
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 418.5,
+    "frameLeft": 31.8,
+    "frameRight": 193.4,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -35.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 105.4,
+     "y": 228
+    },
+    "cordEnd": {
+     "x": 105.2,
+     "y": 228.1
+    },
+    "cordOffset": {
+     "dx": -0.2,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 415.5,
+    "frameLeft": 32.9,
+    "frameRight": 195.3,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -38.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 105.1,
+     "y": 228
+    },
+    "cordEnd": {
+     "x": 105.2,
+     "y": 228.1
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 412.5,
+    "frameLeft": 28.1,
+    "frameRight": 180.7,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -41.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 101.5,
+     "y": 228.2
+    },
+    "cordEnd": {
+     "x": 101.5,
+     "y": 228.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 414.3,
+    "frameLeft": 29.5,
+    "frameRight": 186.9,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -39.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 102.6,
+     "y": 228.2
+    },
+    "cordEnd": {
+     "x": 102.6,
+     "y": 228.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 416,
+    "frameLeft": 31.8,
+    "frameRight": 194.5,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -38.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 104.7,
+     "y": 228
+    },
+    "cordEnd": {
+     "x": 104.7,
+     "y": 228.1
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 419.7,
+    "frameLeft": 37,
+    "frameRight": 211.5,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -34.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 109.5,
+     "y": 227.5
+    },
+    "cordEnd": {
+     "x": 109.5,
+     "y": 227.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 419.4,
+    "frameLeft": 35,
+    "frameRight": 204.2,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -34.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 108.3,
+     "y": 227.7
+    },
+    "cordEnd": {
+     "x": 108.2,
+     "y": 227.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 418.4,
+    "frameLeft": 32.4,
+    "frameRight": 194.3,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -35.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 106,
+     "y": 227.9
+    },
+    "cordEnd": {
+     "x": 105.9,
+     "y": 228
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   }
+  ]
+ },
+ "360-slow": {
+  "worstOverlapPx": -31.7,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.3",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 942.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1258.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 758.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 759.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 912.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1228.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 728.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 729.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 882.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1198.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 698.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 699.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 852.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1168.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 668.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 669.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 823.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1139.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 639.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 640.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 792.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1108.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 608.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 609.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 762.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1078.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 578.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 579.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 702.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 1018.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 518.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 519.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 641.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 967.1,
+    "overlapPx": -325.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 457.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 458.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 787.9,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 878.1,
+    "overlapPx": -90.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 604.8
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 605
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 682.4,
+    "frameLeft": 35.2,
+    "frameRight": 204.2,
+    "paraFirstLineTop": 714.1,
+    "overlapPx": -31.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 106.1,
+     "y": 493.1
+    },
+    "cordEnd": {
+     "x": 106.3,
+     "y": 493.2
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 412.5,
+    "frameLeft": 28.7,
+    "frameRight": 185.1,
+    "paraFirstLineTop": 448.1,
+    "overlapPx": -35.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 102.7,
+     "y": 224.8
+    },
+    "cordEnd": {
+     "x": 102.6,
+     "y": 224.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 16.4,
+    "frameLeft": 23.8,
+    "frameRight": 171.1,
+    "paraFirstLineTop": 58.1,
+    "overlapPx": -41.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 98.1,
+     "y": -167.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -167.6
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 16.2,
+    "frameLeft": 23.7,
+    "frameRight": 171.3,
+    "paraFirstLineTop": 58.1,
+    "overlapPx": -41.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98.1,
+     "y": -167.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -167.6
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 16,
+    "frameLeft": 23.8,
+    "frameRight": 171.5,
+    "paraFirstLineTop": 58.1,
+    "overlapPx": -42.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 98.1,
+     "y": -167.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -167.6
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 15.6,
+    "frameLeft": 23.9,
+    "frameRight": 171.8,
+    "paraFirstLineTop": 58.1,
+    "overlapPx": -42.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -167.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -167.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 15.4,
+    "frameLeft": 24.1,
+    "frameRight": 172,
+    "paraFirstLineTop": 58.1,
+    "overlapPx": -42.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -167.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -167.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 15.8,
+    "frameLeft": 24.3,
+    "frameRight": 172.2,
+    "paraFirstLineTop": 58.1,
+    "overlapPx": -42.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": -167.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -167.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "360-through": {
+  "worstOverlapPx": -30.3,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.4",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 398.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 714.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 214.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 215.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 380.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 696.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 196.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 197.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 356.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 672.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 172.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 173.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 344.3,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 660.1,
+    "overlapPx": -315.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 160.9
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 161.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 327.4,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 652.1,
+    "overlapPx": -324.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 144.1
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 144.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.4
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 340.4,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 616.1,
+    "overlapPx": -275.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 157.1
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 157.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 443.8,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 598.1,
+    "overlapPx": -154.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 260.6
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 260.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 476.1,
+    "frameLeft": -9.3,
+    "frameRight": 163.4,
+    "paraFirstLineTop": 537.1,
+    "overlapPx": -60.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 91.2,
+     "y": 284.8
+    },
+    "cordEnd": {
+     "x": 91.1,
+     "y": 284.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 444.4,
+    "frameLeft": -16.1,
+    "frameRight": 160.9,
+    "paraFirstLineTop": 476.1,
+    "overlapPx": -31.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 88.5,
+     "y": 251.2
+    },
+    "cordEnd": {
+     "x": 88.6,
+     "y": 251.3
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 373.8,
+    "frameLeft": 42.2,
+    "frameRight": 220.4,
+    "paraFirstLineTop": 404.1,
+    "overlapPx": -30.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 112.5,
+     "y": 182
+    },
+    "cordEnd": {
+     "x": 112.7,
+     "y": 182.1
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 266.1,
+    "frameLeft": 34.1,
+    "frameRight": 201.2,
+    "paraFirstLineTop": 300.1,
+    "overlapPx": -34,
+    "overlapsText": false,
+    "ring": {
+     "x": 107.4,
+     "y": 74.4
+    },
+    "cordEnd": {
+     "x": 107.3,
+     "y": 74.5
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 132.5,
+    "frameLeft": 27.5,
+    "frameRight": 180.3,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -41.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 100.4,
+     "y": -51.7
+    },
+    "cordEnd": {
+     "x": 100.5,
+     "y": -51.6
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 134,
+    "frameLeft": 18,
+    "frameRight": 171,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -40.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 96.9,
+     "y": -51.7
+    },
+    "cordEnd": {
+     "x": 96.9,
+     "y": -51.6
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 132.1,
+    "frameLeft": 24.2,
+    "frameRight": 172.2,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -41.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 97.9,
+     "y": -51.7
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": -51.6
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 132.6,
+    "frameLeft": 26.6,
+    "frameRight": 179.3,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -41.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 99.9,
+     "y": -51.7
+    },
+    "cordEnd": {
+     "x": 100,
+     "y": -51.6
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 137.2,
+    "frameLeft": 31.7,
+    "frameRight": 196.9,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -36.9,
+    "overlapsText": false,
+    "ring": {
+     "x": 104.8,
+     "y": -52
+    },
+    "cordEnd": {
+     "x": 104.8,
+     "y": -51.9
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 136.6,
+    "frameLeft": 30,
+    "frameRight": 190.6,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -37.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 103.8,
+     "y": -51.9
+    },
+    "cordEnd": {
+     "x": 103.7,
+     "y": -51.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 135,
+    "frameLeft": 27.2,
+    "frameRight": 180.1,
+    "paraFirstLineTop": 174.1,
+    "overlapPx": -39.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 101.3,
+     "y": -51.8
+    },
+    "cordEnd": {
+     "x": 101.2,
+     "y": -51.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   }
+  ]
+ },
+ "360-reduced": {
+  "worstOverlapPx": -45,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.1",
+  "frames": [
+   {
+    "armed": false,
+    "dropped": false,
+    "frameBottom": 409.1,
+    "frameLeft": 24,
+    "frameRight": 172,
+    "paraFirstLineTop": 454.1,
+    "overlapPx": -45,
+    "overlapsText": false,
+    "ring": {
+     "x": 98,
+     "y": 226
+    },
+    "cordEnd": {
+     "x": 98,
+     "y": 226.1
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "320-fling": {
+  "worstOverlapPx": -34,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.3",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 34,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 314,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -125.3
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -125
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 50.2,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 324,
+    "overlapPx": -273.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -109.1
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -108.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 122,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 324,
+    "overlapPx": -202,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -37.2
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -37
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 272.2,
+    "frameLeft": 149.1,
+    "frameRight": 288.6,
+    "paraFirstLineTop": 320.6,
+    "overlapPx": -48.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 225.4,
+     "y": 109.2
+    },
+    "cordEnd": {
+     "x": 225.3,
+     "y": 109.2
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 260.5,
+    "frameLeft": 142.9,
+    "frameRight": 288.5,
+    "paraFirstLineTop": 317.3,
+    "overlapPx": -56.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 225.8,
+     "y": 95.4
+    },
+    "cordEnd": {
+     "x": 225.7,
+     "y": 95.5
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 250.9,
+    "frameLeft": 138.4,
+    "frameRight": 288.6,
+    "paraFirstLineTop": 314.9,
+    "overlapPx": -64,
+    "overlapsText": false,
+    "ring": {
+     "x": 226.3,
+     "y": 84.4
+    },
+    "cordEnd": {
+     "x": 226.3,
+     "y": 84.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 247.5,
+    "frameLeft": 129.1,
+    "frameRight": 285.3,
+    "paraFirstLineTop": 310,
+    "overlapPx": -62.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 223.7,
+     "y": 79.4
+    },
+    "cordEnd": {
+     "x": 223.6,
+     "y": 79.4
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 253,
+    "frameLeft": 126.3,
+    "frameRight": 283.8,
+    "paraFirstLineTop": 310,
+    "overlapPx": -57,
+    "overlapsText": false,
+    "ring": {
+     "x": 222.3,
+     "y": 84.6
+    },
+    "cordEnd": {
+     "x": 222.2,
+     "y": 84.7
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 276,
+    "frameLeft": 174.4,
+    "frameRight": 314.2,
+    "paraFirstLineTop": 310,
+    "overlapPx": -34,
+    "overlapsText": false,
+    "ring": {
+     "x": 236,
+     "y": 113.4
+    },
+    "cordEnd": {
+     "x": 236.1,
+     "y": 113.4
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 274.6,
+    "frameLeft": 175.7,
+    "frameRight": 317.5,
+    "paraFirstLineTop": 310,
+    "overlapPx": -35.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 238.8,
+     "y": 110.7
+    },
+    "cordEnd": {
+     "x": 238.8,
+     "y": 110.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 276.9,
+    "frameLeft": 176.3,
+    "frameRight": 319.2,
+    "paraFirstLineTop": 314,
+    "overlapPx": -37.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 239.7,
+     "y": 110.7
+    },
+    "cordEnd": {
+     "x": 239.6,
+     "y": 110.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 274.3,
+    "frameLeft": 175.1,
+    "frameRight": 316,
+    "paraFirstLineTop": 314,
+    "overlapPx": -39.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 238.1,
+     "y": 110.9
+    },
+    "cordEnd": {
+     "x": 238.2,
+     "y": 110.9
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 272.2,
+    "frameLeft": 171,
+    "frameRight": 302.9,
+    "paraFirstLineTop": 314,
+    "overlapPx": -41.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 235.1,
+     "y": 111.1
+    },
+    "cordEnd": {
+     "x": 235.1,
+     "y": 111.1
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 274,
+    "frameLeft": 172.8,
+    "frameRight": 310.8,
+    "paraFirstLineTop": 314,
+    "overlapPx": -40,
+    "overlapsText": false,
+    "ring": {
+     "x": 236.5,
+     "y": 111
+    },
+    "cordEnd": {
+     "x": 236.5,
+     "y": 111
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 274.7,
+    "frameLeft": 175.1,
+    "frameRight": 316.8,
+    "paraFirstLineTop": 314,
+    "overlapPx": -39.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 238.3,
+     "y": 110.8
+    },
+    "cordEnd": {
+     "x": 238.3,
+     "y": 110.9
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 277.3,
+    "frameLeft": 179.3,
+    "frameRight": 330.3,
+    "paraFirstLineTop": 314,
+    "overlapPx": -36.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 241.9,
+     "y": 110.4
+    },
+    "cordEnd": {
+     "x": 241.9,
+     "y": 110.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 276,
+    "frameLeft": 176.7,
+    "frameRight": 321,
+    "paraFirstLineTop": 314,
+    "overlapPx": -38,
+    "overlapsText": false,
+    "ring": {
+     "x": 240.1,
+     "y": 110.7
+    },
+    "cordEnd": {
+     "x": 240.1,
+     "y": 110.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 275.2,
+    "frameLeft": 174.4,
+    "frameRight": 314.2,
+    "paraFirstLineTop": 314,
+    "overlapPx": -38.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 238.1,
+     "y": 110.9
+    },
+    "cordEnd": {
+     "x": 238,
+     "y": 110.9
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   }
+  ]
+ },
+ "320-slow": {
+  "worstOverlapPx": -30.3,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.3",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 634,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 914,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 474.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 475
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 604,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 884,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 444.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 445
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 574,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 854,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 414.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 415
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 544,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 824,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 384.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 385
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 517,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 797,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 357.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 358
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 484,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 764,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 324.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 325
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 454,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 734,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 294.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 295
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 394,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 674,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 234.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 235
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 339.7,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 624,
+    "overlapPx": -284.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 180.4
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 180.7
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 496.4,
+    "frameLeft": 162.6,
+    "frameRight": 292.3,
+    "paraFirstLineTop": 534,
+    "overlapPx": -37.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 228.5,
+     "y": 336.9
+    },
+    "cordEnd": {
+     "x": 228.5,
+     "y": 336.9
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 339.7,
+    "frameLeft": 188.2,
+    "frameRight": 349.5,
+    "paraFirstLineTop": 370,
+    "overlapPx": -30.3,
+    "overlapsText": false,
+    "ring": {
+     "x": 247.5,
+     "y": 171.8
+    },
+    "cordEnd": {
+     "x": 247.7,
+     "y": 171.8
+    },
+    "cordOffset": {
+     "dx": 0.2,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 66.4,
+    "frameLeft": 173,
+    "frameRight": 310.8,
+    "paraFirstLineTop": 104,
+    "overlapPx": -37.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 236.8,
+     "y": -96.8
+    },
+    "cordEnd": {
+     "x": 236.7,
+     "y": -96.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -329.5,
+    "frameLeft": 167.9,
+    "frameRight": 295.8,
+    "paraFirstLineTop": -286,
+    "overlapPx": -43.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -488.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -488.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -329.6,
+    "frameLeft": 167.9,
+    "frameRight": 295.9,
+    "paraFirstLineTop": -286,
+    "overlapPx": -43.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -488.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -488.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -329.8,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": -286,
+    "overlapPx": -43.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -488.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -488.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -329.7,
+    "frameLeft": 168.1,
+    "frameRight": 296.1,
+    "paraFirstLineTop": -286,
+    "overlapPx": -43.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -488.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -488.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -329.6,
+    "frameLeft": 168.2,
+    "frameRight": 296.1,
+    "paraFirstLineTop": -286,
+    "overlapPx": -43.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -488.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -488.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -329.5,
+    "frameLeft": 168.2,
+    "frameRight": 296.1,
+    "paraFirstLineTop": -286,
+    "overlapPx": -43.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -488.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -488.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "320-through": {
+  "worstOverlapPx": -31.4,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.3",
+  "frames": [
+   {
+    "t": 0,
+    "armed": true,
+    "dropped": false,
+    "frameBottom": 294,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 574,
+    "overlapPx": -280,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 134.7
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 135
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 150,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 291.3,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 566,
+    "overlapPx": -274.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 132
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 132.3
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.3
+    }
+   },
+   {
+    "t": 300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 321.4,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 542,
+    "overlapPx": -220.6,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 162.2
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 162.4
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 450,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 391.2,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 530,
+    "overlapPx": -138.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 232
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 232.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.2
+    }
+   },
+   {
+    "t": 600,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 476.6,
+    "frameLeft": 158.6,
+    "frameRight": 290.3,
+    "paraFirstLineTop": 512,
+    "overlapPx": -35.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 226.6,
+     "y": 316.4
+    },
+    "cordEnd": {
+     "x": 226.6,
+     "y": 316.5
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 800,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 401.6,
+    "frameLeft": 135,
+    "frameRight": 287.9,
+    "paraFirstLineTop": 463.8,
+    "overlapPx": -62.2,
+    "overlapsText": false,
+    "ring": {
+     "x": 225.9,
+     "y": 234.4
+    },
+    "cordEnd": {
+     "x": 225.8,
+     "y": 234.4
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 1000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 412.6,
+    "frameLeft": 125.5,
+    "frameRight": 280,
+    "paraFirstLineTop": 444,
+    "overlapPx": -31.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 218,
+     "y": 245.2
+    },
+    "cordEnd": {
+     "x": 218,
+     "y": 245.2
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0
+    }
+   },
+   {
+    "t": 1300,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 373.6,
+    "frameLeft": 175.8,
+    "frameRight": 317.7,
+    "paraFirstLineTop": 408,
+    "overlapPx": -34.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 237.7,
+     "y": 210.2
+    },
+    "cordEnd": {
+     "x": 237.8,
+     "y": 210.2
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 1700,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 318.9,
+    "frameLeft": 179.2,
+    "frameRight": 327.7,
+    "paraFirstLineTop": 353,
+    "overlapPx": -34.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 241.4,
+     "y": 153.2
+    },
+    "cordEnd": {
+     "x": 241.5,
+     "y": 153.3
+    },
+    "cordOffset": {
+     "dx": 0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 2200,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 248,
+    "frameLeft": 173.2,
+    "frameRight": 310.5,
+    "paraFirstLineTop": 282,
+    "overlapPx": -34,
+    "overlapsText": false,
+    "ring": {
+     "x": 237,
+     "y": 84.1
+    },
+    "cordEnd": {
+     "x": 236.9,
+     "y": 84.2
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": 3000,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": 154.9,
+    "frameLeft": 173.1,
+    "frameRight": 311.3,
+    "paraFirstLineTop": 195,
+    "overlapPx": -40.1,
+    "overlapsText": false,
+    "ring": {
+     "x": 236.9,
+     "y": -8.5
+    },
+    "cordEnd": {
+     "x": 236.8,
+     "y": -8.5
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0
+    }
+   },
+   {
+    "t": 4500,
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.7,
+    "frameLeft": 168,
+    "frameRight": 296.2,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 232.1,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.4,
+    "frameLeft": 167.9,
+    "frameRight": 295.7,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 232.1,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": -0.1,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.4,
+    "frameLeft": 167.8,
+    "frameRight": 295.6,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap0+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.4,
+    "frameLeft": 167.8,
+    "frameRight": 295.7,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.4,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+100",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.5,
+    "frameLeft": 167.9,
+    "frameRight": 295.8,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.5,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+250",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.7,
+    "frameLeft": 167.9,
+    "frameRight": 295.9,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.7,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   },
+   {
+    "t": "tap1+400",
+    "armed": true,
+    "dropped": true,
+    "frameBottom": -9.8,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 34,
+    "overlapPx": -43.8,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": -168.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": -168.8
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ },
+ "320-reduced": {
+  "worstOverlapPx": -45,
+  "anyTextOverlap": false,
+  "worstCordOffset": "0.1",
+  "frames": [
+   {
+    "armed": false,
+    "dropped": false,
+    "frameBottom": 269,
+    "frameLeft": 168,
+    "frameRight": 296,
+    "paraFirstLineTop": 314,
+    "overlapPx": -45,
+    "overlapsText": false,
+    "ring": {
+     "x": 232,
+     "y": 109.9
+    },
+    "cordEnd": {
+     "x": 232,
+     "y": 110
+    },
+    "cordOffset": {
+     "dx": 0,
+     "dy": 0.1
+    }
+   }
+  ]
+ }
+}
