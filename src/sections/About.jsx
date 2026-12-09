@@ -37,7 +37,7 @@ export default function About() {
     const shadow = el.querySelector('[data-shadow]'), para = el.querySelector('[data-para]')
     let off = null, split = null, dropped = false, catchDone = false, quiet = 0, lastY = scrollY
     const ptr = { x: 0, y: 0, vx: 0, vy: 0, t: 0, inside: false }
-    const w = card.offsetWidth
+    let w = card.offsetWidth
     const P = createPortrait({ s: w / 180 })
     const tw = createTwist()
     const ceiling = { x: 0, y: 0 }
@@ -52,7 +52,8 @@ export default function About() {
 
     const paint = () => {
       const r = ringPos(P), a = P.th + P.hg
-      // The twist is drawn after the swing's rotate (§16.4).
+      // The twist is drawn after the swing's rotate (§16.4). The card turns about its ring's centre (about.css), which
+      // the translate puts at the cord's end r, so the two stay together at every angle.
       card.style.transform = `translate(${(r.x - w / 2).toFixed(2)}px, ${(r.y - 7).toFixed(2)}px) rotate(${a.toFixed(3)}deg) rotateY(${tw.theta.toFixed(4)}rad)`
       // §3 shadow: x = −1.4·angle, y = 26 + clamp(y, −40, 30)·0.25, alpha .25 while high (.55 otherwise).
       shadow.style.transform = `translate3d(${clamp(-a * 1.4, -30, 30).toFixed(1)}px, ${(clamp(P.y, -40, 30) * 0.25).toFixed(1)}px, -9px)`
@@ -92,6 +93,22 @@ export default function About() {
       wake()
     }
 
+    // The card's size changes with the viewport (360 / 768 / 1024, a rotation, DevTools device mode): rescale the live
+    // simulation so the cord keeps the card's own length and ends on its ring. Lengths and speeds scale with s;
+    // angles don't. Measured here, never in the loop.
+    const rescale = () => {
+      const next = card.offsetWidth
+      if (!next || next === w) return
+      const k = next / w
+      w = next
+      Object.assign(P, { s: P.s * k, y: P.y * k, vy: P.vy * k })
+      Object.assign(ropeOpts, { length: CORD * P.s, g: ROPE.g * P.s })
+      rope.splice(0, rope.length, ...prewarm(createRope(ROPE.n, ceiling, ringPos(P)), ceiling, ringPos(P), ropeOpts, 0.5))
+      paint()
+    }
+    const ro = new ResizeObserver(rescale)
+    ro.observe(card)
+
     // Pre-drop: the card waits above the section top (clipped by the section), the title words below their masks.
     paint()
     el.classList.add('about-armed')
@@ -128,6 +145,7 @@ export default function About() {
     card.addEventListener('pointerup', onTap)
     return () => {
       io.disconnect()
+      ro.disconnect()
       offRelease()
       sleep()
       split?.revert()
