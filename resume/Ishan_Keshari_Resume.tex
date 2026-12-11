@@ -1,0 +1,102 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.55in,top=0.3in,bottom=0.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\urlstyle{same}
+
+\titleformat{\section}{\scshape\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+\setlist[itemize]{leftmargin=0.18in,itemsep=0pt,topsep=1pt,parsep=0pt}
+
+% \entry{bold left}{right}{italic left}{italic right}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill #2\\[-0.5pt]
+  \textit{#3}\hfill \textit{#4}}
+% \project{name}{stack}{links}{year}
+\newcommand{\project}[4]{%
+  \textbf{#1} $|$ \textit{#2} $|$ #3 \hfill #4}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE \textbf{Ishan Keshari}}\\[3pt]
+  \small Instrumentation and Control Engineering, NIT Jalandhar\\[1pt]
+  \href{mailto:ishank.ic.25@nitj.ac.in}{ishank.ic.25@nitj.ac.in} $|$ +91-8240362836 $|$
+  \href{https://www.linkedin.com/in/ishan-keshari-410266398/}{linkedin.com/in/ishan-keshari-410266398} $|$
+  \href{https://github.com/zeroTwoishan}{github.com/zeroTwoishan} $|$\\
+  \href{https://leetcode.com/u/ishan_zerotwo/}{leetcode.com/u/ishan\_zerotwo} $|$
+  \href{https://ishan-keshari.vercel.app}{ishan-keshari.vercel.app}
+\end{center}
+
+\section{Education}
+\entry{Dr. B. R. Ambedkar National Institute of Technology, Jalandhar}{Jalandhar, Punjab}%
+  {Bachelor of Technology in Instrumentation and Control Engineering $|$ \textbf{CGPA: 8.44/10}}%
+  {2025 -- 2029 (Expected)}\\[1pt]
+\small\textit{Coursework:} Linear Algebra, Multivariable Calculus, Numerical Methods, Analog and Digital Electronics, Network Theory, Python Programming\normalsize
+
+\section{Experience}
+\entry{Full-Stack Developer -- XCEED}{Aug 2026 -- Present}%
+  {Academic platform for NIT Jalandhar (AMS) $|$ React, Node.js, Express, MongoDB, JWT}{NIT Jalandhar}
+\begin{itemize}
+  \item Core contributor to the \textbf{Learning module} of XCEED, the institute's in-house platform for attendance, timetables and teaching (web, Android and iOS), with \textbf{281 GitHub contributions} to the team's repositories in 2026.
+  \item Replaced PDF uploads with \textbf{in-browser running and auto-checking} of students' Python and C notebook submissions using \textbf{hidden test cases}, and added one-click PDF download of every submission for faculty.
+  \item Built a \textbf{GitHub-style attendance contribution map} for students, with per-class present/absent lines and holidays and weekends marked separately.
+  \item Built \textbf{student onboarding}: bulk import of student accounts from the institute's ERP roster (.xlsx), an admin roster with email invitations, and a tool to merge duplicate departments.
+  \item Integrated the module with the \textbf{timetable}: a student timetable view, classroom rooms pulled from the timetable, and a \textbf{node-cron job} that reminds faculty at 9 AM on working days to set up missing classrooms.
+  \item Built \textbf{quizzes} with the timer enforced on the server and answer keys never sent to the browser; fixed \textbf{auth issues} (signed-in user no longer stored in localStorage, JWT cookie actually cleared on logout); added \textbf{complex-number answers} to tutorials and assignments and 30-second autosave to teacher editors.
+\end{itemize}
+
+\section{Projects}
+\project{Darkroom -- Photo Editing Service}{Node.js, Express, MongoDB, Sharp, React, Docker}%
+  {\href{https://darkroom-ishan.vercel.app}{Live} $|$ \href{https://github.com/zeroTwoishan/image-processing-service}{Source}}{2026}
+\begin{itemize}
+  \item Browser photo editor backed by a REST API: rotate, flip, crop, resize, grayscale, sepia, text watermark, and JPEG, PNG, WebP or AVIF conversion through a \textbf{Sharp pipeline}, with live preview and a single server-side Apply.
+  \item Non-destructive versions de-duplicated by a \textbf{sha256 fingerprint} of photo + edits; JWT auth, Zod validation, \textbf{per-user rate limiting}; EXIF/GPS stripped and files auto-deleted after 12 hours by an hourly cleanup job.
+  \item Deployed across Vercel, Render (Docker), Supabase Storage and MongoDB Atlas, with API tests running in \textbf{GitHub Actions CI}.
+\end{itemize}
+\project{LitGit -- LeetCode to GitHub Sync}{JavaScript, Chrome Extension (Manifest V3), GitHub API}%
+  {\href{https://github.com/zeroTwoishan/LitGit}{Source}}{2026}
+\begin{itemize}
+  \item Chrome extension that \textbf{automatically commits every accepted LeetCode solution}, with its problem statement and runtime/memory stats, to a GitHub repository.
+  \item Bulk-sync dashboard imports all past solutions through a background worker tab, with \textbf{rate limiting} to stay within GitHub API limits; works on LeetCode.com and LeetCode.cn.
+\end{itemize}
+\project{CineScope -- Movie, TV and Anime Explorer}{React, TMDB API, AniList GraphQL}%
+  {\href{https://cine-scope-zeta-five.vercel.app}{Live} $|$ \href{https://github.com/zeroTwoishan/cine-scope}{Source}}{2026}
+\begin{itemize}
+  \item Unified search across movies, TV and anime from two APIs, with in-app trailers (React Portals) and a sortable watchlist; deployed on Vercel.
+\end{itemize}
+
+\project{Portfolio Website}{React, Vite, Tailwind CSS, GSAP, GitHub Actions}%
+  {\href{https://ishan-keshari.vercel.app}{Live} $|$ \href{https://github.com/zeroTwoishan/portfolio}{Source}}{2026}
+\begin{itemize}
+  \item Prerendered React site with GSAP motion whose \textbf{LeetCode and GitHub stats are fetched at build time} (last saved numbers kept if a provider fails); stats refresh on a schedule via \textbf{GitHub Actions}, with CI tests and Vercel deploys.
+\end{itemize}
+
+\section{Technical Skills}
+\textbf{Languages}: C++, Python, JavaScript, C, Java (basics)\\
+\textbf{Core CS}: Data Structures \& Algorithms, Object-Oriented Programming\\
+\textbf{Frontend}: React, Vite, Tailwind CSS, Chakra UI\\
+\textbf{Backend}: Node.js, Express, REST APIs, JWT, MongoDB\\
+\textbf{Tools}: Git, GitHub Actions, Docker, Linux, Chrome Extensions\\
+\textbf{Data \& AI}: NumPy, pandas (currently learning machine learning)
+
+\section{Achievements \& Activity}
+\begin{itemize}
+  \item Qualified \textbf{JEE Advanced 2025}.
+  \item Selected after the \textbf{Smart India Hackathon (SIH) 2026} internal round at NIT Jalandhar.
+  \item Solved \textbf{348 LeetCode problems} in C++ (163 Easy, 173 Medium, 12 Hard); 100 Days Badge 2026.
+  \item \textbf{493 GitHub contributions} in the past year, with 98 pull requests authored (93 merged) across 14 public repositories.
+\end{itemize}
+
+\end{document}
