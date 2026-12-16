@@ -211,6 +211,31 @@ export const projects = [
     status: 'Install from repo',
     img: null, // ⏳ Ishan is recording a short clip; until then the Work section shows an "undeveloped frame"
   },
+
+  // Talking points (from this repo):
+  // - React 19 + Vite + Tailwind CSS v4, GSAP motion, Archivo as the only font
+  // - Server-side prerendered (browser + SSR builds, then scripts/prerender.mjs), deployed on Vercel
+  // - LeetCode and GitHub numbers are fetched before every build; if a provider fails, the saved numbers stay
+  // - Scheduled GitHub Actions workflow refreshes the stats; CI runs the tests
+  {
+    slug: 'portfolio',
+    title: 'This Portfolio',
+    decision: 'Fetch live stats at build time. Keep the saved numbers if a provider fails.',
+    summary:
+      'The site you are on: a prerendered React portfolio with GSAP motion, whose LeetCode and GitHub numbers come straight from the providers.',
+    problem:
+      'I wanted a portfolio that shows my real numbers instead of figures I typed once and forgot to update.',
+    role: 'Solo project: design, frontend, deployment and tests',
+    stack: ['React 19', 'Vite', 'Tailwind CSS v4', 'GSAP', 'GitHub Actions', 'Vercel'],
+    challenge:
+      'Keeping the stats honest. They are fetched before every build and checked, and if a provider fails or sends bad data the build keeps the last saved numbers instead of breaking or inventing new ones.',
+    result: 'Live on Vercel, with a scheduled workflow that refreshes the stats and CI that runs the tests.',
+    live: 'https://ishan-keshari.vercel.app',
+    repo: 'https://github.com/zeroTwoishan/portfolio',
+    year: 2026,
+    status: 'Live',
+    img: null, // ⏳ needs a screenshot or short clip; until then the Work section shows an "undeveloped frame"
+  },
 ]
 
 // Not included: whatsapp_bot (dropped Nov 5, 2026), CurrencyConverter (replaced by Darkroom; still on GitHub), number-guessing-game,
